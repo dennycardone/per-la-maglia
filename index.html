@@ -497,6 +497,11 @@ h1{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(56px,16vw
 .online b{color:var(--amber)}
 .hplay.train{background:rgba(238,242,234,.12);color:#eef2ea;border:2px solid rgba(238,242,234,.4);box-shadow:none}
 .closedTag{color:#ff8f8f;font-weight:700}
+#homeTeam .callBtn{margin-left:8px;padding:3px 10px;border-radius:999px;border:1.5px solid #f6c344;background:rgba(246,195,68,.14);color:#ffd970;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap;animation:callPulse 2.4s ease-in-out infinite}
+@keyframes callPulse{0%,100%{box-shadow:0 0 0 0 rgba(246,195,68,0)}50%{box-shadow:0 0 0 5px rgba(246,195,68,.18)}}
+@media (prefers-reduced-motion:reduce){#homeTeam .callBtn{animation:none}}
+#refCard .refName{color:#ffd970}
+#refCard .refBadge{display:block;margin-top:6px;font-size:.92em;color:#cfd6df}
 .trainTag{position:fixed;top:calc(env(safe-area-inset-top,0px) + 70px);left:50%;transform:translateX(-50%);z-index:7;padding:4px 12px;border-radius:999px;background:rgba(5,8,14,.75);border:1px solid rgba(238,242,234,.25);font-family:var(--label);font-weight:700;font-size:12px;letter-spacing:.08em;color:#cfd8d2}
 .trainTag[hidden]{display:none}
 .ovbtns .share span{margin-left:6px}
@@ -815,6 +820,14 @@ button.rrow{appearance:none;border:0;background:none;color:inherit;font:inherit;
     </ul>
     <button class="btn gpop" id="gPopGo" type="button"><svg class="gl" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Salva con Google</span></button>
     <button class="btn ghost" id="gPopNo" type="button">Non ora</button>
+  </div>
+  <div class="howCard" id="refCard" role="dialog" aria-modal="true" aria-labelledby="refTitle" hidden>
+    <h2 id="refTitle">È entrato nella tua curva!</h2>
+    <ul class="howList">
+      <li><span aria-hidden="true">📣</span><span id="refTxt"></span></li>
+    </ul>
+    <button class="btn" id="refMore" type="button">📣 Chiama altri tifosi</button>
+    <button class="btn ghost" id="refOk" type="button">Grande!</button>
   </div>
   <div class="howCard" id="appCard" role="dialog" aria-modal="true" aria-labelledby="appTitle" hidden>
     <button class="appX" id="appX" type="button" aria-label="Chiudi">✕</button>
@@ -1162,7 +1175,7 @@ I18N.en = {
   "La tua squadra la segui ovunque: se scende, giochi per riportarla su": "You follow your team everywhere: if it goes down, play to bring it back up",
   "Primi verdetti venerdì 13 alle 20, primi cambi lunedì 16": "First verdicts Friday 13 at 8 pm, first moves Monday 16", "Forza ragazzi!": "Come on lads!",
   "Play Store · versione {v}": "Play Store · version {v}", "Aggiorna l'app": "Update the app", "Sul Play Store c'è la nuova versione di Per la Maglia: se non l'hai già fatto, aggiornala": "A new version of Per la Maglia is on the Play Store: update it if you haven't yet", "Apri il Play Store": "Open the Play Store",
-  "Il tuo profilo": "Your profile", "Non perdere i progressi": "Don't lose your progress", "Salva i dati con Google per evitare di perdere i tuoi progressi": "Save your data with Google so you never lose your progress", "Non ora": "Not now", "Gioca dall'app": "Play in the app", "Più fluida, a schermo intero e sempre a portata di mano dalla schermata Home. I tuoi punti restano gli stessi.": "Smoother, full screen and always one tap away on your Home screen. Your points stay the same.", "Scarica dal Play Store": "Get it on the Play Store",
+  "Il tuo profilo": "Your profile", "Non perdere i progressi": "Don't lose your progress", "Salva i dati con Google per evitare di perdere i tuoi progressi": "Save your data with Google so you never lose your progress", "Non ora": "Not now", "📣 Chiama rinforzi": "📣 Call for backup", " è in zona retrocessione: servono {p} punti per salvarsi": " is in the relegation zone: {p} points needed to stay up", " è a {p} punti dalla promozione": " is {p} points from promotion", " è a {p} punti dal {n}° posto": " is {p} points from #{n}", " · ultime ore prima della chiusura!": " · last hours before the close!", "È entrato nella tua curva!": "A new fan joined your stand!", "Sono entrati nella tua curva!": "New fans joined your stand!", "ha iniziato a giocare grazie al tuo invito.": "started playing thanks to your invite.", "hanno iniziato a giocare grazie al tuo invito.": "started playing thanks to your invite.", "e altri {n}": "and {n} more", "{n} nuovi tifosi hanno iniziato a giocare grazie al tuo invito.": "{n} new fans started playing thanks to your invite.", "Un nuovo tifoso ha iniziato a giocare grazie al tuo invito.": "A new fan started playing thanks to your invite.", "distintivo {b} sbloccato": "badge {b} unlocked", "📣 Chiama altri tifosi": "📣 Call more fans", "Grande!": "Great!", "Gioca dall'app": "Play in the app", "Più fluida, a schermo intero e sempre a portata di mano dalla schermata Home. I tuoi punti restano gli stessi.": "Smoother, full screen and always one tap away on your Home screen. Your points stay the same.", "Scarica dal Play Store": "Get it on the Play Store",
   "Ogni lunedì salgono di serie le prime 3 che hanno fatto punti e ne scendono altrettante: la tua squadra la segui ovunque": "Every Monday the top 3 that scored go up a division and as many go down: you follow your team wherever it goes",
   "In campo!": "Let's play!", "Promozioni e retrocessioni": "Promotion and relegation", "Ho capito": "Got it",
   "Quando:": "When:", "la settimana si chiude il venerdì alle 20. Il sabato mattina escono i verdetti e il lunedì le squadre iniziano nella nuova serie.": "the week closes on Friday at 8 pm. The verdicts come out on Saturday morning and on Monday the teams start in their new division.",
@@ -1834,6 +1847,16 @@ const nextBadge = n => BADGES.find(b => n < b[0]) || null;
 async function srvRefs(){
   if (!store.get("pm.session", null)) return;
   try { const n = await sb("rpc/my_referrals", { body: {} }); srv.refs = +n || 0; store.set("pm.refs", srv.refs); } catch (e) {}
+  // the friends who joined since the last look: their names (script 015) or, before it, just how many
+  try {
+    const seen = store.get("pm.refSeen", null);
+    if (seen === null) store.set("pm.refSeen", srv.refs || 0);   // first time: what is already there is not news
+    else if ((srv.refs || 0) > seen) {
+      let names = [];
+      try { const l = await sb("rpc/my_referral_list", { body: {} }); if (Array.isArray(l)) names = l.slice(seen).map(x => x.nick).filter(Boolean); } catch (e) {}
+      REFNEW = { from: seen, to: srv.refs, names };
+    }
+  } catch (e) {}
   const code = store.get("pm.ref", "");
   if (code && !store.get("pm.refDone", false) && ((store.get("cucchiaio.stats", {}) || {}).games > 0)) {
     try { await sb("rpc/claim_referral", { body: { p_code: code } }); store.set("pm.refDone", true); } catch (e) {}
@@ -2753,7 +2776,23 @@ function renderHome(){
   else if (!rows.some(x => x.pts > 0)) txt = tr(" · classifica della settimana ancora vuota: segna i primi punti!");
   else if (!(r && r.pts > 0)) txt = tr(" · ancora a zero punti questa settimana: segna i primi!");   // a zero-point rank is only alphabetical
   else txt = tr(" è al {n}° posto in classifica questa settimana", { n: i + 1 });
+  const need = svData() && rows.some(x => x.pts > 0) && (store.get("cucchiaio.stats", EMPTY_STATS).games || 0) >= 3 ? teamNeed(rows, i) : null;
+  if (need) txt = need;
   el.appendChild(document.createTextNode(txt));
+  el.classList.toggle("need", !!need);
+  if (need) { const k = document.createElement("button"); k.type = "button"; k.className = "callBtn"; k.textContent = tr("📣 Chiama rinforzi"); k.onclick = e => { e.stopPropagation(); openInvite(); }; el.appendChild(k); }
+}
+// When the player's team needs help (relegation zone, just outside promotion, or close to the place above), the home line says so
+// and offers «Chiama la curva». On Friday afternoon, before the 20:00 close, it says the last hours have come.
+function teamNeed(rows, i){
+  const r = rows[i]; if (!r) return null;
+  const n = rows.length, dn = swapsDown(), up = swapsUp(), pts = v => (+v || 0), fmt = v => Math.max(1, Math.round(v)).toLocaleString(LOC());
+  const now = new Date(), last = now.getDay() === 5 && now.getHours() >= 14 && now.getHours() < 20 && leagueOpen();
+  let msg = null;
+  if (dn > 0 && i >= n - dn && n - dn - 1 >= 0) msg = tr(" è in zona retrocessione: servono {p} punti per salvarsi", { p: fmt(pts(rows[n - dn - 1].pts) - pts(r.pts) + 1) });
+  else if (up > 0 && i >= up && i < up + 3 && pts(rows[up - 1].pts) > 0) msg = tr(" è a {p} punti dalla promozione", { p: fmt(pts(rows[up - 1].pts) - pts(r.pts) + 1) });
+  else if (i > 0 && pts(r.pts) > 0) { const gap = pts(rows[i - 1].pts) - pts(r.pts) + 1; if (gap <= Math.max(3000, pts(rows[i - 1].pts) * 0.15)) msg = tr(" è a {p} punti dal {n}° posto", { p: fmt(gap), n: i }); }
+  return msg && last ? msg + tr(" · ultime ore prima della chiusura!") : msg;
 }
 // The home column always fits between the chips at the top and the team bench (or the "choose your team" hint) at the bottom,
 // whatever the screen and however many lines are showing: nothing may overlap the jerseys.
@@ -4466,7 +4505,7 @@ $("vidEl").addEventListener("ended", closeVid);
 $("vidEl").addEventListener("error", () => { if ($("vidVeil").hidden || !$("vidEl").getAttribute("src")) return; $("vidMsg").textContent = tr("Video non disponibile: riprova quando sei connesso"); $("vidMsg").hidden = false; });
 $("howTipOk").onclick = () => { closeHow(); const b = $("helpBtn"); b.classList.remove("ping"); void b.offsetWidth; b.classList.add("ping"); };
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("vidVeil").hidden) { e.stopImmediatePropagation(); closeVid(); } }, true);
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("howVeil").hidden) !$("updCard").hidden ? null : (!$("appCard").hidden ? $("appX") : !$("gPopCard").hidden ? $("gPopNo") : !$("newsCard").hidden ? $("newsOk") : $("howTip").hidden ? $("howOk") : $("howTipOk")).click(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("howVeil").hidden) !$("updCard").hidden ? null : (!$("refCard").hidden ? $("refOk") : !$("appCard").hidden ? $("appX") : !$("gPopCard").hidden ? $("gPopNo") : !$("newsCard").hidden ? $("newsOk") : $("howTip").hidden ? $("howOk") : $("howTipOk")).click(); });
 if (!store.get(HOW_KEY, false)) { const howT = setInterval(() => { if (store.get(HOW_KEY, false)) return clearInterval(howT); maybeHow(); }, 700); }
 // news: promotions and relegations, once for the players who were already here (new players read it in "Come si gioca"); off from week 47
 const NEWS_KEY = "pm.news", NEWS_ID = "promozioni-w46";
@@ -4507,7 +4546,7 @@ function maybeGPop(){
   if (store.get(NEWS_KEY, "") !== NEWS_ID && isoWeekNow() <= "2026-W46") return;
   if (store.get(UPD_KEY, "") !== UPD_ID && inPlayApp()) return;
   if (!$("howVeil").hidden || $("startScreen").hidden || !$("rotate").hidden || !$("kbd").hidden || !$("compSheet").hidden || inMatchNow()) return;
-  $("howCard").hidden = true; $("howTip").hidden = true; $("newsCard").hidden = true; $("updCard").hidden = true; $("appCard").hidden = true; $("gPopCard").hidden = false; $("howVeil").hidden = false;
+  $("howCard").hidden = true; $("howTip").hidden = true; $("newsCard").hidden = true; $("updCard").hidden = true; $("appCard").hidden = true; $("refCard").hidden = true; $("gPopCard").hidden = false; $("howVeil").hidden = false;
   try { $("gPopGo").focus({ preventScroll: true }); } catch (e) {}
 }
 const gPopClose = () => { store.set(GPOP_KEY, true); $("gPopCard").hidden = true; $("howVeil").hidden = true; };
@@ -4515,6 +4554,26 @@ $("gPopNo").onclick = gPopClose;
 // Google's account sheet over the game (never the redirect to another page); if it cannot appear, the Profile page inside the game
 $("gPopGo").onclick = () => { gPopClose(); googleQuick(); };
 setInterval(maybeGPop, 1300);
+// "È entrato nella tua curva!": shown in the home, never during a game, once per new friend (or group of friends)
+let REFNEW = null;
+function maybeRef(){
+  if (!REFNEW || !$("howVeil").hidden || $("startScreen").hidden || !$("rotate").hidden || !$("kbd").hidden || !$("compSheet").hidden || inMatchNow()) return;
+  const { from, to, names } = REFNEW, k = to - from, el = $("refTxt"); el.textContent = "";
+  const who = document.createElement("b"); who.className = "refName";
+  if (names.length === 1) { who.textContent = names[0]; el.append(who, document.createTextNode(" " + tr("ha iniziato a giocare grazie al tuo invito."))); $("refTitle").textContent = tr("È entrato nella tua curva!"); }
+  else if (names.length > 1) { who.textContent = names.slice(0, 3).join(", ") + (names.length > 3 ? " " + tr("e altri {n}", { n: names.length - 3 }) : ""); el.append(who, document.createTextNode(" " + tr("hanno iniziato a giocare grazie al tuo invito."))); $("refTitle").textContent = tr("Sono entrati nella tua curva!"); }
+  else { el.append(document.createTextNode(k > 1 ? tr("{n} nuovi tifosi hanno iniziato a giocare grazie al tuo invito.", { n: k }) : tr("Un nuovo tifoso ha iniziato a giocare grazie al tuo invito."))); $("refTitle").textContent = k > 1 ? tr("Sono entrati nella tua curva!") : tr("È entrato nella tua curva!"); }
+  const tot = document.createElement("span"); tot.className = "refBadge";
+  const nb = badgeOf(to), ob = badgeOf(from);
+  tot.textContent = tr("Hai portato") + " " + tr("{n} tifosi", { n: to }) + (nb && nb !== ob ? " · " + tr("distintivo {b} sbloccato", { b: nb[2] + " " + tr(nb[1]) }) : "");
+  el.appendChild(tot);
+  $("howCard").hidden = true; $("howTip").hidden = true; $("newsCard").hidden = true; $("updCard").hidden = true; $("gPopCard").hidden = true; $("appCard").hidden = true; $("refCard").hidden = false; $("howVeil").hidden = false;
+  try { $("refOk").focus({ preventScroll: true }); } catch (e) {}
+}
+const refClose = () => { if (REFNEW) store.set("pm.refSeen", REFNEW.to); REFNEW = null; $("refCard").hidden = true; $("howVeil").hidden = true; };
+$("refOk").onclick = refClose;
+$("refMore").onclick = () => { refClose(); openInvite(); };
+setInterval(maybeRef, 1400);
 // "Gioca dall'app": Android players in the browser, in the home after the 1st game and once more after the 5th; closed only with the ✕
 const APP_KEY = "pm.appInv";
 let appHas = false;
@@ -4526,7 +4585,7 @@ function maybeApp(){
   if (step >= 2 || games < (step ? 5 : 1)) return;
   if (store.get(NEWS_KEY, "") !== NEWS_ID && isoWeekNow() <= "2026-W46") return;
   if (!$("howVeil").hidden || $("startScreen").hidden || !$("rotate").hidden || !$("kbd").hidden || !$("compSheet").hidden || inMatchNow()) return;
-  $("howCard").hidden = true; $("howTip").hidden = true; $("newsCard").hidden = true; $("updCard").hidden = true; $("gPopCard").hidden = true; $("appCard").hidden = false; $("howVeil").hidden = false;
+  $("howCard").hidden = true; $("howTip").hidden = true; $("newsCard").hidden = true; $("updCard").hidden = true; $("gPopCard").hidden = true; $("refCard").hidden = true; $("appCard").hidden = false; $("howVeil").hidden = false;
   try { $("appGo").focus({ preventScroll: true }); } catch (e) {}
 }
 const appClose = () => { const games = store.get("cucchiaio.stats", EMPTY_STATS).games || 0; store.set(APP_KEY, games >= 5 ? 2 : store.get(APP_KEY, 0) + 1); $("appCard").hidden = true; $("howVeil").hidden = true; };
