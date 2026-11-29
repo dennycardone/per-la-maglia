@@ -16,7 +16,7 @@ window.__errs = []; window.__errSeen = {};
 window.__errAdd = function (o) {
   try {
     var m = String(o.msg || "").slice(0, 300);
-    if (!m || /^Script error\.?$|ResizeObserver loop|Failed to fetch|Load failed|NetworkError|network error|AbortError|The user aborted|cancel/i.test(m)) return;
+    if (!m || /^Script error\.?$|ResizeObserver loop|Failed to fetch|Load failed|NetworkError|network error|AbortError|The user aborted|cancel|ethereum|web3|solana|__gCrWeb|webkit.messageHandlers/i.test(m)) return;   // wallet apps and in-app browsers inject their own code
     if (o.src && o.src.indexOf(location.origin) !== 0) return;   // browser extensions and other sites
     var k = m + "|" + (o.line || 0);
     if (window.__errSeen[k] || Object.keys(window.__errSeen).length >= 5) return;

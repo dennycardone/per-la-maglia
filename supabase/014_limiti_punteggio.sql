@@ -1,6 +1,7 @@
 -- Per la Maglia · 014 · controlli più stretti sulle partite inviate (contro i punteggi finti)
 -- Cambia solo i controlli: le partite già salvate restano come sono.
--- 1) almeno 2,5 secondi per tiro (prima 1,5): il giocatore più veloce di sempre fa circa 3,2 secondi a tiro
+-- 1) tempo minimo: 2,5 secondi per ogni gol (il pallonetto deve volare) + 1,5 per ogni errore (prima: 1,5 per ogni tiro)
+--    il giocatore più veloce con almeno 10 tiri fa 2,74 secondi a tiro; nessuna delle 11.913 partite vere sarebbe stata rifiutata
 -- 2) tetto ai punti calcolato come nel gioco: un gol vale al massimo 675 punti (3 × 100 + 150 di bonus, × 1,5 per la parabola tesa)
 --    moltiplicati per la serie (×1,0 al primo gol di fila, +0,1 a gol, fino a ×3 dal 21° gol di fila)
 create or replace function public.max_game_score(g int) returns bigint language sql immutable as $$
@@ -21,7 +22,7 @@ begin
   if p_goals < 0 or p_goals > p_shots or p_shots - p_goals > 3 then raise exception 'bad shots'; end if;
   if p_perfect > p_goals or p_top > p_goals or p_best_streak > p_goals then raise exception 'bad details'; end if;
   if p_score < 0 or p_score > max_game_score(p_goals) then raise exception 'bad score'; end if;
-  if p_duration < p_shots * 2.5 or p_duration > 10800 then raise exception 'bad duration'; end if;
+  if p_duration < p_goals * 2.5 + (p_shots - p_goals) * 1.5 or p_duration > 10800 then raise exception 'bad duration'; end if;
   if not is_open(now() - make_interval(secs => p_duration::double precision))
      or not (is_open(now()) or is_open(now() - interval '30 minutes')) then raise exception 'closed'; end if;
   select max(created_at) into last_at from games where player_id = auth.uid();
