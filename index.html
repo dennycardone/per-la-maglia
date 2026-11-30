@@ -3352,12 +3352,13 @@ $("resumeBtn").onclick = resumeGame;
 $("quitBtn").onclick = quitGame;
 document.addEventListener("visibilitychange", () => { if (document.hidden) pauseGame(); });
 // Play Store app: coming back from the background, Android sometimes leaves the status bar strip black at the top.
-// If the page is no longer full height, the first tap puts it back to full screen (a web page can only do it on a tap).
-// It is checked on every tap (not only after a return), at most once every 3 seconds, so a refusal by the phone does not repeat on each tap.
-let fsLast = 0;
+// The first tap outside a game after the return puts the page back to full screen (a web page can only do it on a tap).
+// Only once per return and never during a game: Android shows its "drag from the top to exit full screen" notice every time.
+let fsArm = false;
 const fsShort = () => inPlayApp() && !document.fullscreenElement && Math.min(screen.width, screen.height) - innerHeight > 8 && innerWidth > innerHeight;
+document.addEventListener("visibilitychange", () => { if (!document.hidden) fsArm = true; });
 document.addEventListener("pointerdown", () => {
-  if (!fsShort() || Date.now() - fsLast < 3000) return; fsLast = Date.now();
+  if (!fsArm || inMatchNow() || !fsShort()) return; fsArm = false;
   const el = document.documentElement;
   try { const p = el.requestFullscreen && el.requestFullscreen({ navigationUI: "hide" }); if (p && p.catch) p.catch(() => {}); } catch (e) {}
 }, true);
