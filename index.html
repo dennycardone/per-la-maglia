@@ -1076,7 +1076,7 @@ I18N.en = {
   "Pausa": "Pause", "Gira il telefono": "Turn your phone", "Per la Maglia si gioca in orizzontale": "Per la Maglia is played in landscape",
   "CLASSIFICA DEI TIFOSI": "FANS' LEAGUE",
   "Pioggia · palla pesante": "Rain · heavy ball", "Vento a favore {n} m/s": "Tailwind {n} m/s", "Vento contro {n} m/s": "Headwind {n} m/s",
-  "SOTTO LA TRAVERSA!": "UNDER THE BAR!", "IL CUCCHIAIO!": "THE CHIP!", "CHE GOL!": "WHAT A GOAL!", "CAPOLAVORO!": "MASTERPIECE!", "NON SI FERMA PIÙ!": "UNSTOPPABLE!",
+  "SOTTO LA TRAVERSA!": "UNDER THE BAR!", "TRAVERSA E GOL!": "OFF THE BAR AND IN!", "IL CUCCHIAIO!": "THE CHIP!", "CHE GOL!": "WHAT A GOAL!", "CAPOLAVORO!": "MASTERPIECE!", "NON SI FERMA PIÙ!": "UNSTOPPABLE!",
   "{n} di fila": "{n} in a row", "Teso": "Low arc",
   "PARATA!": "SAVED!", "Che riflessi": "What reflexes", "TI HA CHIUSO!": "CLOSED DOWN!", "Troppo tardi": "Too late",
   "SALVATAGGIO!": "CLEARED!", "Torna in tempo": "Back just in time", "TRAVERSA!": "CROSSBAR!", "Per un soffio": "So close",
@@ -1307,9 +1307,12 @@ function stepState(s, st, h){
   } else if (b.y < 1.0 && s.kx + 0.3 >= b.x - C.r) { s.result = { type: "miss", label: "RECUPERO", sub: "Il portiere torna in tempo" }; return; }
   if (px < st.d && b.x >= st.d) {
     const t = (st.d - px) / (b.x - px), y = py + (b.y - py) * t;
-    if (Math.abs(y - C.goalH) < C.r + 0.04) { s.result = { type: "miss", label: "TRAVERSA", sub: "Per un soffio" }; return; }
-    if (y > C.goalH) { s.result = { type: "miss", label: "ALTA", sub: "Troppa potenza" }; return; }
-    s.result = { type: "goal", y, bounced: s.bounced }; return;
+    // the bar: a ball whose centre passes under the bar is a goal, even if it grazes it (it bounces down into the net);
+    // it goes out only when it hits the bar at or above its middle
+    const dy = y - C.goalH;
+    if (dy >= C.r + 0.04) { s.result = { type: "miss", label: "ALTA", sub: "Troppa potenza" }; return; }
+    if (dy > -0.02) { s.result = { type: "miss", label: "TRAVERSA", sub: "Per un soffio" }; return; }
+    s.result = { type: "goal", y, bounced: s.bounced, barIn: dy > -(C.r + 0.04) }; return;
   }
   if (tk > 4 || (b.vx < 0.25 && b.y <= C.r + 0.01)) s.result = { type: "miss", label: "CORTO", sub: "Non arriva in porta" };
 }
@@ -2439,7 +2442,7 @@ function resolve(res){
   const tm = timing(res);
   if (res.type === "goal") {
     let zone = 1, label = tr("CHE GOL!");
-    if (!res.bounced && res.y >= C.topY) { zone = 3; label = tr("SOTTO LA TRAVERSA!"); G.top++; }
+    if (!res.bounced && res.y >= C.topY) { zone = 3; label = res.barIn ? tr("TRAVERSA E GOL!") : tr("SOTTO LA TRAVERSA!"); G.top++; if (res.barIn) { shakeT = 1; sfx.post(); buzz(60); } }
     else if (!res.bounced) { zone = 2; label = tr("IL CUCCHIAIO!"); }
     const zoneLabel = label;
     let bonus = 0; const tags = [];
@@ -4307,11 +4310,18 @@ function afterStep(h){
   b.x += b.vx * h; b.y += b.vy * h;
   if (b.y < C.r) { b.y = C.r; if (b.vy < 0) b.vy = -b.vy * (wet ? C.rainBounce : 0.45); b.vx *= wet ? 0.995 : 0.99; }
   if (res.type === "goal") {
+    if (res.barIn && !sim.bouncedBar && b.x >= setup.d - C.r) { sim.bouncedBar = true; b.vy = -Math.abs(b.vy) * 0.5 - 1.5; b.vx *= 0.6; }   // off the underside of the bar, down into the net
     const back = setup.d + 2 - (b.y / C.goalH) * 1.1;
     if (b.x > back - C.r) { if (!netHit) { netHit = { y: b.y, t: performance.now() }; sfx.net(); } b.x = back - C.r; b.vx = -Math.abs(b.vx) * 0.15; b.vy *= 0.6; }
     if (b.y > C.goalH - C.r && b.x > setup.d) { b.y = C.goalH - C.r; b.vy = -Math.abs(b.vy) * 0.3; }
   } else if (res.label === "TRAVERSA") {
     if (!sim.bouncedBar) { sim.bouncedBar = true; b.vx = -Math.abs(b.vx) * 0.5; b.vy = Math.abs(b.vy) * 0.6 + 1; }
+  }
+  // a ball over the bar never falls into the goal: it lands on the roof of the net and slides off behind the back net
+  if (res.type !== "goal" && b.x > setup.d - C.r) {
+    const d = setup.d, roofEnd = d + 0.9;
+    if (b.x < roofEnd + C.r && b.y < C.goalH + C.r && b.vy < 0 && b.y > C.goalH - 0.3) { b.y = C.goalH + C.r; b.vy = Math.abs(b.vy) * 0.25; b.vx *= 0.7; }
+    else if (b.x > roofEnd && b.x < d + 2 + C.r) { const out = d + 2 - (b.y / C.goalH) * 1.1 + C.r; if (b.x < out) { b.x = out; b.vx = Math.max(0.3, Math.abs(b.vx) * 0.3); } }
   }
   if (!sim.passedKeeper) {} else if (sim.kx < setup.d - 0.5) sim.kx += C.kBack * h * 0.5;
 }
