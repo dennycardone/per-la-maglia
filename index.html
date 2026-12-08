@@ -407,10 +407,11 @@ h1{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(56px,16vw
 .xm .htitle::after{content:attr(data-t);position:absolute;inset:0;transform:translateY(-.045em);color:#f8fbff;-webkit-text-stroke:.09em #f8fbff;paint-order:stroke fill;text-shadow:none;pointer-events:none;
   -webkit-mask-image:linear-gradient(180deg,#000 0,#000 11%,transparent 19%);mask-image:linear-gradient(180deg,#000 0,#000 11%,transparent 19%);filter:drop-shadow(0 2px 1px rgba(120,150,190,.55))}
 .htitle .xp{position:relative;display:inline-block}
-.htitle .xhat{position:absolute;left:-.16em;top:-.36em;width:.66em;height:auto;transform:rotate(-14deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.45));pointer-events:none}
+.htitle .xhat{position:absolute;left:-.2em;top:-.4em;width:.72em;height:auto;transform:rotate(-10deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.45));pointer-events:none}
 /* a little snow on top of the team tiles */
 .xm .bj{position:relative}
-.xm .bj::before{content:"";position:absolute;left:3px;right:3px;top:-5px;height:11px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 14' preserveAspectRatio='none'%3E%3Cpath d='M0 7 Q0 1 6 1 Q20 -1 34 1.5 Q50 0 66 1.5 Q82 -0.5 94 1 Q100 1 100 7 V8 Q97 11 93 8 Q90 13 85 9 Q80 12 74 8.5 Q68 13.5 62 9 Q56 11 50 8.5 Q44 13 38 9 Q32 12 26 8.5 Q20 13 14 9 Q10 11 7 8.5 Q3 10 0 8 Z' fill='%23f4f8ff'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.xm .bj::before{content:"";position:absolute;left:0;right:0;top:-7px;height:15px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 26' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.5' stop-color='%23f1f5fb'/%3E%3Cstop offset='.85' stop-color='%23d3deec'/%3E%3Cstop offset='1' stop-color='%23aebfd6'/%3E%3C/linearGradient%3E%3ClinearGradient id='h' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.95'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M0 16 C0 10 3 8 8 7.5 C16 6.5 22 4 31 4.2 C38 4.4 41 6.2 47 6 C56 5.6 61 2.2 72 2.6 C81 3 84 5.4 91 5.6 C99 5.8 104 4.4 112 4.6 C121 4.8 125 2.8 135 3 C144 3.2 147 6 155 6.2 C163 6.4 168 3.8 177 4 C186 4.2 192 6.6 196 8.4 C199 10 200 12.5 200 16 C199 18.5 196.5 19 194 18 C190 18.8 186 19 182 18.2 C180 21.5 177.5 22 176 18.6 C169 19.4 161 19.2 153 18.4 C147 19.4 141 19.2 136 18.6 C134.5 23.5 131 24 129.5 18.8 C122 19.6 114 19.2 106 18.6 C99 19.6 92 19.4 86 18.6 C84 20.8 81 21 79.5 18.8 C72 19.4 63 19 55 18.4 C53.5 23 50 23.4 48.5 18.6 C42 19.4 35 19.2 29 18.6 C22 19.4 14 19.2 8 18.4 C4 19 1 18.6 0 16 Z'/%3E%3Cpath fill='url(%23h)' d='M6 9 C16 7.5 24 6 31 6 C40 6.5 50 8 60 5.2 C70 4 82 7.5 92 7.4 C104 7 114 6.4 124 5.4 C136 4.6 148 8 158 7.8 C168 7 180 5.8 192 8.6 C180 9.6 160 10.4 140 10 C110 10.6 70 10.8 40 10.4 C25 10.4 14 10 6 9 Z'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='26' cy='7' r='.9'/%3E%3Ccircle cx='70' cy='5' r='.7'/%3E%3Ccircle cx='118' cy='7' r='.8'/%3E%3Ccircle cx='160' cy='8' r='.7'/%3E%3Ccircle cx='183' cy='7' r='.6'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 1.5px 1.5px rgba(10,20,40,.4))}
+.xm .bj:nth-child(even)::before{transform:scaleX(-1)}
 #xsnow{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.55;
   background-image:radial-gradient(1.6px 1.6px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 80px 120px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 140px 60px,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 190px 170px,#fff 50%,transparent 51%);
   background-size:220px 220px;animation:xsnow 26s linear infinite}
@@ -1223,7 +1224,7 @@ const PERF = { iv: [], prev: 0, skip: 1, ref: 16.7, n: 0, last: 0, slow: [], str
 const LIGHT = () => SET.quality === "leggera" || PERF.level >= 2;
 // Christmas atmosphere: from 8 December to Epiphany, unless turned off in the options
 const XMAS = () => { const d = new Date(), m = d.getMonth(), g = d.getDate(); return SET.xmas !== false && ((m === 11 && g >= 8) || (m === 0 && g <= 6)); };
-let snowNow = false, snowA = 0, flakes = [], xLightsT = -1e9, snowNoteT = 0;
+let snowNow = false, snowA = 0, dustA = 0, dust = null, flakes = [], xLightsT = -1e9, snowNoteT = 0;
 // drawings per second: 120 Hz screens draw one frame out of two (it looks the same at 60);
 // at the last lightening step a 90 Hz screen that still cannot keep up draws a steady 45 instead of an uneven 45-90
 function paceSet(){ PERF.skip = PERF.ref < 10 || (PERF.level >= 3 && PERF.ref < 13) ? 2 : 1; PERF.n = 0; }
@@ -1654,7 +1655,8 @@ function buildCrowd(){
   rain = [];
   for (let i = 0; i < (LIGHT() ? 50 : 140); i++) rain.push({ x: Math.random() * W, y: Math.random() * H, l: 8 + Math.random() * 12, v: 520 + Math.random() * 280 });
   flakes = [];
-  for (let i = 0; i < (LIGHT() ? 35 : 85); i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 0.9 + Math.random() * 1.9, v: 18 + Math.random() * 30, ph: Math.random() * 6.3 });
+  for (let i = 0; i < (LIGHT() ? 55 : 130); i++) { const n = Math.random() < 0.18; flakes.push({ x: Math.random() * W, y: Math.random() * H, r: n ? 2.2 + Math.random() * 1.4 : 0.8 + Math.random() * 1.5, v: n ? 46 + Math.random() * 22 : 20 + Math.random() * 26, ph: Math.random() * 6.3 }); }
+  dust = null;
   gusts = [];
   for (let i = 0; i < (LIGHT() ? 6 : 14); i++) gusts.push({ x: Math.random() * W, y: L.roofH + Math.random() * (L.gy - L.roofH), l: 30 + Math.random() * 60, v: 0.6 + Math.random() * 0.8 });
 }
@@ -1686,11 +1688,11 @@ function nextShot(){
   const wx = [setup.rain ? "Pioggia" : "", windText(setup.wind)].filter(Boolean).join(" · ");
   $("setupInfo").textContent = ""; $("setupInfo").hidden = true;
   const wasSnow = snowNow;
-  snowNow = XMAS() && !setup.rain && (snowNow ? Math.random() > 0.15 : Math.random() < 0.12);   // it snows for a while, not on and off
+  snowNow = XMAS() && !!setup.rain;   // at Christmas the rain falls as snow: same heavy ball
   const wb = $("wxBar"); wb.innerHTML = "";
-  if (!demo && G && snowNow !== wasSnow) { const c = document.createElement("span"); c.className = "wxc snow"; c.textContent = tr(snowNow ? "Inizia a nevicare" : "Smette di nevicare"); wb.appendChild(c);
+  if (!demo && G && snowNow !== wasSnow) { const c = document.createElement("span"); c.className = "wxc snow"; c.textContent = tr(snowNow ? "Inizia a nevicare · palla pesante" : "Smette di nevicare"); wb.appendChild(c);
     clearTimeout(snowNoteT); snowNoteT = setTimeout(() => { c.remove(); wb.hidden = !wb.childElementCount; }, 3500); }
-  if (setup.rain) { const c = document.createElement("span"); c.className = "wxc rain"; c.textContent = tr("Pioggia · palla pesante"); wb.appendChild(c); }
+  if (setup.rain && !snowNow) { const c = document.createElement("span"); c.className = "wxc rain"; c.textContent = tr("Pioggia · palla pesante"); wb.appendChild(c); }
   if (setup.wind) { const c = document.createElement("span"); c.className = "wxc " + (setup.wind > 0 ? "fav" : "con");
     c.textContent = tr(setup.wind > 0 ? "Vento a favore {n} m/s" : "Vento contro {n} m/s", { n: Math.round(Math.abs(setup.wind)) }) + (setup.wind > 0 ? " →" : " ←"); wb.appendChild(c); }
   wb.hidden = !wb.childElementCount;
@@ -3925,12 +3927,33 @@ function pitchLayer(v){
   pitchKey = key;
   return c;
 }
+// a light dusting of snow on the grass: soft white patches and fine grains, smaller toward the far side
+function snowDust(){
+  const c = document.createElement("canvas"); c.width = Math.round(W * DPR); c.height = Math.round(H * DPR);
+  const g = c.getContext("2d"); g.scale(DPR, DPR);
+  const top = L.boardY + L.boardH, hh = H - top;
+  const base = g.createLinearGradient(0, top, 0, H); base.addColorStop(0, "rgba(236,243,252,.26)"); base.addColorStop(0.25, "rgba(236,243,252,.15)"); base.addColorStop(1, "rgba(236,243,252,.11)");
+  g.fillStyle = base; g.fillRect(0, top, W, hh);
+  for (let i = 0; i < (LIGHT() ? 26 : 55); i++) {
+    const t = Math.random(), y = top + t * t * hh, rx = 18 + t * 110 + Math.random() * 40, x = Math.random() * W;
+    const r = g.createRadialGradient(x, y, 0, x, y, rx); r.addColorStop(0, `rgba(244,248,255,${0.12 + Math.random() * 0.14})`); r.addColorStop(1, "rgba(244,248,255,0)");
+    g.save(); g.translate(x, y); g.scale(1, 0.28); g.translate(-x, -y); g.fillStyle = r; g.fillRect(x - rx, y - rx, rx * 2, rx * 2); g.restore();
+  }
+  g.fillStyle = "#f6f9ff";
+  for (let i = 0; i < (LIGHT() ? 500 : 1300); i++) {
+    const t = Math.random(), y = top + t * hh, rr = 0.35 + t * t * 1.3 * Math.random() + t * 0.3;
+    g.globalAlpha = 0.25 + Math.random() * 0.55; g.beginPath(); g.ellipse(Math.random() * W, y, rr, rr * 0.6, 0, 0, 6.283); g.fill();
+  }
+  g.globalAlpha = 1;
+  return dust = c;
+}
 function drawScene(){
   ctx.clearRect(0, 0, W, H);
   const v = view();
   ctx.save();
   if (shakeT > 0) ctx.translate((Math.random() - .5) * 12 * shakeT, (Math.random() - .5) * 8 * shakeT);
   if (bg) ctx.drawImage(pitchLayer(v), 0, 0, W, H);
+  if (dustA > 0.01) { ctx.globalAlpha = dustA; ctx.drawImage(dust || snowDust(), 0, 0, W, H); ctx.globalAlpha = 1; }
   if (crowdL) {
     const now = performance.now(), tt = now / 1000;
     const cheer = now < crowdCheer, sad = now < crowdSad;
@@ -4227,15 +4250,20 @@ function person(v, x, lift, kit, o){
 }
 // Christmas: a red Santa hat with a white brim, its tip falling behind the head and a white pompom
 function santaHat(hx, hy, R, dir){
-  const by = hy - R * 0.5, back = -dir;
+  const k = -dir, X = u => hx + k * u * R, Y = w => hy + w * R, by = Y(-0.42);
   ctx.save();
-  ctx.fillStyle = "#c8202a"; ctx.beginPath();
-  ctx.moveTo(hx - R * 0.98, by); ctx.quadraticCurveTo(hx - R * 0.6, hy - R * 1.75, hx + back * R * 0.35, hy - R * 1.85);
-  ctx.quadraticCurveTo(hx + back * R * 1.25, hy - R * 1.7, hx + back * R * 1.45, hy - R * 0.85);
-  ctx.quadraticCurveTo(hx + back * R * 0.9, hy - R * 1.2, hx + R * 0.98, by); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = "rgba(0,0,0,.18)"; ctx.beginPath(); ctx.moveTo(hx + back * R * 0.1, hy - R * 1.7); ctx.quadraticCurveTo(hx + back * R * 1.1, hy - R * 1.55, hx + back * R * 1.38, hy - R * 0.9); ctx.quadraticCurveTo(hx + back * R * 0.8, hy - R * 1.25, hx + back * R * 0.1, hy - R * 1.7); ctx.fill();
-  ctx.fillStyle = "#f6f4ef"; ctx.beginPath(); ctx.roundRect(hx - R * 1.08, by - R * 0.2, R * 2.16, R * 0.42, R * 0.21); ctx.fill();
-  ctx.beginPath(); ctx.arc(hx + back * R * 1.45, hy - R * 0.8, R * 0.26, 0, 6.283); ctx.fill();
+  ctx.lineJoin = "round"; ctx.lineWidth = Math.max(1, R * 0.09); ctx.strokeStyle = "rgba(20,6,8,.55)";
+  const body = () => { ctx.beginPath(); ctx.moveTo(X(-1.02), by); ctx.quadraticCurveTo(X(-0.85), Y(-1.55), X(0.1), Y(-1.78));
+    ctx.quadraticCurveTo(X(1.15), Y(-1.95), X(1.5), Y(-0.98)); ctx.quadraticCurveTo(X(1.12), Y(-1.2), X(1.0), by); ctx.closePath(); };
+  const gr = ctx.createLinearGradient(hx, Y(-1.9), hx, by); gr.addColorStop(0, "#e8323a"); gr.addColorStop(1, "#b0141e");
+  body(); ctx.fillStyle = gr; ctx.fill(); ctx.stroke();
+  // soft fold where the tip bends back
+  ctx.fillStyle = "rgba(0,0,0,.16)"; ctx.beginPath(); ctx.moveTo(X(0.35), Y(-1.66)); ctx.quadraticCurveTo(X(1.05), Y(-1.7), X(1.42), Y(-1.02)); ctx.quadraticCurveTo(X(0.95), Y(-1.3), X(0.35), Y(-1.66)); ctx.fill();
+  ctx.fillStyle = "rgba(255,255,255,.22)"; ctx.beginPath(); ctx.moveTo(X(-0.8), Y(-0.55)); ctx.quadraticCurveTo(X(-0.62), Y(-1.35), X(-0.05), Y(-1.62)); ctx.quadraticCurveTo(X(-0.45), Y(-1.2), X(-0.52), Y(-0.55)); ctx.fill();
+  // fluffy brim and pompom
+  ctx.fillStyle = "#f7f5f0"; ctx.beginPath(); ctx.roundRect(hx - R * 1.14, by - R * 0.24, R * 2.28, R * 0.5, R * 0.25); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "rgba(150,160,175,.35)"; ctx.fillRect(hx - R * 1.0, by + R * 0.1, R * 2.0, R * 0.1);
+  ctx.fillStyle = "#f7f5f0"; ctx.beginPath(); ctx.arc(X(1.5), Y(-0.92), R * 0.32, 0, 6.283); ctx.fill(); ctx.stroke();
   ctx.restore();
 }
 function shade(hex){ const n = parseInt(hex.slice(1), 16); const f = 0.72; return `rgb(${(n >> 16 & 255) * f | 0},${(n >> 8 & 255) * f | 0},${(n & 255) * f | 0})`; }
@@ -4275,7 +4303,7 @@ function drawAttacker(v){
   // nickname over the player
   const nick = !demo && cleanNick(store.get("cucchiaio.nick", ""));
   if (nick && v.sc >= 20) {
-    const hp = S_(v, x, 2.3), fs = Math.max(11, Math.round(0.26 * v.sc));
+    const hp = S_(v, x, XMAS() ? 2.5 : 2.3), fs = Math.max(11, Math.round(0.26 * v.sc));
     ctx.font = `800 ${fs}px "Barlow Condensed",sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     const tw = ctx.measureText(nick).width, t = TEAMS[teamIdx];
     ctx.fillStyle = "rgba(5,8,14,.72)"; roundRect(hp.x - tw / 2 - 6, hp.y - fs * 0.62, tw + 12, fs * 1.24, fs * 0.4); ctx.fill();
@@ -4443,9 +4471,10 @@ function frame(now){
   flashT = Math.max(0, flashT - dt * 1.1); shakeT = Math.max(0, shakeT - dt * 3);
   if (!paused) {
     updParts(dt);
-    const wantRain = setup && setup.rain ? 1 : 0, wantWind = setup && setup.wind ? 1 : 0;
+    const wantRain = setup && setup.rain && !snowNow ? 1 : 0, wantWind = setup && setup.wind ? 1 : 0;
     rainA += (wantRain - rainA) * Math.min(1, dt * 1.5); windA += (wantWind - windA) * Math.min(1, dt * 1.5);
     snowA += ((snowNow && setup ? 1 : 0) - snowA) * Math.min(1, dt * 1.2);
+    dustA += ((snowNow && setup ? 1 : 0) - dustA) * Math.min(1, dt * (snowNow ? 0.35 : 0.5));   // the dusting settles bit by bit
     if (snowA > 0.01) { const wnd = ((setup && setup.wind) || 0) * 6, tt = now / 1000; for (const f of flakes) { f.y += f.v * dt; f.x += (Math.sin(tt * 0.9 + f.ph) * 9 + wnd) * dt; if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; } if (f.x > W + 4) f.x = -4; if (f.x < -4) f.x = W + 4; } }
     if (setup && setup.wind) prevWindDir = Math.sign(setup.wind);
     if (rainA > 0.01) { const sl = 0.25 - ((setup && setup.wind) || 0) * 0.06; for (const d of rain) { d.y += d.v * dt; d.x -= d.v * sl * dt; if (d.y > H) { d.y = -20; d.x = Math.random() * (W + 120) - 60; } } }
@@ -4608,7 +4637,7 @@ function homeXmas(){
   if (on && !f) { f = document.createElement("div"); f.id = "xsnow"; f.setAttribute("aria-hidden", "true"); ss.prepend(f); }
   if (f) f.hidden = !on;
   const ht = $("htitle");
-  if (on && !ht.querySelector(".xhat")) ht.innerHTML = '<span class="xp">P<svg class="xhat" viewBox="0 0 60 50" aria-hidden="true"><path d="M6 38 Q12 10 34 6 Q52 6 56 30 Q46 18 50 38 Z" fill="#c8202a"/><path d="M34 6 Q50 7 55 28 Q47 17 34 6Z" fill="rgba(0,0,0,.18)"/><rect x="2" y="34" width="52" height="11" rx="5.5" fill="#f6f4ef"/><circle cx="55" cy="32" r="6" fill="#f6f4ef"/></svg></span>er la Maglia';
+  if (on && !ht.querySelector(".xhat")) ht.innerHTML = '<span class="xp">P<svg class="xhat" viewBox="0 0 66 66" aria-hidden="true"><defs><linearGradient id="xhg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8323a"/><stop offset="1" stop-color="#b0141e"/></linearGradient></defs><path d="M61 41 Q59 9 39 6 Q19 4 11 24 Q6 37 7 54 Q12 44 15 38 Q16 40 17 41 Z" fill="url(#xhg)"/><path d="M30 6 Q15 8 11 26 Q8 38 8 52 Q12 30 30 6Z" fill="rgba(0,0,0,.22)"/><path d="M56 40 Q55 18 43 10 Q53 20 51 40Z" fill="rgba(255,255,255,.2)"/><rect x="13" y="37" width="51" height="12" rx="6" fill="#f6f4ef"/><circle cx="7.5" cy="56" r="6.5" fill="#f6f4ef"/></svg></span>er la Maglia';
   else if (!on && ht.querySelector(".xhat")) ht.textContent = "Per la Maglia";
 }
 homeXmas();
