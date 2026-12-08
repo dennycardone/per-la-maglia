@@ -406,6 +406,11 @@ h1{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(56px,16vw
 .xm .htitle{position:relative}
 .xm .htitle::after{content:attr(data-t);position:absolute;inset:0;transform:translateY(-.045em);color:#f8fbff;-webkit-text-stroke:.09em #f8fbff;paint-order:stroke fill;text-shadow:none;pointer-events:none;
   -webkit-mask-image:linear-gradient(180deg,#000 0,#000 11%,transparent 19%);mask-image:linear-gradient(180deg,#000 0,#000 11%,transparent 19%);filter:drop-shadow(0 2px 1px rgba(120,150,190,.55))}
+#xgarland{position:absolute;left:0;right:0;top:0;height:30px;pointer-events:none;z-index:2;overflow:hidden}
+#xgarland svg{display:block;width:100%;height:30px}
+#xgarland .b{animation:xtw 2.6s ease-in-out infinite}
+@keyframes xtw{0%,100%{opacity:.6}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#xgarland .b{animation:none}}
 #xsnow{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.55;
   background-image:radial-gradient(1.6px 1.6px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 80px 120px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 140px 60px,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 190px 170px,#fff 50%,transparent 51%);
   background-size:220px 220px;animation:xsnow 26s linear infinite}
@@ -1171,7 +1176,7 @@ I18N.en = {
   "La tua squadra la segui ovunque: se scende, giochi per riportarla su": "You follow your team everywhere: if it goes down, play to bring it back up",
   "Primi verdetti venerdì 13 alle 20, primi cambi lunedì 16": "First verdicts Friday 13 at 8 pm, first moves Monday 16", "Forza ragazzi!": "Come on lads!",
   "Play Store · versione {v}": "Play Store · version {v}", "Aggiorna l'app": "Update the app", "Sul Play Store c'è la nuova versione di Per la Maglia: se non l'hai già fatto, aggiornala": "A new version of Per la Maglia is on the Play Store: update it if you haven't yet", "Apri il Play Store": "Open the Play Store",
-  "Il tuo profilo": "Your profile", "Non perdere i progressi": "Don't lose your progress", "Salva i dati con Google per evitare di perdere i tuoi progressi": "Save your data with Google so you never lose your progress", "Non ora": "Not now", "Neve · pallone invernale": "Snow · winter ball", "🎄 Quest'anno regala un posto in curva!": "🎄 This year, give someone a place in the stand!", "Atmosfera di Natale": "Christmas atmosphere", "Neve, lucine e pallone invernale fino all'Epifania.": "Snow, little lights and the winter ball until Epiphany.", "Gioca dall'app": "Play in the app", "Più fluida, a schermo intero e sempre a portata di mano dalla schermata Home. I tuoi punti restano gli stessi.": "Smoother, full screen and always one tap away on your Home screen. Your points stay the same.", "Scarica dal Play Store": "Get it on the Play Store",
+  "Il tuo profilo": "Your profile", "Non perdere i progressi": "Don't lose your progress", "Salva i dati con Google per evitare di perdere i tuoi progressi": "Save your data with Google so you never lose your progress", "Non ora": "Not now", "★ BUON NATALE ★": "★ MERRY CHRISTMAS ★", "Neve · pallone invernale": "Snow · winter ball", "🎄 Quest'anno regala un posto in curva!": "🎄 This year, give someone a place in the stand!", "Atmosfera di Natale": "Christmas atmosphere", "Neve, lucine e pallone invernale fino all'Epifania.": "Snow, little lights and the winter ball until Epiphany.", "Gioca dall'app": "Play in the app", "Più fluida, a schermo intero e sempre a portata di mano dalla schermata Home. I tuoi punti restano gli stessi.": "Smoother, full screen and always one tap away on your Home screen. Your points stay the same.", "Scarica dal Play Store": "Get it on the Play Store",
   "Ogni lunedì salgono di serie le prime 3 che hanno fatto punti e ne scendono altrettante: la tua squadra la segui ovunque": "Every Monday the top 3 that scored go up a division and as many go down: you follow your team wherever it goes",
   "In campo!": "Let's play!", "Promozioni e retrocessioni": "Promotion and relegation", "Ho capito": "Got it",
   "Quando:": "When:", "la settimana si chiude il venerdì alle 20. Il sabato mattina escono i verdetti e il lunedì le squadre iniziano nella nuova serie.": "the week closes on Friday at 8 pm. The verdicts come out on Saturday morning and on Monday the teams start in their new division.",
@@ -1218,7 +1223,7 @@ const PERF = { iv: [], prev: 0, skip: 1, ref: 16.7, n: 0, last: 0, slow: [], str
 const LIGHT = () => SET.quality === "leggera" || PERF.level >= 2;
 // Christmas atmosphere: from 8 December to Epiphany, unless turned off in the options
 const XMAS = () => { const d = new Date(), m = d.getMonth(), g = d.getDate(); return SET.xmas !== false && ((m === 11 && g >= 8) || (m === 0 && g <= 6)); };
-let snowNow = false, snowA = 0, flakes = [], xLightsT = -1e9;
+let snowNow = false, snowA = 0, flakes = [], xLightsT = -1e9, XTREE = null, xTreeC = null;
 // drawings per second: 120 Hz screens draw one frame out of two (it looks the same at 60);
 // at the last lightening step a 90 Hz screen that still cannot keep up draws a steady 45 instead of an uneven 45-90
 function paceSet(){ PERF.skip = PERF.ref < 10 || (PERF.level >= 3 && PERF.ref < 13) ? 2 : 1; PERF.n = 0; }
@@ -1552,6 +1557,25 @@ function drawBanner(g, x, y, w, h, t, text){
   [[x + 3, y + 2], [x + w - 3, y + 2]].forEach(([px, py]) => { g.beginPath(); g.moveTo(px, py); g.lineTo(px + (px < x + w / 2 ? -4 : 4), py - h * 0.28); g.stroke(); });
   g.textAlign = "left";
 }
+// a slim Christmas tree standing in the stands, behind the boards, with a gold star; returns where its lights are
+function drawXTree(g, cx, base, h){
+  const w = h * 0.62, lights = [];
+  g.save();
+  g.fillStyle = "#3a2716"; g.fillRect(cx - w * 0.06, base - h * 0.1, w * 0.12, h * 0.1);
+  const tiers = 4;
+  for (let i = 0; i < tiers; i++) {
+    const tb = base - h * 0.1 - i * h * 0.2, tw = w * (1 - i * 0.2), th = h * 0.34;
+    const gr = g.createLinearGradient(cx - tw / 2, 0, cx + tw / 2, 0); gr.addColorStop(0, "#0f3d24"); gr.addColorStop(0.5, "#1b5e36"); gr.addColorStop(1, "#0d321e");
+    g.fillStyle = gr; g.beginPath(); g.moveTo(cx - tw / 2, tb); g.quadraticCurveTo(cx, tb + th * 0.12, cx + tw / 2, tb); g.lineTo(cx, tb - th); g.closePath(); g.fill();
+    for (let j = 0; j < 4 - Math.floor(i / 2); j++) { const u = (j + 0.5) / (4 - Math.floor(i / 2)); lights.push([cx - tw * 0.42 + tw * 0.84 * u, tb - th * 0.08 - Math.sin(u * Math.PI) * th * 0.04]); }
+  }
+  // gold star
+  const sy = base - h * 0.1 - (tiers - 1) * h * 0.2 - h * 0.34, sr = Math.max(4, h * 0.07);
+  g.fillStyle = "#ffd25e"; g.shadowColor = "rgba(255,210,94,.8)"; g.shadowBlur = 10; g.beginPath();
+  for (let k = 0; k < 10; k++) { const r = k % 2 ? sr * 0.45 : sr, a = -Math.PI / 2 + k * Math.PI / 5; g.lineTo(cx + Math.cos(a) * r, sy + Math.sin(a) * r); }
+  g.closePath(); g.fill(); g.restore();
+  return lights;
+}
 function buildCrowd(){
   const t = TEAMS[teamIdx], { gy, farH, boardH, boardY, roofH } = L, th = THEMES[THEME];
   const c = bgCanvas || (bgCanvas = document.createElement("canvas")); c.width = Math.round(W * DPR); c.height = Math.round(H * DPR);
@@ -1615,11 +1639,11 @@ function buildCrowd(){
   });
   // advertising boards
   const pw = Math.max(150, W / 5);
-  const texts = ["PER LA MAGLIA", "FORZA " + t[0].toUpperCase()];
+  const texts = ["PER LA MAGLIA", "FORZA " + t[0].toUpperCase()], xm = XMAS();
   g.font = `700 ${Math.round(boardH * 0.6)}px "Barlow Condensed", sans-serif`; g.textAlign = "center"; g.textBaseline = "middle";
   for (let i = 0, x = 0; x < W; i++, x += pw) {
     g.fillStyle = i % 2 ? "#0b1424" : "#101d33"; g.fillRect(x, boardY, pw, boardH);
-    if (i % 2 === 0) { g.fillStyle = "rgba(255,207,90,.85)"; g.fillText(texts[0], x + pw / 2, boardY + boardH / 2 + 1); }
+    if (i % 2 === 0) { g.fillStyle = "rgba(255,207,90,.85)"; g.fillText(xm && i % 4 === 2 ? tr("★ BUON NATALE ★") : texts[0], x + pw / 2, boardY + boardH / 2 + 1); }
     g.fillStyle = "rgba(255,255,255,.08)"; g.fillRect(x, boardY, 1, boardH);
   }
   g.textAlign = "left";
@@ -1627,6 +1651,12 @@ function buildCrowd(){
   // the fans' banners hang over every other board, in the team's colours
   for (let i = 1, x = pw; x < W; i += 2, x += pw * 2) drawBanner(g, x + pw * 0.04, boardY - boardH * 0.12, pw * 0.92, boardH * 1.12, t, texts[1]);
   g.font = `700 ${Math.round(boardH * 0.6)}px "Barlow Condensed", sans-serif`;
+  XTREE = null;
+  if (xm) {   // the tree has its own layer, drawn in front of the crowd
+    const tc = xTreeC || (xTreeC = document.createElement("canvas")); tc.width = Math.round(W * DPR); tc.height = Math.round(boardY * DPR);
+    const tg = tc.getContext("2d"); tg.setTransform(DPR, 0, 0, DPR, 0, 0); tg.clearRect(0, 0, W, boardY);
+    XTREE = drawXTree(tg, W * 0.5, boardY, (boardY - roofH) * 0.5);
+  }
   // far half of the pitch, seen beyond the players
   const far = g.createLinearGradient(0, boardY + boardH, 0, gy); far.addColorStop(0, th.far[0]); far.addColorStop(1, th.far[1]);
   g.fillStyle = far; g.fillRect(0, boardY + boardH, W, farH);
@@ -3427,7 +3457,7 @@ function renderSettings(){
       if (key === "audio") { sfx.toggle(); syncSound(); }
       else if (key === "vibra") SET.vibra = !SET.vibra;
       else if (key === "quality") { SET.quality = LIGHT() ? "alta" : "leggera"; PERF.level = PERF.want = 0; store.set("pm.perf", 0); paceSet(); resize(); homeTheme(); }
-      else if (key === "xmas") { SET.xmas = SET.xmas === false; homeXmas(); }
+      else if (key === "xmas") { SET.xmas = SET.xmas === false; homeXmas(); buildCrowd(); }
       else if (key === "live") { SET.live = SET.live === false; if (!SET.live) { LIVE.q = []; liveHide(); } }
       else if (key === "cb") { SET.cb = !SET.cb; document.body.classList.toggle("cb", SET.cb); }
       saveSet(); renderSettings();
@@ -3849,7 +3879,7 @@ function emitDust(x, vx){
   for (let i = 0; i < 6; i++) wparts.push({ k: "dust", x: x + rr(-0.1, 0.1), y: 0.06, vx: vx * 0.08 + rr(-0.5, 0.5), vy: rr(0.1, 0.45), g: 0, life: 0.6, max: 0.6, size: rr(0.08, 0.14) });
 }
 function emitCelebration(){
-  const t = TEAMS[teamIdx], cols = [t[1], t[2], "#ffffff"];
+  const t = TEAMS[teamIdx], cols = [t[1], t[2], XMAS() ? "#ffcf5a" : "#ffffff"];
   for (let i = 0; i < (LIGHT() ? 40 : 130); i++) sparts.push({ k: "conf", x: rr(0, W), y: rr(-H * 0.15, L.boardY * 0.5), vx: rr(-25, 25), vy: rr(35, 95), life: rr(1.6, 2.8), size: rr(3, 5.5), col: cols[i % 3], rot: rr(0, 6), vr: rr(-8, 8) });
   for (let i = 0; i < 5; i++) sparts.push({ k: "smoke", x: W * (0.1 + i * 0.2) + rr(-20, 20), y: L.boardY - 6, vx: rr(-10, 10), vy: rr(-26, -12), life: 2.6, max: 2.6, size: rr(14, 22), col: t[1] === "#f2f2f2" ? "#ffcf5a" : t[1] });
 }
@@ -3937,6 +3967,7 @@ function drawScene(){
       }
     }
   }
+  if (XTREE && xTreeC) { ctx.drawImage(xTreeC, 0, 0, W, L.boardY); drawXTreeLights(); }
   if (flashT > 0) { ctx.globalAlpha = 0.3 * flashT; ctx.fillStyle = TEAMS[teamIdx][1]; ctx.fillRect(0, L.roofH, W, L.boardY - L.roofH); ctx.globalAlpha = 1; }
   drawStandFlags();
   drawSParts();
@@ -4285,17 +4316,34 @@ function drawTrail(v){
   trail.forEach((p, i) => { const q = S_(v, p[0], p[1]); ctx.globalAlpha = i / trail.length * 0.6; ctx.beginPath(); ctx.arc(q.x, q.y, Math.max(1.2, 0.05 * v.sc), 0, 7); ctx.fill(); });
   ctx.globalAlpha = 1;
 }
-// a string of small warm lights along the edge of the stand roof: they glow softly and, after a goal, light up one by one
+// a Christmas garland along the edge of the stand roof: a wire hanging in festoons, red, green, gold and white bulbs that glow softly
+// and, after a goal, light up one after the other
+const XCOL = [[255, 72, 72], [70, 210, 120], [255, 200, 80], [255, 244, 225]];
 function drawXLights(){
-  const y = L.roofH - 1, n = Math.max(18, Math.round(W / 34)), gap = W / n, now = performance.now(), tt = now / 1000, since = (now - xLightsT) / 1000;
-  ctx.save(); ctx.globalCompositeOperation = "lighter";
-  for (let i = 0; i < n; i++) {
-    const x = gap * (i + 0.5), sag = Math.sin((i % 3) / 3 * Math.PI) * 2;
-    const wave = since < 2.2 ? Math.max(0, 1 - Math.abs(since * 1.4 - i / n * 1.6) * 3) : 0;
-    const a = 0.32 + 0.1 * Math.sin(tt * 1.7 + i * 1.3) + wave * 0.68;
-    ctx.fillStyle = `rgba(255,206,120,${0.16 * a})`; ctx.beginPath(); ctx.arc(x, y + sag, 5.5, 0, 6.283); ctx.fill();
-    ctx.fillStyle = `rgba(255,232,180,${a})`; ctx.beginPath(); ctx.arc(x, y + sag, 1.7, 0, 6.283); ctx.fill();
+  const y0 = L.roofH, span = Math.max(70, W / 12), sag = Math.min(14, L.roofH * 0.55 + 6), per = 5, now = performance.now(), tt = now / 1000, since = (now - xLightsT) / 1000;
+  ctx.save();
+  ctx.strokeStyle = "rgba(20,40,28,.9)"; ctx.lineWidth = 1.2; ctx.beginPath();
+  for (let x = 0; x < W + span; x += span) { ctx.moveTo(x, y0); ctx.quadraticCurveTo(x + span / 2, y0 + sag * 2, x + span, y0); }
+  ctx.stroke();
+  ctx.globalCompositeOperation = "lighter";
+  let k = 0; const total = Math.ceil(W / span) * per;
+  for (let x = 0; x < W + span; x += span) for (let j = 1; j < per + 1; j++, k++) {
+    const u = j / (per + 1), bx = x + span * u, by = y0 + sag * 2 * 2 * u * (1 - u) * 0.98 + 2;   // point on the festoon
+    if (bx > W + 6) continue;
+    const c = XCOL[k % 4], wave = since < 2.4 ? Math.max(0, 1 - Math.abs(since * 1.3 - k / total * 1.7) * 3) : 0;
+    const a = 0.55 + 0.25 * Math.sin(tt * 1.6 + k * 1.7) + wave * 0.45;
+    ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${0.22 * a})`; ctx.beginPath(); ctx.arc(bx, by, 7, 0, 6.283); ctx.fill();
+    ctx.fillStyle = `rgba(${Math.min(255, c[0] + 40)},${Math.min(255, c[1] + 40)},${Math.min(255, c[2] + 40)},${Math.min(1, a)})`; ctx.beginPath(); ctx.ellipse(bx, by + 1, 2.2, 3, 0, 0, 6.283); ctx.fill();
   }
+  ctx.restore();
+}
+// the tree's lights twinkle (drawn with the tree, behind the players)
+function drawXTreeLights(){
+  const tt = performance.now() / 1000;
+  ctx.save(); ctx.globalCompositeOperation = "lighter";
+  for (let i = 0; i < XTREE.length; i++) { const p = XTREE[i], c = XCOL[i % 4], a = 0.45 + 0.4 * Math.sin(tt * 2.1 + i * 2.3);
+    ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${0.25 * a})`; ctx.beginPath(); ctx.arc(p[0], p[1], 4.5, 0, 6.283); ctx.fill();
+    ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${a})`; ctx.beginPath(); ctx.arc(p[0], p[1], 1.5, 0, 6.283); ctx.fill(); }
   ctx.restore();
 }
 function drawBall(v){
@@ -4578,6 +4626,17 @@ function homeXmas(){
   let f = $("xsnow");
   if (on && !f) { f = document.createElement("div"); f.id = "xsnow"; f.setAttribute("aria-hidden", "true"); ss.prepend(f); }
   if (f) f.hidden = !on;
+  let gl = $("xgarland");
+  if (on && !gl) {
+    gl = document.createElement("div"); gl.id = "xgarland"; gl.setAttribute("aria-hidden", "true");
+    const cols = ["#ff4848", "#46d278", "#ffc850", "#fff4e1"], span = 120, n = 20; let path = "", bulbs = "";
+    for (let i = 0; i < n; i++) { const x = i * span; path += `M${x} 2 Q${x + span / 2} 22 ${x + span} 2 `;
+      for (let j = 1; j <= 4; j++) { const u = j / 5, bx = x + span * u, by = 2 + 20 * 2 * u * (1 - u) * 0.98 + 3, c = cols[(i * 4 + j) % 4];
+        bulbs += `<g class="b" style="animation-delay:${((i * 4 + j) % 7) * 0.37}s"><circle cx="${bx}" cy="${by}" r="6" fill="${c}" opacity=".22"/><ellipse cx="${bx}" cy="${by + 1}" rx="2.4" ry="3.2" fill="${c}"/></g>`; } }
+    gl.innerHTML = `<svg viewBox="0 0 2400 30" preserveAspectRatio="xMinYMin slice"><path d="${path}" fill="none" stroke="#123a24" stroke-width="1.6"/>${bulbs}</svg>`;
+    ss.prepend(gl);
+  }
+  if (gl) gl.hidden = !on;
 }
 homeXmas();
 // "Gioca dall'app": Android players in the browser, in the home after the 1st game and once more after the 5th; closed only with the ✕
