@@ -1687,12 +1687,9 @@ function nextShot(){
   const fill = setup.chargeTime < 0.48 ? "rapida" : setup.chargeTime < 0.66 ? "media" : "lenta";
   const wx = [setup.rain ? "Pioggia" : "", windText(setup.wind)].filter(Boolean).join(" · ");
   $("setupInfo").textContent = ""; $("setupInfo").hidden = true;
-  const wasSnow = snowNow;
   snowNow = XMAS() && !!setup.rain;   // at Christmas the rain falls as snow: same heavy ball
   const wb = $("wxBar"); wb.innerHTML = "";
-  if (!demo && G && snowNow !== wasSnow) { const c = document.createElement("span"); c.className = "wxc snow"; c.textContent = tr(snowNow ? "Inizia a nevicare · palla pesante" : "Smette di nevicare"); wb.appendChild(c);
-    clearTimeout(snowNoteT); snowNoteT = setTimeout(() => { c.remove(); wb.hidden = !wb.childElementCount; }, 3500); }
-  if (setup.rain && !snowNow) { const c = document.createElement("span"); c.className = "wxc rain"; c.textContent = tr("Pioggia · palla pesante"); wb.appendChild(c); }
+  if (setup.rain) { const c = document.createElement("span"); c.className = "wxc " + (snowNow ? "snow" : "rain"); c.textContent = tr(snowNow ? "Neve · palla pesante" : "Pioggia · palla pesante"); wb.appendChild(c); }
   if (setup.wind) { const c = document.createElement("span"); c.className = "wxc " + (setup.wind > 0 ? "fav" : "con");
     c.textContent = tr(setup.wind > 0 ? "Vento a favore {n} m/s" : "Vento contro {n} m/s", { n: Math.round(Math.abs(setup.wind)) }) + (setup.wind > 0 ? " →" : " ←"); wb.appendChild(c); }
   wb.hidden = !wb.childElementCount;
