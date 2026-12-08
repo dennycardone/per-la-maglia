@@ -406,11 +406,11 @@ h1{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(56px,16vw
 .xm .htitle{position:relative}
 .xm .htitle::after{content:attr(data-t);position:absolute;inset:0;transform:translateY(-.045em);color:#f8fbff;-webkit-text-stroke:.09em #f8fbff;paint-order:stroke fill;text-shadow:none;pointer-events:none;
   -webkit-mask-image:linear-gradient(180deg,#000 0,#000 11%,transparent 19%);mask-image:linear-gradient(180deg,#000 0,#000 11%,transparent 19%);filter:drop-shadow(0 2px 1px rgba(120,150,190,.55))}
-#xgarland{position:absolute;left:0;right:0;top:0;height:30px;pointer-events:none;z-index:2;overflow:hidden}
-#xgarland svg{display:block;width:100%;height:30px}
-#xgarland .b{animation:xtw 2.6s ease-in-out infinite}
-@keyframes xtw{0%,100%{opacity:.6}50%{opacity:1}}
-@media (prefers-reduced-motion:reduce){#xgarland .b{animation:none}}
+.htitle .xp{position:relative;display:inline-block}
+.htitle .xhat{position:absolute;left:-.16em;top:-.36em;width:.66em;height:auto;transform:rotate(-14deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.45));pointer-events:none}
+/* a little snow on top of the team tiles */
+.xm .bj{position:relative}
+.xm .bj::before{content:"";position:absolute;left:3px;right:3px;top:-5px;height:11px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 14' preserveAspectRatio='none'%3E%3Cpath d='M0 7 Q0 1 6 1 Q20 -1 34 1.5 Q50 0 66 1.5 Q82 -0.5 94 1 Q100 1 100 7 V8 Q97 11 93 8 Q90 13 85 9 Q80 12 74 8.5 Q68 13.5 62 9 Q56 11 50 8.5 Q44 13 38 9 Q32 12 26 8.5 Q20 13 14 9 Q10 11 7 8.5 Q3 10 0 8 Z' fill='%23f4f8ff'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
 #xsnow{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.55;
   background-image:radial-gradient(1.6px 1.6px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 80px 120px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 140px 60px,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 190px 170px,#fff 50%,transparent 51%);
   background-size:220px 220px;animation:xsnow 26s linear infinite}
@@ -1176,7 +1176,7 @@ I18N.en = {
   "La tua squadra la segui ovunque: se scende, giochi per riportarla su": "You follow your team everywhere: if it goes down, play to bring it back up",
   "Primi verdetti venerdì 13 alle 20, primi cambi lunedì 16": "First verdicts Friday 13 at 8 pm, first moves Monday 16", "Forza ragazzi!": "Come on lads!",
   "Play Store · versione {v}": "Play Store · version {v}", "Aggiorna l'app": "Update the app", "Sul Play Store c'è la nuova versione di Per la Maglia: se non l'hai già fatto, aggiornala": "A new version of Per la Maglia is on the Play Store: update it if you haven't yet", "Apri il Play Store": "Open the Play Store",
-  "Il tuo profilo": "Your profile", "Non perdere i progressi": "Don't lose your progress", "Salva i dati con Google per evitare di perdere i tuoi progressi": "Save your data with Google so you never lose your progress", "Non ora": "Not now", "★ BUON NATALE ★": "★ MERRY CHRISTMAS ★", "Neve · pallone invernale": "Snow · winter ball", "🎄 Quest'anno regala un posto in curva!": "🎄 This year, give someone a place in the stand!", "Atmosfera di Natale": "Christmas atmosphere", "Neve, lucine e pallone invernale fino all'Epifania.": "Snow, little lights and the winter ball until Epiphany.", "Gioca dall'app": "Play in the app", "Più fluida, a schermo intero e sempre a portata di mano dalla schermata Home. I tuoi punti restano gli stessi.": "Smoother, full screen and always one tap away on your Home screen. Your points stay the same.", "Scarica dal Play Store": "Get it on the Play Store",
+  "Il tuo profilo": "Your profile", "Non perdere i progressi": "Don't lose your progress", "Salva i dati con Google per evitare di perdere i tuoi progressi": "Save your data with Google so you never lose your progress", "Non ora": "Not now", "★ BUON NATALE ★": "★ MERRY CHRISTMAS ★", "Inizia a nevicare": "It starts snowing", "Smette di nevicare": "It stops snowing", "🎄 Quest'anno regala un posto in curva!": "🎄 This year, give someone a place in the stand!", "Atmosfera di Natale": "Christmas atmosphere", "Neve, lucine e cappellini di Natale fino all'Epifania.": "Snow, little lights and the winter ball until Epiphany.", "Gioca dall'app": "Play in the app", "Più fluida, a schermo intero e sempre a portata di mano dalla schermata Home. I tuoi punti restano gli stessi.": "Smoother, full screen and always one tap away on your Home screen. Your points stay the same.", "Scarica dal Play Store": "Get it on the Play Store",
   "Ogni lunedì salgono di serie le prime 3 che hanno fatto punti e ne scendono altrettante: la tua squadra la segui ovunque": "Every Monday the top 3 that scored go up a division and as many go down: you follow your team wherever it goes",
   "In campo!": "Let's play!", "Promozioni e retrocessioni": "Promotion and relegation", "Ho capito": "Got it",
   "Quando:": "When:", "la settimana si chiude il venerdì alle 20. Il sabato mattina escono i verdetti e il lunedì le squadre iniziano nella nuova serie.": "the week closes on Friday at 8 pm. The verdicts come out on Saturday morning and on Monday the teams start in their new division.",
@@ -1223,7 +1223,7 @@ const PERF = { iv: [], prev: 0, skip: 1, ref: 16.7, n: 0, last: 0, slow: [], str
 const LIGHT = () => SET.quality === "leggera" || PERF.level >= 2;
 // Christmas atmosphere: from 8 December to Epiphany, unless turned off in the options
 const XMAS = () => { const d = new Date(), m = d.getMonth(), g = d.getDate(); return SET.xmas !== false && ((m === 11 && g >= 8) || (m === 0 && g <= 6)); };
-let snowNow = false, snowA = 0, flakes = [], xLightsT = -1e9, XTREE = null, xTreeC = null;
+let snowNow = false, snowA = 0, flakes = [], xLightsT = -1e9, snowNoteT = 0;
 // drawings per second: 120 Hz screens draw one frame out of two (it looks the same at 60);
 // at the last lightening step a 90 Hz screen that still cannot keep up draws a steady 45 instead of an uneven 45-90
 function paceSet(){ PERF.skip = PERF.ref < 10 || (PERF.level >= 3 && PERF.ref < 13) ? 2 : 1; PERF.n = 0; }
@@ -1557,25 +1557,6 @@ function drawBanner(g, x, y, w, h, t, text){
   [[x + 3, y + 2], [x + w - 3, y + 2]].forEach(([px, py]) => { g.beginPath(); g.moveTo(px, py); g.lineTo(px + (px < x + w / 2 ? -4 : 4), py - h * 0.28); g.stroke(); });
   g.textAlign = "left";
 }
-// a slim Christmas tree standing in the stands, behind the boards, with a gold star; returns where its lights are
-function drawXTree(g, cx, base, h){
-  const w = h * 0.62, lights = [];
-  g.save();
-  g.fillStyle = "#3a2716"; g.fillRect(cx - w * 0.06, base - h * 0.1, w * 0.12, h * 0.1);
-  const tiers = 4;
-  for (let i = 0; i < tiers; i++) {
-    const tb = base - h * 0.1 - i * h * 0.2, tw = w * (1 - i * 0.2), th = h * 0.34;
-    const gr = g.createLinearGradient(cx - tw / 2, 0, cx + tw / 2, 0); gr.addColorStop(0, "#0f3d24"); gr.addColorStop(0.5, "#1b5e36"); gr.addColorStop(1, "#0d321e");
-    g.fillStyle = gr; g.beginPath(); g.moveTo(cx - tw / 2, tb); g.quadraticCurveTo(cx, tb + th * 0.12, cx + tw / 2, tb); g.lineTo(cx, tb - th); g.closePath(); g.fill();
-    for (let j = 0; j < 4 - Math.floor(i / 2); j++) { const u = (j + 0.5) / (4 - Math.floor(i / 2)); lights.push([cx - tw * 0.42 + tw * 0.84 * u, tb - th * 0.08 - Math.sin(u * Math.PI) * th * 0.04]); }
-  }
-  // gold star
-  const sy = base - h * 0.1 - (tiers - 1) * h * 0.2 - h * 0.34, sr = Math.max(4, h * 0.07);
-  g.fillStyle = "#ffd25e"; g.shadowColor = "rgba(255,210,94,.8)"; g.shadowBlur = 10; g.beginPath();
-  for (let k = 0; k < 10; k++) { const r = k % 2 ? sr * 0.45 : sr, a = -Math.PI / 2 + k * Math.PI / 5; g.lineTo(cx + Math.cos(a) * r, sy + Math.sin(a) * r); }
-  g.closePath(); g.fill(); g.restore();
-  return lights;
-}
 function buildCrowd(){
   const t = TEAMS[teamIdx], { gy, farH, boardH, boardY, roofH } = L, th = THEMES[THEME];
   const c = bgCanvas || (bgCanvas = document.createElement("canvas")); c.width = Math.round(W * DPR); c.height = Math.round(H * DPR);
@@ -1651,12 +1632,6 @@ function buildCrowd(){
   // the fans' banners hang over every other board, in the team's colours
   for (let i = 1, x = pw; x < W; i += 2, x += pw * 2) drawBanner(g, x + pw * 0.04, boardY - boardH * 0.12, pw * 0.92, boardH * 1.12, t, texts[1]);
   g.font = `700 ${Math.round(boardH * 0.6)}px "Barlow Condensed", sans-serif`;
-  XTREE = null;
-  if (xm) {   // the tree has its own layer, drawn in front of the crowd
-    const tc = xTreeC || (xTreeC = document.createElement("canvas")); tc.width = Math.round(W * DPR); tc.height = Math.round(boardY * DPR);
-    const tg = tc.getContext("2d"); tg.setTransform(DPR, 0, 0, DPR, 0, 0); tg.clearRect(0, 0, W, boardY);
-    XTREE = drawXTree(tg, W * 0.5, boardY, (boardY - roofH) * 0.5);
-  }
   // far half of the pitch, seen beyond the players
   const far = g.createLinearGradient(0, boardY + boardH, 0, gy); far.addColorStop(0, th.far[0]); far.addColorStop(1, th.far[1]);
   g.fillStyle = far; g.fillRect(0, boardY + boardH, W, farH);
@@ -1710,9 +1685,11 @@ function nextShot(){
   const fill = setup.chargeTime < 0.48 ? "rapida" : setup.chargeTime < 0.66 ? "media" : "lenta";
   const wx = [setup.rain ? "Pioggia" : "", windText(setup.wind)].filter(Boolean).join(" · ");
   $("setupInfo").textContent = ""; $("setupInfo").hidden = true;
-  snowNow = XMAS() && !setup.rain && Math.random() < 0.3;
+  const wasSnow = snowNow;
+  snowNow = XMAS() && !setup.rain && (snowNow ? Math.random() > 0.15 : Math.random() < 0.12);   // it snows for a while, not on and off
   const wb = $("wxBar"); wb.innerHTML = "";
-  if (snowNow) { const c = document.createElement("span"); c.className = "wxc snow"; c.textContent = tr("Neve · pallone invernale"); wb.appendChild(c); }
+  if (!demo && G && snowNow !== wasSnow) { const c = document.createElement("span"); c.className = "wxc snow"; c.textContent = tr(snowNow ? "Inizia a nevicare" : "Smette di nevicare"); wb.appendChild(c);
+    clearTimeout(snowNoteT); snowNoteT = setTimeout(() => { c.remove(); wb.hidden = !wb.childElementCount; }, 3500); }
   if (setup.rain) { const c = document.createElement("span"); c.className = "wxc rain"; c.textContent = tr("Pioggia · palla pesante"); wb.appendChild(c); }
   if (setup.wind) { const c = document.createElement("span"); c.className = "wxc " + (setup.wind > 0 ? "fav" : "con");
     c.textContent = tr(setup.wind > 0 ? "Vento a favore {n} m/s" : "Vento contro {n} m/s", { n: Math.round(Math.abs(setup.wind)) }) + (setup.wind > 0 ? " →" : " ←"); wb.appendChild(c); }
@@ -3445,7 +3422,7 @@ function renderSettings(){
     ["vibra", "Vibrazione", canVibrate ? "Piccoli colpi al tiro e al gol." : "Non disponibile su questo telefono.", SET.vibra && canVibrate, !canVibrate],
     ["quality", "Grafica leggera", "Meno effetti, per telefoni meno potenti.", LIGHT(), null],
     ["live", "Sfottò in partita", "Mostra gli sfottò degli altri tifosi mentre giochi.", SET.live !== false, null],
-    ["xmas", "Atmosfera di Natale", "Neve, lucine e pallone invernale fino all'Epifania.", SET.xmas !== false, null],
+    ["xmas", "Atmosfera di Natale", "Neve, lucine e cappellini di Natale fino all'Epifania.", SET.xmas !== false, null],
     ["cb", "Colori per daltonici", "Errori in blu invece che in rosso, contorni più marcati.", SET.cb, null]
   ];
   for (const [key, title, desc, on, disabled] of items) {
@@ -3967,7 +3944,6 @@ function drawScene(){
       }
     }
   }
-  if (XTREE && xTreeC) { ctx.drawImage(xTreeC, 0, 0, W, L.boardY); drawXTreeLights(); }
   if (flashT > 0) { ctx.globalAlpha = 0.3 * flashT; ctx.fillStyle = TEAMS[teamIdx][1]; ctx.fillRect(0, L.roofH, W, L.boardY - L.roofH); ctx.globalAlpha = 1; }
   drawStandFlags();
   drawSParts();
@@ -4244,9 +4220,23 @@ function person(v, x, lift, kit, o){
     const mood = o.pose === "despair" ? "sad" : (o.pose === "cheer" || o.pose === "plane" || o.pose === "fist" || o.pose === "slide") ? "joy" : (o.kick || (!o.gloves && o.run == null)) ? "focus" : "smile";
     pmFace(hp.x, hp.y, HR, dir, SKIN, o.brow || pmTone(hairCol, -0.2), mood);
   }
-  pmHair(hp.x, hp.y, HR, hairCol, style, dir, true);
-  if (o.band) { ctx.fillStyle = o.band; ctx.beginPath(); ctx.roundRect(hp.x - HR, hp.y - HR * 0.5, HR * 2, Math.max(2, HR * 0.23), HR * 0.1); ctx.fill(); }
+  if (!XMAS() || style === "long" || style === "afro") pmHair(hp.x, hp.y, HR, hairCol, style, dir, true);   // at Christmas the hat covers short hair
+  if (o.band && !XMAS()) { ctx.fillStyle = o.band; ctx.beginPath(); ctx.roundRect(hp.x - HR, hp.y - HR * 0.5, HR * 2, Math.max(2, HR * 0.23), HR * 0.1); ctx.fill(); }
+  if (XMAS()) santaHat(hp.x, hp.y, HR, dir);
   ctx.lineCap = "butt";
+}
+// Christmas: a red Santa hat with a white brim, its tip falling behind the head and a white pompom
+function santaHat(hx, hy, R, dir){
+  const by = hy - R * 0.5, back = -dir;
+  ctx.save();
+  ctx.fillStyle = "#c8202a"; ctx.beginPath();
+  ctx.moveTo(hx - R * 0.98, by); ctx.quadraticCurveTo(hx - R * 0.6, hy - R * 1.75, hx + back * R * 0.35, hy - R * 1.85);
+  ctx.quadraticCurveTo(hx + back * R * 1.25, hy - R * 1.7, hx + back * R * 1.45, hy - R * 0.85);
+  ctx.quadraticCurveTo(hx + back * R * 0.9, hy - R * 1.2, hx + R * 0.98, by); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = "rgba(0,0,0,.18)"; ctx.beginPath(); ctx.moveTo(hx + back * R * 0.1, hy - R * 1.7); ctx.quadraticCurveTo(hx + back * R * 1.1, hy - R * 1.55, hx + back * R * 1.38, hy - R * 0.9); ctx.quadraticCurveTo(hx + back * R * 0.8, hy - R * 1.25, hx + back * R * 0.1, hy - R * 1.7); ctx.fill();
+  ctx.fillStyle = "#f6f4ef"; ctx.beginPath(); ctx.roundRect(hx - R * 1.08, by - R * 0.2, R * 2.16, R * 0.42, R * 0.21); ctx.fill();
+  ctx.beginPath(); ctx.arc(hx + back * R * 1.45, hy - R * 0.8, R * 0.26, 0, 6.283); ctx.fill();
+  ctx.restore();
 }
 function shade(hex){ const n = parseInt(hex.slice(1), 16); const f = 0.72; return `rgb(${(n >> 16 & 255) * f | 0},${(n >> 8 & 255) * f | 0},${(n & 255) * f | 0})`; }
 
@@ -4335,15 +4325,6 @@ function drawXLights(){
     ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${0.22 * a})`; ctx.beginPath(); ctx.arc(bx, by, 7, 0, 6.283); ctx.fill();
     ctx.fillStyle = `rgba(${Math.min(255, c[0] + 40)},${Math.min(255, c[1] + 40)},${Math.min(255, c[2] + 40)},${Math.min(1, a)})`; ctx.beginPath(); ctx.ellipse(bx, by + 1, 2.2, 3, 0, 0, 6.283); ctx.fill();
   }
-  ctx.restore();
-}
-// the tree's lights twinkle (drawn with the tree, behind the players)
-function drawXTreeLights(){
-  const tt = performance.now() / 1000;
-  ctx.save(); ctx.globalCompositeOperation = "lighter";
-  for (let i = 0; i < XTREE.length; i++) { const p = XTREE[i], c = XCOL[i % 4], a = 0.45 + 0.4 * Math.sin(tt * 2.1 + i * 2.3);
-    ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${0.25 * a})`; ctx.beginPath(); ctx.arc(p[0], p[1], 4.5, 0, 6.283); ctx.fill();
-    ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${a})`; ctx.beginPath(); ctx.arc(p[0], p[1], 1.5, 0, 6.283); ctx.fill(); }
   ctx.restore();
 }
 function drawBall(v){
@@ -4626,17 +4607,9 @@ function homeXmas(){
   let f = $("xsnow");
   if (on && !f) { f = document.createElement("div"); f.id = "xsnow"; f.setAttribute("aria-hidden", "true"); ss.prepend(f); }
   if (f) f.hidden = !on;
-  let gl = $("xgarland");
-  if (on && !gl) {
-    gl = document.createElement("div"); gl.id = "xgarland"; gl.setAttribute("aria-hidden", "true");
-    const cols = ["#ff4848", "#46d278", "#ffc850", "#fff4e1"], span = 120, n = 20; let path = "", bulbs = "";
-    for (let i = 0; i < n; i++) { const x = i * span; path += `M${x} 2 Q${x + span / 2} 22 ${x + span} 2 `;
-      for (let j = 1; j <= 4; j++) { const u = j / 5, bx = x + span * u, by = 2 + 20 * 2 * u * (1 - u) * 0.98 + 3, c = cols[(i * 4 + j) % 4];
-        bulbs += `<g class="b" style="animation-delay:${((i * 4 + j) % 7) * 0.37}s"><circle cx="${bx}" cy="${by}" r="6" fill="${c}" opacity=".22"/><ellipse cx="${bx}" cy="${by + 1}" rx="2.4" ry="3.2" fill="${c}"/></g>`; } }
-    gl.innerHTML = `<svg viewBox="0 0 2400 30" preserveAspectRatio="xMinYMin slice"><path d="${path}" fill="none" stroke="#123a24" stroke-width="1.6"/>${bulbs}</svg>`;
-    ss.prepend(gl);
-  }
-  if (gl) gl.hidden = !on;
+  const ht = $("htitle");
+  if (on && !ht.querySelector(".xhat")) ht.innerHTML = '<span class="xp">P<svg class="xhat" viewBox="0 0 60 50" aria-hidden="true"><path d="M6 38 Q12 10 34 6 Q52 6 56 30 Q46 18 50 38 Z" fill="#c8202a"/><path d="M34 6 Q50 7 55 28 Q47 17 34 6Z" fill="rgba(0,0,0,.18)"/><rect x="2" y="34" width="52" height="11" rx="5.5" fill="#f6f4ef"/><circle cx="55" cy="32" r="6" fill="#f6f4ef"/></svg></span>er la Maglia';
+  else if (!on && ht.querySelector(".xhat")) ht.textContent = "Per la Maglia";
 }
 homeXmas();
 // "Gioca dall'app": Android players in the browser, in the home after the 1st game and once more after the 5th; closed only with the ✕
