@@ -1769,13 +1769,13 @@ const SB = { url: "https://dhjnawjtqqkrcymycway.supabase.co",
   key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRoam5hd2p0cXFrcmN5bXljd2F5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI0Nzc1MDIsImV4cCI6MjEwODA1MzUwMn0.i28bdNPelalL73rx1KmJnJfi3e9aYBAMVhjpYepvisQ" };
 // the last data received from the server, per league, kept on the phone: shown at start-up until fresh data arrives
 const SERVER = true;
-function saveSnap(){ store.set("pm.snap." + srv.league, { sid: srv.sid, at: Date.now(), legacy: srv.legacy, week: srv.week, records: srv.records, mvp: srv.mvp, winners: srv.winners }); }
+function saveSnap(){ store.set("pm.snap." + srv.league, { sid: srv.sid, at: Date.now(), week: srv.week, records: srv.records, mvp: srv.mvp, winners: srv.winners }); }
 function svData(){
   if (srv.ok && srv.league === LEAGUE) return srv;
   const s = store.get("pm.snap." + LEAGUE, null);
   return s && s.week && s.winners ? s : null;
 }
-const srv = { legacy: false, league: null, mvp: {}, hist: {}, histAt: {}, ok: false, uid: null, sid: null, week: {}, records: {}, winners: [], fans: {}, fansAt: {}, mine: {}, loading: false };
+const srv = { league: null, mvp: {}, hist: {}, histAt: {}, ok: false, uid: null, sid: null, week: {}, records: {}, winners: [], fans: {}, fansAt: {}, mine: {}, loading: false };
 let authJob = null;   // the renewal (or first sign-up) in progress, shared by every request
 async function sbAuth(){
   let ses = store.get("pm.session", null);
@@ -1808,7 +1808,7 @@ async function sbAuth(){
   try { return await authJob; } finally { authJob = null; }
 }
 // public reads (rankings, honours, sfottò, the week's line-up) need no profile: a visitor who has not played yet reads them as a guest,
-// and a profile is made only when it is really needed (first game sent, a name saved, a sfottò written, an invite)
+// and a profile is made only when it is really needed (first league game started, a name saved, a sfottò written, an invite)
 async function sb(path, opt = {}){
   const guest = (!opt.body || opt.pub) && !store.get("pm.session", null);
   let tok = SB.key;
@@ -1898,34 +1898,23 @@ async function srvLoad(){
     if (store.get("pm.session", null)) { const ses = await sbAuth(); srv.uid = ses.uid; } else srv.uid = null;
     if (!srv.membersAt || Date.now() - srv.membersAt > 10 * 60000 || (MEMBERS && MEMBERS.season !== isoWeekNow())) { srv.membersAt = Date.now(); await srvMembers(); }
     const sid = seasonId(), q = encodeURIComponent(sid), lg = LEAGUE;
-    let week, rec, win, mine, mvp = [];
-    try {
-      const L = "league=eq." + LEAGUE + "&";
-      [week, rec, win, mine, mvp] = await Promise.all([
-        sb(`team_week?${L}season=eq.${q}&select=team,pts,fans`),
-        sb(`team_record?${L}season=eq.${q}&select=team,pts,nick`),
-        sb(`season_winners?${L}season=lt.${encodeURIComponent(honoursCut())}&select=season,team,pts,fans,mvp_nick,mvp_pts&order=season.desc&limit=200`),
-        srv.uid ? sb(`player_team_stats?${L}player_id=eq.${srv.uid}&select=*`) : [],
-        sb(`team_mvp?${L}season=eq.${q}&select=team,nick,pts`)
-      ]);
-      srv.legacy = false;
-    } catch (e) {
-      // database not yet updated with leagues: read the first version of the tables
-      srv.legacy = true;
-      [week, rec, win, mine] = await Promise.all([
-        sb(`team_week?season=eq.${q}&select=team,pts,fans`),
-        sb(`team_record?season=eq.${q}&select=team,pts,nick`),
-        sb(`season_winners?season=lt.${encodeURIComponent(honoursCut())}&select=season,team,pts&order=season.desc&limit=200`),
-        srv.uid ? sb(`player_team_stats?player_id=eq.${srv.uid}&select=*`) : []
-      ]);
-    }
+    const L = "league=eq." + LEAGUE + "&", cut = honoursCut(), winKey = lg + cut;
+    // the honours change once a week: read them again only when the finished weeks change
+    const [week, rec, win, mine, mvp] = await Promise.all([
+      sb(`team_week?${L}season=eq.${q}&select=team,pts,fans`),
+      sb(`team_record?${L}season=eq.${q}&select=team,pts,nick`),
+      srv.winKey === winKey ? srv.winners : sb(`season_winners?${L}season=lt.${encodeURIComponent(cut)}&select=season,team,pts,fans,mvp_nick,mvp_pts&order=season.desc&limit=200`),
+      srv.uid ? sb(`player_team_stats?${L}player_id=eq.${srv.uid}&select=*`) : [],
+      sb(`team_mvp?${L}season=eq.${q}&select=team,nick,pts`)
+    ]);
+    srv.winKey = winKey;
     srv.sid = sid; srv.week = {}; week.forEach(w => srv.week[w.team] = { pts: +w.pts, fans: w.fans });
     srv.records = {}; rec.forEach(x => srv.records[x.team] = { pts: x.pts, name: x.nick });
     srv.mvp = {}; mvp.forEach(x => srv.mvp[x.team] = { name: x.nick, pts: +x.pts });
     srv.winners = win; srv.mine = {}; mine.forEach(m => srv.mine[m.team] = m);
     if (srv.fansSid !== sid || srv.fansLeague !== lg) { srv.fans = {}; srv.fansAt = {}; srv.fansAll = false; }
     srv.ok = true; srv.league = lg; saveSnap();
-    if (!srv.legacy) srvFansAll(sid, lg);
+    srvFansAll(sid, lg);
     await srvFlush();
     srvPing(); srvRefs();
   } catch (e) { console.warn("server", e); }
@@ -1953,25 +1942,31 @@ async function srvFans(team){
   if (srv.fansAt[team] && Date.now() - srv.fansAt[team] < 20000) return;
   srv.fansAt[team] = Date.now();
   try {
-    const q = `team_fans?${srv.legacy ? "" : "league=eq." + LEAGUE + "&"}season=eq.${encodeURIComponent(seasonId())}&team=eq.${encodeURIComponent(team)}&order=pts.desc&limit=200&select=player_id,nick,pts`;
+    const q = `team_fans?league=eq.${LEAGUE}&season=eq.${encodeURIComponent(seasonId())}&team=eq.${encodeURIComponent(team)}&order=pts.desc&limit=200&select=player_id,nick,pts`;
     srv.fans[team] = (await fansQuery(q)).map(fanRow);
   } catch (e) { srv.fansAt[team] = 0; }
   renderRanks();
 }
 // games that could not be sent wait on the phone and go out at the next chance
-async function srvFlush(){
-  const queue = store.get("pm.queue", []);
-  while (queue.length) {
+// one flush at a time (two at once sent the same game twice), and the queue is read again at every step,
+// so a game added while sending is never overwritten by an old copy of the queue
+let flushJob = null;
+function srvFlush(){ return flushJob || (flushJob = flushQueue().finally(() => { flushJob = null; })); }
+async function flushQueue(){
+  const next = () => store.set("pm.queue", store.get("pm.queue", []).slice(1));
+  for (let i = 0, q0; i < 25 && (q0 = store.get("pm.queue", [])[0]); i++) {   // the cap stops a loop if the phone cannot save the queue
     try {
-      const b = Object.assign({}, queue[0]), gid = b._gid; delete b._gid;
-      let id;
-      if (srv.legacy) { delete b.p_league; id = await sb("rpc/submit_game", { body: b }); }
-      else id = await sb("rpc/submit_game_v2", { body: b });
+      const b = Object.assign({}, q0), gid = b._gid; delete b._gid;
+      const id = await sb("rpc/submit_game_v2", { body: b });
       if (gid && id) { const m = store.get("pm.gameIds", {}); m[gid] = id; const keys = Object.keys(m); if (keys.length > 30) delete m[keys[0]]; store.set("pm.gameIds", m); }
       if (id && store.get("pm.ref", "") && !store.get("pm.refDone", false)) { try { await sb("rpc/claim_referral", { body: { p_code: store.get("pm.ref", "") } }); store.set("pm.refDone", true); } catch (e) {} }
     }
-    catch (e) { if (/^4\d\d/.test(e.message) && !/too fast/.test(e.message)) queue.shift(); else break; store.set("pm.queue", queue); if (/closed/.test(e.message)) toast(tr("Partita finita a stadio chiuso: vale come allenamento")); continue; }
-    queue.shift(); store.set("pm.queue", queue);
+    catch (e) {
+      if (!/^4\d\d/.test(e.message) || /too fast/.test(e.message)) break;   // offline or too soon: the game waits for the next try
+      if (/closed/.test(e.message)) toast(tr("Partita finita a stadio chiuso: vale come allenamento"));
+      else window.__errs.push({ msg: "partita rifiutata: " + e.message.slice(0, 200), src: "submit" });
+    }
+    next();
   }
 }
 function srvSubmit(team, g, dur){
@@ -1986,14 +1981,8 @@ async function srvHistory(sid){
   if (srv.hist[sid] && Date.now() - (srv.histAt[sid] || 0) < 60000) return;
   srv.histAt[sid] = Date.now();
   try {
-    if (srv.legacy) {
-      const [w, rc] = await Promise.all([sb(`team_week?season=eq.${encodeURIComponent(sid)}&select=team,pts,fans`), sb(`team_record?season=eq.${encodeURIComponent(sid)}&select=team,pts,nick`)]);
-      const rec = {}; rc.forEach(x => rec[x.team] = x);
-      srv.hist[sid] = w.sort((a, b) => b.pts - a.pts).map(x => ({ team: x.team, pts: +x.pts, mvp: null, rec: rec[x.team] ? { pts: rec[x.team].pts, name: rec[x.team].nick } : null }));
-    } else {
-      const rows = await sb(`week_history?league=eq.${LEAGUE}&season=eq.${encodeURIComponent(sid)}&select=*&order=pos.asc`);
-      srv.hist[sid] = rows.map(x => ({ team: x.team, pts: +x.pts, mvp: x.mvp_nick ? { name: x.mvp_nick, pts: +x.mvp_pts } : null, rec: x.rec_nick ? { pts: x.rec_pts, name: x.rec_nick } : null }));
-    }
+    const rows = await sb(`week_history?league=eq.${LEAGUE}&season=eq.${encodeURIComponent(sid)}&select=*&order=pos.asc`);
+    srv.hist[sid] = rows.map(x => ({ team: x.team, pts: +x.pts, mvp: x.mvp_nick ? { name: x.mvp_nick, pts: +x.mvp_pts } : null, rec: x.rec_nick ? { pts: x.rec_pts, name: x.rec_nick } : null }));
   } catch (e) { srv.histAt[sid] = 0; }
   renderHistory();
 }
@@ -2138,7 +2127,7 @@ function teamRows(extra){
 }
 function teamMvps(sid){
   const d = svData();
-  if (d) return sid === d.sid && !d.legacy ? d.mvp : {};
+  if (d) return sid === d.sid ? d.mvp : {};
   if (SERVER) return {};
   const out = {}, f = (store.get("cucchiaio.fans", {})[sid]) || {};
   for (const [team, fans] of Object.entries(f)) { const top = Object.entries(fans).sort((a, b) => b[1] - a[1])[0]; if (top && top[1] > 0) out[team] = { name: top[0], pts: top[1] }; }
@@ -2388,6 +2377,8 @@ function startGame(){
   $("startScreen").hidden = true; $("overScreen").hidden = true; $("hud").hidden = false; $("info").hidden = false;
   $("coach").hidden = true;
   G.training = !leagueOpen(); $("trainTag").hidden = !G.training;
+  // the profile is made before the first game starts: the server checks that a game is not longer than the time since then
+  if (!G.training && SERVER && !store.get("pm.session", null)) sbAuth().catch(() => {});
   G.practice = false;
   $("guide").hidden = true; guideText = "";
   lastCharge = null; nextShot(); phase = "ready"; updateHud();
@@ -2981,7 +2972,7 @@ async function sendSay(){
   SAY.sending = true; renderSay();
   const t = TEAMS[teamIdx][0], nick = cleanNick(store.get("cucchiaio.nick", "")) || "Tifoso";
   let ok = false;
-  if (srv.ok && !srv.legacy) {
+  if (srv.ok) {
     try {
       let gid = (store.get("pm.gameIds", {}))[SAY.gid];
       if (!gid) { await srvFlush(); gid = (store.get("pm.gameIds", {}))[SAY.gid]; }
@@ -3004,7 +2995,7 @@ $("sayBtn").onclick = () => { if (SAY.sent || SAY.sending) return; kbdOpen(false
 // ---------- Banter wall of the league ----------
 let tauntFrom = "startScreen";
 async function loadTaunts(){
-  if (srv.ok && !srv.legacy && Date.now() - (srv.tauntsAt || 0) > 15000) {
+  if (srv.ok && Date.now() - (srv.tauntsAt || 0) > 15000) {
     srv.tauntsAt = Date.now();
     const q = `taunts?league=eq.${LEAGUE}&season=eq.${encodeURIComponent(seasonId())}&order=created_at.desc&limit=80&select=id,nick,team,body,created_at,player_id`;
     try { srv.taunts = await sb(q + ",games(score)").catch(() => sb(q)); }
@@ -3084,7 +3075,7 @@ function liveReset(){ LIVE.since = new Date(Date.now() - 5000).toISOString(); LI
 function liveHide(){ const el = $("liveT"); el.classList.remove("on"); clearTimeout(LIVE.t1); clearTimeout(LIVE.t2); LIVE.showing = false; LIVE.t2 = setTimeout(() => { if (!LIVE.showing) el.hidden = true; }, 400); }
 const liveOn = () => SET.live !== false && inMatchNow() && !$("hud").hidden;
 async function livePoll(){
-  if (!liveOn() || !srv.ok || srv.legacy || !LIVE.since) return;
+  if (!liveOn() || !srv.ok || !LIVE.since) return;
   try {
     const rows = await sb(`taunts?league=eq.${LEAGUE}&season=eq.${encodeURIComponent(seasonId())}&created_at=gt.${encodeURIComponent(LIVE.since)}&order=created_at.asc&limit=5&select=id,nick,team,body,created_at,player_id`);
     const blocked = store.get("pm.blocked", []), reported = store.get("pm.reported", []);

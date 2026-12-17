@@ -17,9 +17,10 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
   // the page itself: try the network first so updates arrive, fall back to the cache offline
   if (req.mode === "navigate") {
+    // only good answers replace the offline copy (a server error page must never become the offline game)
     // only the game page is stored as the offline copy; privacy and terms pages are cached under their own name
     const root = new URL(self.registration.scope).pathname, isGame = url.pathname === root || url.pathname === root + "index.html";
-    e.respondWith(fetch(req, { cache: "no-store" }).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put(isGame ? "./index.html" : req, copy)); return r; })
+    e.respondWith(fetch(req, { cache: "no-store" }).then(r => { if (r.ok && !r.redirected) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(isGame ? "./index.html" : req, copy)); } return r; })
       .catch(() => isGame ? caches.match("./index.html") : caches.match(req)));
     return;
   }
