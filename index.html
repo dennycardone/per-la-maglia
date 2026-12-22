@@ -1872,7 +1872,7 @@ const badgeOf = n => BADGES.filter(b => n >= b[0]).pop() || null;
 const nextBadge = n => BADGES.find(b => n < b[0]) || null;
 async function srvRefs(){
   if (!store.get("pm.session", null)) return;
-  try { const n = await sb("rpc/my_referrals", { body: {} }); srv.refs = +n || 0; store.set("pm.refs", srv.refs); } catch (e) {}
+  try { const n = await sb("rpc/my_referrals", { body: {} }); srv.refs = +n || 0; store.set("pm.refs", srv.refs); } catch (e) { return; }   // no count, no news: next time
   // the friends who joined since the last look: their names (script 015) or, before it, just how many
   try {
     const seen = store.get("pm.refSeen", null);
@@ -1911,17 +1911,20 @@ function applyMembers(M){
   buildLeagues(); followTeams(); TEAMS = LEAGUE_TEAMS[LEAGUE];
   const name = store.get(teamKey(), ""), i = TEAMS.findIndex(t => t[0] === name);
   teamChosen = i >= 0; teamIdx = i >= 0 ? i : 0;
-  if (LEAGUE !== before) Object.assign(srv, { week: {}, records: {}, mvp: {}, winners: [], mine: {}, fans: {}, fansAt: {}, hist: {}, histAt: {}, sid: null, ok: false, taunts: null, tauntsAt: 0 });
+  if (LEAGUE !== before) srvReset();
   renderLeagues(); if (mapBefore !== JSON.stringify(M.map) || LEAGUE !== before) { renderTeams(); buildCrowd(); }
   renderHome(); renderRanks();
   if (LEAGUE !== before) srvLoad();
 }
+// another division on screen: forget everything read for the one before
+function srvReset(){ Object.assign(srv, { week: {}, records: {}, mvp: {}, winners: [], winKey: null, mine: {}, fans: {}, fansAt: {}, hist: {}, histAt: {}, sid: null, ok: false, taunts: null, tauntsAt: 0 }); }
 async function srvLoad(){
   if (srv.loading) return; srv.loading = true;
+  let lg = LEAGUE;
   try {
     if (store.get("pm.session", null)) { const ses = await sbAuth(); srv.uid = ses.uid; } else srv.uid = null;
     if (!srv.membersAt || Date.now() - srv.membersAt > 10 * 60000 || (MEMBERS && MEMBERS.season !== isoWeekNow())) { srv.membersAt = Date.now(); await srvMembers(); }
-    const sid = seasonId(), q = encodeURIComponent(sid), lg = LEAGUE;
+    const sid = seasonId(), q = encodeURIComponent(sid); lg = LEAGUE;
     const L = "league=eq." + LEAGUE + "&", cut = honoursCut(), winKey = lg + cut;
     // the honours change once a week: read them again only when the finished weeks change
     const [week, rec, win, mine, mvp] = await Promise.all([
@@ -1931,6 +1934,7 @@ async function srvLoad(){
       srv.uid ? sb(`player_team_stats?${L}player_id=eq.${srv.uid}&select=*`) : [],
       sb(`team_mvp?${L}season=eq.${q}&select=team,nick,pts`)
     ]);
+    if (LEAGUE !== lg) throw new Error("league changed");   // these rows belong to the division left meanwhile
     srv.winKey = winKey;
     srv.sid = sid; srv.week = {}; week.forEach(w => srv.week[w.team] = { pts: +w.pts, fans: w.fans });
     srv.records = {}; rec.forEach(x => srv.records[x.team] = { pts: x.pts, name: x.nick });
@@ -1943,6 +1947,7 @@ async function srvLoad(){
     srvPing(); srvRefs();
   } catch (e) { console.warn("server", e); }
   srv.loading = false;
+  if (LEAGUE !== lg) return srvLoad();   // the player changed division while loading
   renderRanks(); if (!$("profileScreen").hidden) renderProfile(); if (!$("startScreen").hidden) renderHome();
 }
 // who played for each team this week: all teams of the division in one go, so opening a team is instant
@@ -1986,7 +1991,7 @@ async function flushQueue(){
       if (id && store.get("pm.ref", "") && !store.get("pm.refDone", false)) { try { await sb("rpc/claim_referral", { body: { p_code: store.get("pm.ref", "") } }); store.set("pm.refDone", true); } catch (e) {} }
     }
     catch (e) {
-      if (!/^4\d\d/.test(e.message) || /too fast/.test(e.message)) break;   // offline or too soon: the game waits for the next try
+      if (!/^400 /.test(e.message) || /too fast/.test(e.message)) break;   // only a 400 means "this game is not valid": anything else (offline, 401, 404, 429, too soon) waits for the next try
       if (/closed/.test(e.message)) toast(tr("Partita finita a stadio chiuso: vale come allenamento"));
       else window.__errs.push({ msg: "partita rifiutata: " + e.message.slice(0, 200), src: "submit" });
     }
@@ -2806,10 +2811,10 @@ function renderHome(){
 const niceUp = v => { v = Math.max(1, Math.ceil(v)); const p = 10 ** Math.max(0, Math.floor(Math.log10(v)) - 1); return Math.ceil(v / p) * p; };
 function teamNeed(rows, i){
   const r = rows[i]; if (!r) return null;
-  const n = rows.length, dn = swapsDown(), up = swapsUp(), pts = v => (+v || 0), fmt = v => niceUp(v).toLocaleString(LOC());
-  const now = new Date(), last = now.getDay() === 5 && now.getHours() >= 14 && now.getHours() < 20 && leagueOpen();
+  const n = rows.length, dn = swapsDown(), up = swapsUp(), pts = v => (+v || 0), fmt = v => niceUp(Math.max(10, v)).toLocaleString(LOC());
+  const last = leagueOpen() && weekSec() >= (CLOSE_AT - 360) * 60;   // Friday from 14:00, Rome time
   let msg = null;
-  if (dn > 0 && i >= n - dn && n - dn - 1 >= 0) msg = tr(" è in zona retrocessione: servono {p} punti per salvarsi", { p: fmt(pts(rows[n - dn - 1].pts) - pts(r.pts) + 1) });
+  if (dn > 0 && i >= n - dn && n - dn - 1 >= 0 && pts(rows[n - dn - 1].pts) > 0) msg = tr(" è in zona retrocessione: servono {p} punti per salvarsi", { p: fmt(pts(rows[n - dn - 1].pts) - pts(r.pts) + 1) });
   else if (up > 0 && i >= up && i < up + 3 && pts(rows[up - 1].pts) > 0) msg = tr(" è a {p} punti dalla promozione", { p: fmt(pts(rows[up - 1].pts) - pts(r.pts) + 1) });
   else if (i > 0 && pts(r.pts) > 0) { const gap = pts(rows[i - 1].pts) - pts(r.pts) + 1; if (gap <= Math.max(2000, pts(rows[i - 1].pts) * 0.3)) msg = tr(i === 8 || i === 11 ? " è a {p} punti dall'{n}° posto" : " è a {p} punti dal {n}° posto", { p: fmt(gap), n: i }); }
   return msg && last ? msg + tr(" · ultime ore prima della chiusura!") : msg;
@@ -2872,7 +2877,7 @@ function setLeague(id){
   LEAGUE = id; store.set("pm.league", id); TEAMS = LEAGUE_TEAMS[id];
   const name = store.get(teamKey(), ""), i = TEAMS.findIndex(t => t[0] === name);
   teamChosen = i >= 0; teamIdx = i >= 0 ? i : 0;
-  Object.assign(srv, { week: {}, records: {}, mvp: {}, winners: [], mine: {}, fans: {}, fansAt: {}, hist: {}, histAt: {}, sid: null, ok: false, taunts: null, tauntsAt: 0 });
+  srvReset();
   renderLeagues(); renderTeams(); buildCrowd(); renderHome(); renderRanks(); srvLoad();
 }
 function openComp(){ renderLeagues(); $("compVeil").hidden = false; $("compSheet").hidden = false; }
