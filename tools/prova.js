@@ -1,0 +1,57 @@
+// Prova del gioco prima di pubblicare: node tools/prova.js   (serve playwright: npm i -g playwright; NODE_PATH=$(npm root -g))
+// Apre index.html in un browser con un server finto: nessuna partita arriva al database vero. Esce con errore se qualcosa non torna.
+const { chromium, devices } = require("playwright"), fs = require("fs"), path = require("path"), assert = require("assert");
+const root = path.join(__dirname, ".."), UID = "11111111-1111-1111-1111-111111111111", END = "requestAnimationFrame(frame);\n})();";
+let b;
+async function open(o = {}, device = "Pixel 7 landscape", lang = "it") {
+  const ctx = await b.newContext({ ...devices[device], locale: lang === "it" ? "it-IT" : "en-GB", timezoneId: "Europe/Rome", serviceWorkers: "block" }), st = { hits: [], sent: [], errs: [], ...o };
+  await ctx.route("**/*", async r => {
+    const u = new URL(r.request().url()), J = (s, x) => r.fulfill({ status: s, contentType: "application/json", body: JSON.stringify(x) });
+    if (u.hostname === "game.test") {
+      const f = path.join(root, u.pathname === "/" ? "index.html" : decodeURIComponent(u.pathname)); if (!fs.existsSync(f)) return r.fulfill({ status: 404, body: "" });
+      if (u.pathname !== "/") return r.fulfill({ path: f });
+      const h = fs.readFileSync(f, "utf8"); assert(h.includes(END), "aggancio della prova non trovato in index.html");
+      return r.fulfill({ contentType: "text/html", body: h.replace(END, END.replace("})();", "window.__g = s => eval(s);\n})();")) });
+    }
+    if (!u.hostname.includes("supabase")) return r.abort();
+    const k = u.pathname.replace(/.*\/(rest|auth)\/v1\//, ""), lg = (u.searchParams.get("league") || "").slice(3); st.hits.push(k + " " + lg);
+    if (/^(signup|token)/.test(k)) return J(200, { access_token: "a", refresh_token: "r", expires_in: 3600, user: { id: UID } });
+    if (k === "rpc/submit_game_v2") { st.sent.push(JSON.parse(r.request().postData())); const c = (st.codes || []).shift(); return c ? J(c, { message: st.why || "errore" }) : J(200, 5); }
+    if (k === "rpc/my_referrals") return st.refFail-- > 0 ? J(500, {}) : J(200, 5);
+    if (k === "season_winners") { if (st.slow) await new Promise(z => setTimeout(z, st.slow)); return st.down === lg ? r.abort() : J(200, [{ season: "2026-W51", team: lg === "serie-a" ? "Lazio" : "Bari", pts: 10, fans: 1, mvp_nick: "x", mvp_pts: 1 }]); }
+    return J(200, k.startsWith("rpc/") ? null : []);
+  });
+  const p = await ctx.newPage(); p.on("pageerror", e => st.errs.push(e.message));
+  await p.addInitScript(uid => { const s = (k, v) => localStorage.getItem(k) === null && localStorage.setItem(k, JSON.stringify(v));
+    s("cucchiaio.teamName", "Lazio"); s("cucchiaio.nick", "Prova"); s("pm.howSeen", true); s("pm.news", "promozioni-w46"); s("pm.gpop", true); s("pm.appInv", 2); s("cucchiaio.stats", { games: 12 });
+    s("pm.session", { at: "t", rt: "r", exp: Date.now() + 3e6, uid }); }, UID);
+  await p.goto("https://game.test/"); await p.waitForTimeout(1500);
+  return { p, st, g: s => p.evaluate(x => window.__g(x), s), wait: ms => p.waitForTimeout(ms), close: async () => { assert.deepStrictEqual(st.errs, [], "errori nella pagina"); await ctx.close(); } };
+}
+const GAME = 'srvSubmit("Lazio",{localId:"x",score:900,shots:4,goals:3,perfect:0,top:0,bestStreak:3},60)';
+const tests = {
+  "un errore passeggero non butta la partita": async () => { for (const c of [401, 404, 429, 500]) { const t = await open({ codes: [c, c, c, c, c, c] }); await t.g(GAME); await t.wait(600); assert.equal(await t.g('store.get("pm.queue",[]).length'), 1, "errore " + c); await t.close(); } },
+  "una partita non valida si toglie e si segnala": async () => { const t = await open({ codes: [400], why: "bad score" }); await t.g(GAME); await t.wait(600); assert.equal(await t.g('store.get("pm.queue",[]).length'), 0); assert.equal(await t.g("window.__errs.length"), 1); await t.close(); },
+  "\"too fast\" fa aspettare la partita": async () => { const t = await open({ codes: Array(9).fill(400), why: "too fast" }); await t.g(GAME); await t.wait(600); assert.equal(await t.g('store.get("pm.queue",[]).length'), 1); await t.close(); },
+  "cambio di serie mentre carica": async () => { const t = await open(); t.st.slow = 500; await t.g("srvLoad()&&0"); await t.g('setLeague("serie-b")'); await t.wait(1800); assert.equal(await t.g("srv.league"), "serie-b"); assert.equal(await t.g("srv.winners[0].team"), "Bari"); await t.close(); },
+  "ritorno in A dopo una B senza rete": async () => { const t = await open(); t.st.down = "serie-b"; await t.g('setLeague("serie-b")'); await t.wait(700); await t.g('setLeague("serie-a")'); await t.wait(900); assert.equal(await t.g("srv.winners.length"), 1); await t.close(); },
+  "senza rete non si gira a vuoto": async () => { const t = await open(); t.st.down = "serie-b"; t.st.hits.length = 0; await t.g('setLeague("serie-b")'); await t.wait(1500); assert(t.st.hits.length < 20, "richieste: " + t.st.hits.length); await t.close(); },
+  "avviso amici solo con un conteggio vero": async () => { const t = await open({ refFail: 1 }); await t.g("srvRefs()"); await t.wait(1900); assert.equal(await t.g('$("refCard").hidden'), true); await t.close(); },
+  "messaggi «Chiama rinforzi»": async () => { const t = await open();
+    const need = (pts, i) => t.g(`(()=>{ MEMBERS={season:isoWeekNow(),swaps:{ab:3,bc:3},map:{}}; const v=${JSON.stringify(pts)}; return teamNeed(TEAMS.map((x,k)=>({name:x[0],pts:v[k]||0})), ${i}); })()`);
+    assert.equal(await need([1000, 900], 19), null, "tutti a zero: nessun allarme"); const full = Array.from({ length: 20 }, (_, k) => 30000 - k * 1000);
+    assert.match(await need(full, 19), /servono 3100 punti/); assert.match(await need(full, 8), /dall'8° posto/); assert.match(await need([500, 500], 1), /a 10 punti/); await t.close(); },
+  "una partita intera, fino alla classifica": async () => { for (const [d, lang] of [["Pixel 7 landscape", "it"], ["iPhone SE landscape", "en"], ["iPad Mini landscape", "it"]]) {
+      const t = await open({}, d, lang); await t.g("leagueOpen = () => true, renderHome()"); await t.p.click("#playBtn");
+      for (let i = 0; i < 90 && await t.g('$("overScreen").hidden'); i++) { if (await t.g('phase === "hold" && !sim.kicked')) { await t.p.mouse.move(400, 200); await t.p.mouse.down(); await t.wait(200 + (i % 3) * 120); await t.p.mouse.up(); } await t.wait(350); }
+      assert.equal(await t.g('$("overScreen").hidden'), false, d + ": la partita non finisce"); await t.wait(900);
+      assert.equal(t.st.sent.length, 1, d + ": invii"); const s = t.st.sent[0]; assert(s.p_shots - s.p_goals === 3 && s.p_duration > 3 && s.p_nick === "Prova", JSON.stringify(s));
+      assert.equal(await t.g('store.get("cucchiaio.stats",{}).games'), 13);
+      if (process.argv[2]) await t.p.screenshot({ path: path.join(process.argv[2], "fine_" + d.split(" ")[0] + ".png") });
+      await t.g("startDemo(), $('overScreen').hidden = true, $('startScreen').hidden = false, 0");
+      for (const id of ["rankBtn", "histHomeBtn", "tauntBtn", "profileBtn", "settingsBtn"]) if (await t.g(`!!$("${id}")`)) { await t.g(`$("${id}").click()`); await t.wait(250); await t.g('document.querySelectorAll(".screen").forEach(x => x.hidden = x.id !== "startScreen")'); }
+      await t.close(); } }
+};
+(async () => { b = await chromium.launch(); let bad = 0;
+  for (const [n, f] of Object.entries(tests)) try { await f(); console.log("ok   ", n); } catch (e) { bad++; console.log("ERRORE", n, "→", e.message.split("\n").slice(0, 6).join(" ")); }
+  await b.close(); console.log(bad ? bad + " prove fallite" : "tutto a posto"); process.exit(bad ? 1 : 0); })();

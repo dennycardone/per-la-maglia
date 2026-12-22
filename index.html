@@ -148,8 +148,6 @@ html,body{height:100%;margin:0;background:var(--night);color:var(--chalk);overfl
 .pop .big{font-family:var(--display);font-weight:900;font-size:clamp(40px,9vw,88px);line-height:.9;letter-spacing:.02em;text-shadow:0 4px 28px rgba(0,0,0,.7)}
 .pop .sub{margin-top:6px;font-family:var(--label);font-weight:700;font-size:17px;letter-spacing:.08em;text-transform:uppercase}
 .pop.goal .sub{color:var(--amber)}
-.pop .ms{margin-top:4px;font-family:var(--label);font-weight:600;font-size:15px;letter-spacing:.06em;color:var(--chalk);opacity:.85;font-variant-numeric:tabular-nums}
-.pop .ms.perfect{color:var(--amber);opacity:1;font-weight:700}
 .pop.gold .big{color:var(--amber)}
 .pop.miss .big{color:var(--miss)}
 #rotate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#05080e;text-align:center;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
@@ -197,7 +195,6 @@ html,body{height:100%;margin:0;background:var(--night);color:var(--chalk);overfl
 .col{display:flex;flex-direction:column;gap:14px;min-width:0}
 .eyebrow{font-family:var(--label);font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
 h1{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(56px,16vw,100px);line-height:.82;text-wrap:balance}
-.lede{margin:0;font-size:15px;line-height:1.5;color:#cfd8d1;max-width:40ch}
 .rules{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--label);font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .rules b{color:var(--amber);font-weight:700}
 .label{font-family:var(--label);font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
@@ -211,12 +208,7 @@ h1{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(56px,16vw
 .btn.ghost{background:transparent;color:var(--chalk);border:1px solid rgba(238,242,234,.25);font-size:20px;padding:11px}
 .best,.hint{font-family:var(--label);font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(238,242,234,.12);border-radius:8px;overflow:hidden}
-.stat{background:var(--ink);padding:11px 10px}
-.stat .v{font-family:var(--display);font-weight:900;font-size:28px;line-height:1;font-variant-numeric:tabular-nums}
-.stat .k{margin-top:4px;font-family:var(--label);font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .final{font-family:var(--display);font-weight:900;font-size:84px;line-height:.85;color:var(--amber);font-variant-numeric:tabular-nums}
-.contrib{font-size:15px;color:#cfd8d1}
-.contrib b{color:var(--chalk)}
 .table{display:flex;flex-direction:column;gap:4px}
 .row{display:grid;grid-template-columns:22px 12px 1fr auto;align-items:center;gap:8px;font-family:var(--label);font-weight:600;font-size:16px;font-variant-numeric:tabular-nums}
 .row .pos{color:var(--mute)}
@@ -256,7 +248,6 @@ h1{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(56px,16vw
 .rrow.me .pts{color:var(--amber)}
 .rrow.gap{background:none;color:var(--mute);justify-content:center;display:block;text-align:center;padding:0}
 .rempty{padding:14px 8px;color:var(--mute);font-size:14px}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .season{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-family:var(--label);font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .season b{color:var(--amber);font-weight:700}
 .honours{display:flex;flex-direction:column;gap:4px}
@@ -264,10 +255,6 @@ h1{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(56px,16vw
 .honours .h i{width:10px;height:10px;border-radius:50%}
 .honours .h span:first-of-type{color:var(--mute);min-width:96px}
 .rrow .lv{margin-left:6px;padding:0 6px;border-radius:999px;background:rgba(255,194,75,.14);color:var(--amber);font-size:12px;font-weight:700;letter-spacing:.04em}
-.overtake{padding:12px 14px;border-radius:8px;background:linear-gradient(90deg,rgba(255,194,75,.22),rgba(255,194,75,.06));border:1px solid rgba(255,194,75,.45);font-family:var(--display);font-weight:900;font-size:24px;line-height:1.05;color:var(--chalk)}
-.overtake small{display:block;margin-top:4px;font-family:var(--label);font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
-.lvline{display:flex;justify-content:space-between;gap:12px;font-family:var(--label);font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
-.lvline span:last-child{color:var(--mute);font-weight:600}
 /* ---------- Home: curva with choreography up top, flares rising from below ---------- */
 #overScreen.over{--c1:#ffc24b;--c2:#111827;--s1:rgba(255,194,75,.8);--s2:rgba(255,255,255,.6);--ttl:#ffc24b}
 #startScreen.home{display:block;padding:0;background:#05080e;-webkit-backdrop-filter:none;backdrop-filter:none;--c1:#ffc24b;--c2:#111827;--s1:rgba(255,194,75,.8);--s2:rgba(255,255,255,.6);--ttl:#ffc24b}
@@ -375,22 +362,12 @@ h1{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(56px,16vw
 .dv{appearance:none;white-space:nowrap;padding:4px 10px;border-radius:999px;border:1px solid rgba(238,242,234,.22);background:none;font-family:var(--label);font-weight:700;font-size:12px;color:#cfd8d1;cursor:pointer}
 .dv[aria-pressed="true"]{border-color:var(--amber);background:rgba(255,194,75,.18);color:var(--amber)}
 .dv:disabled{opacity:.42;cursor:default}
-.htop{position:absolute;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 10px);display:flex;gap:8px;align-items:center;z-index:2}
-.leagues{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}
-.leagues::-webkit-scrollbar{display:none}
-.lgb{flex:none;display:flex;align-items:center;gap:6px;padding:6px 11px 6px 8px;border-radius:999px;background:rgba(5,8,14,.72);border:1px solid rgba(238,242,234,.18);font-family:var(--label);font-weight:700;font-size:13px;letter-spacing:.05em;color:var(--mute);white-space:nowrap;appearance:none;cursor:pointer}
-.lgb[aria-pressed="true"]{background:rgba(255,194,75,.18);border-color:var(--amber);color:var(--amber)}
-.lgb:disabled{cursor:default}
-.lgb small{font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
 .flag{width:18px;height:12px;border-radius:2px;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.4)}
 .f-it{background:linear-gradient(90deg,#009246 33%,#fff 33% 66%,#ce2b37 66%)}
 .f-en{background:linear-gradient(90deg,transparent 42%,#ce1124 42% 58%,transparent 58%),linear-gradient(0deg,#fff 38%,#ce1124 38% 62%,#fff 62%)}
 .f-es{background:linear-gradient(0deg,#aa151b 25%,#f1bf00 25% 75%,#aa151b 75%)}
 .f-de{background:linear-gradient(0deg,#ffce00 33%,#dd0000 33% 66%,#000 66%)}
 .f-fr{background:linear-gradient(90deg,#002395 33%,#fff 33% 66%,#ed2939 66%)}
-.hicons{display:flex;gap:6px;flex:none}
-.hico{appearance:none;height:36px;min-width:36px;padding:0 9px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(5,8,14,.72);border:1px solid rgba(238,242,234,.22);color:var(--chalk);font-size:16px;font-family:var(--label);font-weight:700;cursor:pointer}
-.hico span{font-size:13px;letter-spacing:.04em}
 #installBtn{border-color:rgba(255,194,75,.6);color:var(--amber)}
 #installBtn.go{animation:pulse 1.2s ease-in-out infinite;background:rgba(255,194,75,.14)}
 .champ{position:absolute;left:max(12px,env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 56px);z-index:2;width:auto!important;max-width:46vw;padding:5px 10px!important;font-size:12px!important;gap:6px!important}
@@ -483,8 +460,6 @@ h1{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(56px,16vw
   #startScreen .champLine .cs{width:22px;height:22px}
   #startScreen .champLine .cs svg{width:20px;height:20px}
 }
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.trio .btn{font-size:17px;padding:11px 6px}
 .btn.small{font-size:16px;padding:9px}
 .btn.home{display:flex;align-items:center;justify-content:center;gap:10px}
 .install{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border-color:rgba(255,194,75,.55);color:var(--amber)}
@@ -627,34 +602,17 @@ h1{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(56px,16vw
 .switch[aria-pressed="true"]{background:rgba(255,194,75,.18);border-color:rgba(255,194,75,.6);color:var(--amber)}
 .switch:disabled{opacity:.4;cursor:default}
 .switch:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-.contribBar{display:flex;flex-direction:column;gap:6px}
-.cbHead{display:flex;justify-content:space-between;gap:10px;font-family:var(--label);font-weight:600;font-size:14px;letter-spacing:.04em;color:#cfd8d1}
-.cbHead span:last-child{color:var(--amber);font-weight:700}
 .ana{font-size:13px;line-height:1.5;color:#cfd8d1;font-variant-numeric:tabular-nums}
 .ana b{color:var(--chalk)}
 body.cb .pop.miss .big{color:#4aa3ff}
 body.cb .rrow.me,body.cb .chip[aria-pressed="true"]{outline:2px dashed var(--amber);outline-offset:-2px}
 body{-webkit-touch-callout:none}
 html,body{overscroll-behavior:none}
-.guide{transition:opacity .2s;position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 62px);transform:translateX(-50%);z-index:30;width:min(560px,86vw);padding:12px 16px 10px;border-radius:10px;background:rgba(5,8,14,.86);border:1.5px solid rgba(255,194,75,.6);text-align:center;pointer-events:none;box-shadow:0 8px 30px rgba(0,0,0,.5)}
-.guide .gstep{font-family:var(--label);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
-.guide .gtext{margin-top:4px;font-family:var(--display);font-weight:900;font-size:clamp(16px,2.8vw,22px);line-height:1.1;color:var(--chalk)}
-.guide .gtext .hand{display:inline-block;animation:press 1.1s ease-in-out infinite}
-@keyframes press{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
-.guide .gskip{pointer-events:auto;margin-top:8px;appearance:none;border:0;background:none;color:var(--mute);font-family:var(--label);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-decoration:underline;cursor:pointer}
 .wxbar{display:flex;justify-content:center;gap:6px;margin-top:5px}
 .wxc{padding:3px 9px;border-radius:999px;font-family:var(--label);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:rgba(5,8,14,.7);border:1px solid rgba(238,242,234,.2);color:var(--chalk);text-shadow:none}
 .wxc.rain{border-color:rgba(140,180,255,.6);color:#b8d0ff}
 .wxc.fav{border-color:rgba(127,224,160,.6);color:#9fe8b8}
 .wxc.con{border-color:rgba(255,138,126,.6);color:#ffb0a6}
-.wxnote{position:fixed;left:50%;top:24%;max-width:70vw;transform:translate(-50%,-8px);opacity:0;transition:opacity .35s,transform .35s;pointer-events:none;
-  padding:8px 16px;border-radius:8px;background:rgba(5,8,14,.8);border:1px solid rgba(238,242,234,.18);text-align:center}
-.wxnote.on{opacity:1;transform:translate(-50%,0)}
-.wxnote div+div{margin-top:6px;padding-top:6px;border-top:1px solid rgba(238,242,234,.12)}
-.wxnote b{display:block;font-family:var(--display);font-weight:900;font-size:20px;line-height:1;text-transform:uppercase;letter-spacing:.02em}
-.wxnote small{display:block;margin-top:3px;font-family:var(--label);font-weight:600;font-size:13px;letter-spacing:.06em;color:var(--mute)}
-.wxnote.gold{border-color:rgba(255,194,75,.6);background:linear-gradient(90deg,rgba(255,194,75,.25),rgba(5,8,14,.85))}
-.wxnote.gold b{color:var(--amber)}
 body{position:fixed;inset:0;touch-action:none}
 .screen{overflow:hidden;touch-action:none;overscroll-behavior:none}
 /* pages (table, banter, hall of fame, profile, options, install): night-stadium background instead of the match behind */
@@ -734,12 +692,9 @@ button.rrow{appearance:none;border:0;background:none;color:inherit;font:inherit;
 .seg{display:flex;gap:4px;align-items:center}
 .segb{appearance:none;border:1px solid rgba(238,242,234,.25);background:transparent;color:var(--chalk);border-radius:6px;padding:7px 12px;font-family:var(--label);font-weight:700;font-size:15px;cursor:pointer;min-width:40px}
 .segb[aria-pressed="true"]{border-color:var(--amber);background:rgba(255,194,75,.16);color:var(--amber)}
-.segv{min-width:36px;text-align:center;font-family:var(--display);font-weight:900;font-size:22px;color:var(--amber)}
 .rfoot{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
 .rfoot .honours{display:flex;flex-direction:row;flex-wrap:wrap;gap:4px 12px}
 .rfoot .honours .label{font-size:11px}
-.lvbar{height:10px;border-radius:999px;background:rgba(238,242,234,.1);overflow:hidden}
-.lvbar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#ffc24b,#ff9a3c);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
 @media (orientation:landscape) and (min-width:560px){
   .panel{max-width:860px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
   h1{font-size:clamp(56px,9vw,96px)}
@@ -750,13 +705,12 @@ button.rrow{appearance:none;border:0;background:none;color:inherit;font:inherit;
   .screen{padding-block:calc(env(safe-area-inset-top,0px) + 12px) calc(env(safe-area-inset-bottom,0px) + 12px)}
   .col{gap:10px}
   h1{font-size:clamp(44px,7vw,72px)}
-  #startScreen .lede,#startScreen .hint{display:none}
+  #startScreen .hint{display:none}
   .teams{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.teams .chip{padding:5px 6px;font-size:13px;gap:4px}
   .chip{flex-direction:column;gap:2px;padding:5px 2px;font-size:11px;text-align:center}
   .chip span{max-width:100%}
   .homeTeam{padding:8px 10px;font-size:14px}
   .btn{padding:11px 14px;font-size:22px}
-  .trio .btn{font-size:15px;padding:8px 4px}
 }
 @media (prefers-reduced-motion:reduce){.pop,.life{transition:none}.mult.hot b,#rotate .phone{animation:none}}
 </style>
@@ -771,10 +725,8 @@ button.rrow{appearance:none;border:0;background:none;color:inherit;font:inherit;
     <div class="score" id="score">0</div>
     <div class="mult" id="multBox">Serie <b id="mult">×1.0</b> <span class="fire" id="fire" hidden>In fiamme</span></div>
   </div>
-  <div class="wxnote" id="wxNote" hidden></div>
-<div class="guide" id="guide" hidden><div class="gstep" id="guideStep"></div><div class="gtext" id="guideText"></div><button class="gskip" id="guideSkip" type="button">Salta</button></div>
+</div>
   <div class="center" id="info">
-    <span id="setupInfo"></span>
     <span class="wxbar" id="wxBar" hidden></span>
     <span class="coach" id="coach">Il portiere esce da solo. Tieni premuto ovunque per caricare, trascina su o giù per l'arco, rilascia per calciare.</span>
   </div>
@@ -785,7 +737,7 @@ button.rrow{appearance:none;border:0;background:none;color:inherit;font:inherit;
   </div>
 </div>
 
-<div class="pop" id="pop"><div class="big" id="popBig"></div><div class="sub" id="popSub"></div><div class="ms" id="popMs"></div></div>
+<div class="pop" id="pop"><div class="big" id="popBig"></div><div class="sub" id="popSub"></div></div>
 
 <div id="rotate" hidden><div><div class="phone"></div><p>Gira il telefono</p><small>Per la Maglia si gioca in orizzontale</small></div></div>
 
@@ -999,7 +951,6 @@ button.rrow{appearance:none;border:0;background:none;color:inherit;font:inherit;
       <div class="tlist ovfeed" id="overFeed" hidden></div>
     </div>
   </div>
-  <div hidden><div id="contrib"></div><div id="overtake"></div><div id="contribBar"><span id="cbLabel"></span><span id="cbPct"></span><i id="cbFill"></i></div><div id="stats"></div></div>
 </section>
 
 <script>
@@ -1009,7 +960,7 @@ const C = {
   g: 9.81, drag: 0.004, r: 0.11, goalH: 2.44,
   chargeTime: 0.6, vMin: 6, vMax: 18,   // default; each situation sets its own fill time (0.35–0.95 s)
   elevMin: 38, elevMax: 64, elevDef: 50,   // degrees; drag up = higher arc
-  slowScale: 0.3, slowDur: 0.55, perfect: 0.015,
+  perfect: 0.015,
   kDecel: 9, kReact: 0.12, reachStand: 2.1, jumpAdd: 0.55, jumpDur: 0.5, kBack: 5.2,
   windowMin: 0.17, windowMax: 0.21,   // every situation has a good release window of 170–210 ms
   topY: 1.65, closeGap: 4.0,
@@ -1080,21 +1031,20 @@ const LOC = () => LANG === "it" ? "it-IT" : "en-GB";
 const I18N = { en: {} };
 I18N.en = {
   // home
-  "Il Cucchiaio · Classifica dei tifosi": "The Chip Shot · Fans' league",
-  "Sei solo davanti al portiere. Appena compare il pallone lui ti viene incontro: tieni premuto per caricare il tiro, trascina su o giù per scegliere l'arco (alto è più sicuro, teso vale di più) e rilascia al momento giusto per scavalcarlo. Hai 3 palloni.":
-    "You're one-on-one with the keeper. As soon as the ball appears he rushes out: hold to charge the shot, drag up or down to choose the arc (high is safer, low is worth more) and release at the right moment to lob him. You have 3 balls.",
-  "Sotto la traversa": "Under the bar", "Al volo": "First time", "Arco teso fino a": "Low arc up to", "Rilascio perfetto": "Perfect release",
-  "Faccia a faccia": "Face to face", "Serie fino a": "Streak up to",
-  "Il tuo soprannome": "Your nickname", "Come vuoi comparire in classifica": "How you'll appear in the table",
-  "Per chi giochi?": "Who do you play for?", "Gioca": "Play", "Gioca {t}": "Play for {t}",
+  
+  
+  
+  "Faccia a faccia": "Face to face", 
+  "Il tuo soprannome": "Your nickname", 
+  "Gioca": "Play", 
   "Classifica": "Table", "Profilo": "Profile", "Impostazioni": "Settings", "Installa l'app": "Install the app",
-  "Installa ora": "Install now", "Installazione…": "Installing…", "Preparo l'installazione…": "Getting ready…",
-  "Si gioca con il telefono in orizzontale": "Play with your phone in landscape",
+  "Installa ora": "Install now", 
+  
   "Prima scrivi il tuo soprannome": "Enter your nickname first",
   " · classifica della settimana ancora vuota: segna i primi punti!": " · this week's table is still empty: score the first points!",
-  " è 1° questa settimana · +{g} {t}": " is 1st this week · +{g} over {t}", " è 1° questa settimana": " is 1st this week",
-  " è {n}° questa settimana · −{g} {t}": " is #{n} this week · −{g} behind {t}",
-  "Si azzera tra {d} g {h} h": "Resets in {d}d {h}h", "Si azzera tra {h} h {m} min": "Resets in {h}h {m}m",
+  
+  
+  
   "Settimana {n}": "Week {n}",
   "{t} campione della settimana {n}": "{t} won week {n}", "{t} è campione della settimana {n}": "{t} won week {n}", "MVP: {m} con {p} punti": "MVP: {m} with {p} points", "MVP {m}": "MVP {m}", "Tocca per l'albo d'oro": "Tap for the hall of fame",
   // keyboard
@@ -1102,7 +1052,7 @@ I18N.en = {
   // match
   "Audio sì": "Sound on", "Audio no": "Sound off", "Serie": "Streak", "In fiamme": "On fire", "PALLONI": "BALLS", "POTENZA": "POWER",
   "Pausa": "Pause", "Gira il telefono": "Turn your phone", "Per la Maglia si gioca in orizzontale": "Per la Maglia is played in landscape",
-  "CLASSIFICA DEI TIFOSI": "FANS' LEAGUE",
+  
   "Pioggia · palla pesante": "Rain · heavy ball", "Vento a favore {n} m/s": "Tailwind {n} m/s", "Vento contro {n} m/s": "Headwind {n} m/s",
   "SOTTO LA TRAVERSA!": "UNDER THE BAR!", "TRAVERSA E GOL!": "OFF THE BAR AND IN!", "IL CUCCHIAIO!": "THE CHIP!", "CHE GOL!": "WHAT A GOAL!", "CAPOLAVORO!": "MASTERPIECE!", "NON SI FERMA PIÙ!": "UNSTOPPABLE!",
   "{n} di fila": "{n} in a row", "Teso": "Low arc",
@@ -1111,17 +1061,17 @@ I18N.en = {
   "ALTA!": "OVER!", "Sopra la traversa": "Over the bar", "CORTA!": "SHORT!", "Non arriva": "Doesn't reach",
   "ultimo pallone": "last ball", "{n} palloni": "{n} balls",
   // tutorial
-  "Tiro di prova {n} di 3": "Practice shot {n} of 3", "Tieni premuto il dito sullo schermo: la potenza sale": "Hold your finger on the screen: the power rises",
-  "Trascina su o giù per l'arco, poi alza il dito per tirare": "Drag up or down for the arc, then lift your finger to shoot",
-  "Scavalca il portiere con il pallonetto!": "Lob the keeper!", "Pronto!": "Ready!", "Ora si gioca sul serio: hai 3 palloni": "Now it's for real: you have 3 balls", "Salta": "Skip",
+  
+  
+  
   // pause
   "Partita in pausa": "Game paused", "Riprendi": "Resume", "Esci dalla partita": "Quit the game", "Uscendo, i punti di questa partita non vengono conteggiati.": "If you quit, this game's points won't count.",
   // game over
-  "Fine partita": "Full time", "Rigioca": "Play again", "Home": "Home", "Durata": "Time", "Tiri": "Shots", "Precisione": "Accuracy", "Gol": "Goals", "Perfetti": "Perfect",
-  "+{p} punti {t}": "+{p} points for {t}", " · nuovo record personale": " · new personal best", "Sei salito al livello {n}: {l}": "You reached level {n}: {l}",
-  "{t} ha superato {n}!": "{t} overtook {n}!", "{t} sale in testa!": "{t} takes the lead!", "{a} e altre {n}": "{a} and {n} more", " e ": " and ",
-  "Primo posto della settimana": "Top of the week", "Ora {n}° in classifica": "Now #{n} in the table",
-  "Tu: {a} dei {b} punti {t} questa settimana": "You: {a} of {t}'s {b} points this week",
+  "Fine partita": "Full time", "Home": "Home", "Gol": "Goals", 
+  "+{p} punti {t}": "+{p} points for {t}", 
+  " e ": " and ",
+  
+  
   // leaderboard
   "Classifica squadre": "Team table", "Tocca una squadra per vedere i suoi tifosi": "Tap a team to see its fans",
   "Tifosi {t}": "{t} fans", "Chi ha giocato {t} questa settimana, con il suo totale": "Who played for {t} this week, with their total",
@@ -1130,33 +1080,33 @@ I18N.en = {
   "Albo d'oro · Serie A": "Hall of fame · Serie A", "Tutte le settimane giocate. Tocca una settimana per la classifica completa.": "Every week played. Tap a week for the full table.",
   "Ancora nessuna settimana conclusa: il primo campione arriva sabato alle 8.": "No week finished yet: the first champion arrives on Saturday at 8am.",
   "Classifica finale della settimana": "Final table of the week", "Carico la settimana…": "Loading the week…", "Carico i tifosi…": "Loading fans…",
-  "Classifica condivisa tra tutti i tifosi.": "Table shared by all fans.", "Classifica salvata su questo dispositivo.": "Table saved on this device.",
-  "Classifica condivisa tra tutti i tifosi, aggiornata in tempo reale.": "Table shared by all fans, updated live.",
+  
+  
   // profile
-  "Statistiche": "Stats", "Statistiche con {t}": "Stats for {t}", "Partite": "Games", "Record personale": "Best",
-  "Serie max": "Best streak", "Partite in totale": "Games in total", "Livello {n}": "Level {n}", "{a} / {b} punti": "{a} / {b} points",
-  "Mancano {p} punti al livello {n}. Il livello compare accanto al tuo nome nella classifica Tifosi.": "{p} points to level {n}. Your level appears next to your name in the fans table.",
-  "Gioca la prima partita: ogni punto che segni fa crescere il tuo livello di tifoso.": "Play your first game: every point you score raises your fan level.",
-  "Statistiche salvate su questo dispositivo.": "Stats saved on this device.", "Statistiche salvate sul tuo account.": "Stats saved on your account.",
+  "Statistiche": "Stats", "Partite": "Games", 
+  "Serie max": "Best streak", 
+  
+  
+  
   "Dati di bilanciamento": "Balancing data", "Copia i dati": "Copy data", "Dati copiati": "Data copied", "Copia non riuscita": "Copy failed",
   "Ancora nessuna partita registrata. Dopo qualche partita qui trovi durata media ed errori più frequenti.": "No games recorded yet. After a few games you'll find average length and most common misses here.",
-  "Pulcino": "Rookie", "Esordiente": "Debutant", "Primavera": "Youth", "Titolare": "Starter", "Capitano": "Captain", "Bandiera": "Legend",
+  
   // settings
-  "Il tuo stadio": "Your stadium", "Le scelte restano salvate su questo dispositivo.": "Your choices are saved on this device.",
+  
   "Audio": "Sound", "Calcio, rete, pubblico e cori.": "Kicks, net, crowd and chants.", "Vibrazione": "Vibration",
   "Piccoli colpi al tiro e al gol.": "Small taps on shots and goals.", "Non disponibile su questo telefono.": "Not available on this phone.",
   "Grafica leggera": "Light graphics", "Meno effetti, per telefoni meno potenti.": "Fewer effects, for less powerful phones.",
   "Colori per daltonici": "Colour-blind colours", "Errori in blu invece che in rosso, contorni più marcati.": "Misses in blue instead of red, stronger outlines.",
-  "Sì": "On", "No": "Off", "Valore dei tiri": "Shot values", "Scrivi almeno due lettere": "Write at least two letters", "Si azzera tra {d} g {h} h {m} min {s} s": "Resets in {d}d {h}h {m}m {s}s", "Classifica": "Table", "📊 Classifica": "📊 Table", "Il tuo sfottò": "Your banter", "Questa frase non si può scrivere: niente parolacce": "You can't write that: no bad words",
+  "Sì": "On", "No": "Off", "Scrivi almeno due lettere": "Write at least two letters", "Classifica": "Table", "📊 Classifica": "📊 Table", "Il tuo sfottò": "Your banter", "Questa frase non si può scrivere: niente parolacce": "You can't write that: no bad words",
   "Soprannome non ammesso: niente parolacce": "Nickname not allowed: no bad words", "Scrivi il tuo sfottò…": "Write your banter…", "Inviato alla curva": "Sent to the stand",
   "Una frase per partita · max 50 caratteri": "One line per game · max 50 characters", "INVIA": "SEND", "RIGIOCA": "PLAY AGAIN", "Fine partita": "Full time",
   "Ancora nessuno sfottò questa settimana. Il primo puoi scriverlo tu, alla fine di una partita.": "No banter yet this week. You can write the first one at the end of a game.",
-  " · carico la classifica…": " · loading the table…", " · ancora a zero punti questa settimana: segna i primi!": " · still on zero points this week: score the first ones!", "ancora a zero punti": "still on zero points", "classifica ancora vuota": "table still empty", "{n} min fa": "{n} min ago", "{n} h fa": "{n} h ago", "{n} g fa": "{n} d ago", "Una frase per partita, scritta a fine partita. Niente parolacce.": "One line per game, written at full time. No bad words.", "{t}": "for {t}", "ora {n}° ⬆": "now #{n} ⬆", "{n}° in classifica": "#{n} in the table",
+  " · carico la classifica…": " · loading the table…", " · ancora a zero punti questa settimana: segna i primi!": " · still on zero points this week: score the first ones!", "ancora a zero punti": "still on zero points", "classifica ancora vuota": "table still empty", "{n} min fa": "{n} min ago", "{n} h fa": "{n} h ago", "{n} g fa": "{n} d ago", "{t}": "for {t}", "ora {n}° ⬆": "now #{n} ⬆", "{n}° in classifica": "#{n} in the table",
   "Italia": "Italy", "Inghilterra": "England", "Spagna": "Spain", "Germania": "Germany", "Francia": "France", "Scegli il campionato": "Choose the league",
   "Opzioni": "Options", "Installa": "Install", "Attendi…": "Wait…", "Sfottò": "Banter", "📣 Sfottò": "📣 Banter", " è al {n}° posto in classifica questa settimana": " is #{n} in the table this week", "GIOCA": "PLAY", "Prima scegli la squadra": "Pick your team first", "presto": "soon",
   "Ciao {n}": "Hi {n}", "Benvenuto, tifoso": "Welcome, fan", "↓ Scegli la tua squadra per iniziare ↓": "↓ Pick your team to start ↓",
   "{n} tifoserie di {l} si sfidano ogni settimana · ": "{n} {l} fan bases compete every week · ", "scegli la tua": "pick yours", "Lingua": "Language", "La lingua di tutto il gioco.": "The language of the whole game.",
-  "Numero di maglia": "Shirt number", "Il numero del tuo giocatore in campo.": "Your player's number on the pitch.",
+  
   "Info e privacy": "Info & privacy", "Gioco": "Game", "Privacy": "Privacy", "Termini d'uso": "Terms of use", "Leggi": "Read", "Tifosi nascosti": "Muted fans",
   "Mostra tutti": "Show all", "Nessuno": "None", "Elimina i miei dati": "Delete my data", "Elimina": "Delete", "Contatti": "Contact", "Scrivi": "Write", "Versione": "Version", "Licenze": "Licences",
   "Quali dati usa il gioco, perché e per quanto tempo.": "What data the game uses, why and for how long.",
@@ -1190,8 +1140,8 @@ I18N.en = {
   "La tua squadra la segui ovunque: se scende, giochi per riportarla su": "You follow your team everywhere: if it goes down, play to bring it back up",
   "Primi verdetti venerdì 13 alle 20, primi cambi lunedì 16": "First verdicts Friday 13 at 8 pm, first moves Monday 16", "Forza ragazzi!": "Come on lads!",
   "Play Store · versione {v}": "Play Store · version {v}", "Aggiorna l'app": "Update the app", "Sul Play Store c'è la nuova versione di Per la Maglia: se non l'hai già fatto, aggiornala": "A new version of Per la Maglia is on the Play Store: update it if you haven't yet", "Apri il Play Store": "Open the Play Store",
-  "Il tuo profilo": "Your profile", "Non perdere i progressi": "Don't lose your progress", "Salva i dati con Google per evitare di perdere i tuoi progressi": "Save your data with Google so you never lose your progress", "Non ora": "Not now", "★ BUON NATALE ★": "★ MERRY CHRISTMAS ★", "Inizia a nevicare": "It starts snowing", "Smette di nevicare": "It stops snowing", "🎄 Quest'anno regala un posto in curva!": "🎄 This year, give someone a place in the stand!", "Atmosfera di Natale": "Christmas atmosphere", "Neve, lucine e cappellini di Natale fino all'Epifania.": "Snow, little lights and the winter ball until Epiphany.", "Gioca dall'app": "Play in the app", "Più fluida, a schermo intero e sempre a portata di mano dalla schermata Home. I tuoi punti restano gli stessi.": "Smoother, full screen and always one tap away on your Home screen. Your points stay the same.", "Scarica dal Play Store": "Get it on the Play Store",
-  "Il tuo profilo": "Your profile", "Non perdere i progressi": "Don't lose your progress", "Salva i dati con Google per evitare di perdere i tuoi progressi": "Save your data with Google so you never lose your progress", "Non ora": "Not now", "📣 Chiama rinforzi": "📣 Call for backup", " è in zona retrocessione: servono {p} punti per salvarsi": " is in the relegation zone: {p} points needed to stay up", " è a {p} punti dalla promozione": " is {p} points from promotion", " è a {p} punti dal {n}° posto": " is {p} points from #{n}", " è a {p} punti dall'{n}° posto": " is {p} points from #{n}", " · ultime ore prima della chiusura!": " · last hours before the close!", "È entrato nella tua curva!": "A new fan joined your stand!", "Sono entrati nella tua curva!": "New fans joined your stand!", "ha iniziato a giocare grazie al tuo invito.": "started playing thanks to your invite.", "hanno iniziato a giocare grazie al tuo invito.": "started playing thanks to your invite.", "e altri {n}": "and {n} more", "{n} nuovi tifosi hanno iniziato a giocare grazie al tuo invito.": "{n} new fans started playing thanks to your invite.", "Un nuovo tifoso ha iniziato a giocare grazie al tuo invito.": "A new fan started playing thanks to your invite.", "distintivo {b} sbloccato": "badge {b} unlocked", "📣 Chiama altri tifosi": "📣 Call more fans", "Grande!": "Great!", "Gioca dall'app": "Play in the app", "Più fluida, a schermo intero e sempre a portata di mano dalla schermata Home. I tuoi punti restano gli stessi.": "Smoother, full screen and always one tap away on your Home screen. Your points stay the same.", "Scarica dal Play Store": "Get it on the Play Store",
+  "Non perdere i progressi": "Don't lose your progress", "Salva i dati con Google per evitare di perdere i tuoi progressi": "Save your data with Google so you never lose your progress", "Non ora": "Not now", "★ BUON NATALE ★": "★ MERRY CHRISTMAS ★", "🎄 Quest'anno regala un posto in curva!": "🎄 This year, give someone a place in the stand!", "Atmosfera di Natale": "Christmas atmosphere", "Neve, lucine e cappellini di Natale fino all'Epifania.": "Snow, little lights and the winter ball until Epiphany.", "Gioca dall'app": "Play in the app", "Più fluida, a schermo intero e sempre a portata di mano dalla schermata Home. I tuoi punti restano gli stessi.": "Smoother, full screen and always one tap away on your Home screen. Your points stay the same.", "Scarica dal Play Store": "Get it on the Play Store",
+  "Non perdere i progressi": "Don't lose your progress", "Salva i dati con Google per evitare di perdere i tuoi progressi": "Save your data with Google so you never lose your progress", "Non ora": "Not now", "📣 Chiama rinforzi": "📣 Call for backup", " è in zona retrocessione: servono {p} punti per salvarsi": " is in the relegation zone: {p} points needed to stay up", " è a {p} punti dalla promozione": " is {p} points from promotion", " è a {p} punti dal {n}° posto": " is {p} points from #{n}", " è a {p} punti dall'{n}° posto": " is {p} points from #{n}", " · ultime ore prima della chiusura!": " · last hours before the close!", "È entrato nella tua curva!": "A new fan joined your stand!", "Sono entrati nella tua curva!": "New fans joined your stand!", "ha iniziato a giocare grazie al tuo invito.": "started playing thanks to your invite.", "hanno iniziato a giocare grazie al tuo invito.": "started playing thanks to your invite.", "e altri {n}": "and {n} more", "{n} nuovi tifosi hanno iniziato a giocare grazie al tuo invito.": "{n} new fans started playing thanks to your invite.", "Un nuovo tifoso ha iniziato a giocare grazie al tuo invito.": "A new fan started playing thanks to your invite.", "distintivo {b} sbloccato": "badge {b} unlocked", "📣 Chiama altri tifosi": "📣 Call more fans", "Grande!": "Great!", "Gioca dall'app": "Play in the app", "Più fluida, a schermo intero e sempre a portata di mano dalla schermata Home. I tuoi punti restano gli stessi.": "Smoother, full screen and always one tap away on your Home screen. Your points stay the same.", "Scarica dal Play Store": "Get it on the Play Store",
   "Ogni lunedì salgono di serie le prime 3 che hanno fatto punti e ne scendono altrettante: la tua squadra la segui ovunque": "Every Monday the top 3 that scored go up a division and as many go down: you follow your team wherever it goes",
   "In campo!": "Let's play!", "Promozioni e retrocessioni": "Promotion and relegation", "Ho capito": "Got it",
   "Quando:": "When:", "la settimana si chiude il venerdì alle 20. Il sabato mattina escono i verdetti e il lunedì le squadre iniziano nella nuova serie.": "the week closes on Friday at 8 pm. The verdicts come out on Saturday morning and on Monday the teams start in their new division.",
@@ -1200,7 +1150,7 @@ I18N.en = {
   "A parità di punti": "On equal points", "contano i punti storici della squadra.": "the team's all-time points decide.",
   "Le barre verdi e rosse a sinistra indicano chi, in questo momento, salirebbe o scenderebbe. Le frecce accanto al nome della squadra indicano le posizioni guadagnate o perse dall'ultima volta che hai aperto la classifica.": "The green and red bars on the left show who would go up or down right now. The arrows next to the team name show the places gained or lost since you last opened the table.",
   "Sfottò in partita": "Banter during the match", "Mostra gli sfottò degli altri tifosi mentre giochi.": "Shows the other fans' banter while you play.", "Carico il video…": "Loading the video…", "Video non disponibile: riprova quando sei connesso": "Video not available: try again when you are online", "Chiudi il video": "Close the video", "Vuoi rileggerlo?": "Want to read it again?", "Tocca": "Tap", "nella home quando vuoi": "on the home screen whenever you like", "Ho capito": "Got it",
-  "Tutorial": "Tutorial", "Rifai i tre tiri di prova alla prossima partita.": "Replay the three practice shots in your next game.", "Rivedi": "Replay", "Alla prossima partita": "Next game",
+  
   // install
   "Installa dal menu": "Install from the menu", "Apri il menu del browser e scegli <b>Installa app</b>.": "Open the browser menu and choose <b>Install app</b>.",
   "Aggiungi alla Home": "Add to Home Screen", "Tocca <b>Condividi</b> in basso, poi <b>Aggiungi alla schermata Home</b>.": "Tap <b>Share</b> at the bottom, then <b>Add to Home Screen</b>.",
@@ -1214,7 +1164,7 @@ I18N.en = {
   "Bentornato {n}! Profilo ritrovato.": "Welcome back {n}! Profile found.",
   "Promozione! {t} sale in {l}": "Promoted! {t} go up to {l}", "Retrocessione: {t} scende in {l}": "Relegated: {t} go down to {l}",
   "Da lunedì {t} sale in {l}!": "From Monday {t} go up to {l}!", "Da lunedì {t} scende in {l}": "From Monday {t} go down to {l}",
-  "posizioni dall'ultima volta": "places since last time", "difendi la categoria": "stay up", "riportala su": "bring them back up", "le ultime 3 tornano giù": "the bottom 3 go back down", "riportala su: le prime 3 salgono": "bring them back: the top 3 go up",
+  "posizioni dall'ultima volta": "places since last time", "difendi la categoria": "stay up", "riportala su": "bring them back up", 
   "salgono le prime 3 che fanno punti": "the top 3 that score go up", "scende l'ultima": "the last one goes down", "scendono le ultime {n}": "the bottom {n} go down", "per ora non scende nessuno": "nobody goes down for now", "promozione": "promotion", "retrocessione": "relegation",
   "<b>Salva il profilo</b> · se cambi telefono ritrovi i tuoi punti": "<b>Save your profile</b> · keep your points if you change phone", "Profilo salvato con Google ✓": "Profile saved with Google ✓", "Per la Maglia sul telefono": "Per la Maglia on your phone",
   "Chrome non ha ancora dato il via libera: chiudi e riapri la pagina, poi tocca di nuovo <b>Installa l'app</b>.": "Chrome isn't ready yet: close and reopen the page, then tap <b>Install the app</b> again.",
@@ -1238,7 +1188,7 @@ const PERF = { iv: [], prev: 0, skip: 1, ref: 16.7, n: 0, last: 0, slow: [], str
 const LIGHT = () => SET.quality === "leggera" || PERF.level >= 2;
 // Christmas atmosphere: from 8 December to Epiphany, unless turned off in the options
 const XMAS = () => { const d = new Date(), m = d.getMonth(), g = d.getDate(); return SET.xmas !== false && ((m === 11 && g >= 8) || (m === 0 && g <= 6)); };
-let snowNow = false, snowA = 0, dustA = 0, dust = null, flakes = [], xLightsT = -1e9, snowNoteT = 0;
+let snowNow = false, snowA = 0, dustA = 0, dust = null, flakes = [], xLightsT = -1e9;
 // drawings per second: 120 Hz screens draw one frame out of two (it looks the same at 60);
 // at the last lightening step a 90 Hz screen that still cannot keep up draws a steady 45 instead of an uneven 45-90
 function paceSet(){ PERF.skip = PERF.ref < 10 || (PERF.level >= 3 && PERF.ref < 13) ? 2 : 1; PERF.n = 0; }
@@ -1486,7 +1436,7 @@ function takeSetup(){
 
 // ---------- Game state ----------
 let setup = null, sim = null, G = null, phase = "menu", pending = false, acc = 0;
-let trail = [], lastCharge = null, holdStart = 0, holdY = 0, slowLeft = 0, flashT = 0, shakeT = 0, netHit = null;
+let trail = [], lastCharge = null, holdY = 0, flashT = 0, shakeT = 0, netHit = null;
 
 // ---------- Layout & stadium (landscape side view) ----------
 let L = {}, bg = null;
@@ -1683,7 +1633,6 @@ function view(){
 }
 const S_ = (v, x, y) => ({ x: v.ox + x * v.sc, y: v.gy - y * v.sc });
 
-function windText(w){ return w ? `Vento ${w > 0 ? "a favore" : "contro"} ${Math.round(Math.abs(w))} m/s` : ""; }
 function weatherTurn(){
   // decide the weather of the shot after this one (the next situation is calibrated with it)
   if (!G || demo || G.shots < 2) return;
@@ -1694,95 +1643,25 @@ function weatherTurn(){
   else if (r() < 0.35) WX.wind = -Math.sign(WX.wind) * (1.5 + r() * 5);   // the wind turns: 5 one way can become 4 the other
   else { const m = clamp(Math.abs(WX.wind) + (r() - 0.5) * 2.4, 1.5, 6.5); WX.wind = Math.sign(WX.wind) * m; }   // gusts
 }
-let prevWx = { rain: false, wind: 0 };
 function nextShot(){
   setup = takeSetup(); sim = makeState(setup); trail = []; pending = false; netHit = null; kRun = 0; prevKx = null;
-  const speed = setup.vk > 6.2 ? "veloce" : setup.vk > 5.3 ? "media" : "lenta";
-  const fill = setup.chargeTime < 0.48 ? "rapida" : setup.chargeTime < 0.66 ? "media" : "lenta";
-  const wx = [setup.rain ? "Pioggia" : "", windText(setup.wind)].filter(Boolean).join(" · ");
-  $("setupInfo").textContent = ""; $("setupInfo").hidden = true;
   snowNow = XMAS() && !!setup.rain;   // at Christmas the rain falls as snow: same heavy ball
   const wb = $("wxBar"); wb.innerHTML = "";
   if (setup.rain) { const c = document.createElement("span"); c.className = "wxc " + (snowNow ? "snow" : "rain"); c.textContent = tr(snowNow ? "Neve · palla pesante" : "Pioggia · palla pesante"); wb.appendChild(c); }
   if (setup.wind) { const c = document.createElement("span"); c.className = "wxc " + (setup.wind > 0 ? "fav" : "con");
     c.textContent = tr(setup.wind > 0 ? "Vento a favore {n} m/s" : "Vento contro {n} m/s", { n: Math.round(Math.abs(setup.wind)) }) + (setup.wind > 0 ? " →" : " ←"); wb.appendChild(c); }
   wb.hidden = !wb.childElementCount;
-  if (!demo && G) {
-    // one message only, even when rain and wind change together
-    const rainOn = setup.rain && !prevWx.rain, rainOff = !setup.rain && prevWx.rain;
-    const windOn = setup.wind && !prevWx.wind, windOff = !setup.wind && prevWx.wind;
-    const windTurn = setup.wind && prevWx.wind && Math.sign(setup.wind) !== Math.sign(prevWx.wind);
-    const wTxt = setup.wind > 0 ? "vento a favore" : "vento contro";
-    let note = null;
-    if (rainOff && windOff) note = ["Torna il sereno", "Niente pioggia né vento"];
-    else if (rainOn && (windOn || windTurn)) note = ["Arriva il temporale", `Pioggia e ${wTxt}`];
-    else if (rainOn) note = ["Inizia a piovere", "Palla pesante: serve più potenza"];
-    else if (rainOff) note = ["Smette di piovere", windOn || windTurn ? `Ora c'è ${wTxt}` : "Il pallone torna leggero"];
-    else if (windOn) note = ["Si alza il vento", setup.wind > 0 ? "A favore: il pallone vola più lungo" : "Contro: il pallone cade più corto"];
-    else if (windTurn) note = ["Il vento gira", setup.wind > 0 ? "Ora è a favore" : "Ora è contro"];
-    else if (windOff) note = ["Il vento cala", "Si torna a tirare come sempre"];
-    // weather changes show only in the chips at the top
-    prevWx = { rain: !!setup.rain, wind: setup.wind || 0 };
-    weatherTurn();
-  }
+  weatherTurn();
   // continuous sequence: the keeper starts coming out (and the power starts rising) as soon as the shot appears
   fingerDown = false;
   phase = "hold";
 }
 let fingerDown = false, kRun = 0, prevKx = null, kMoving = false, crowdCheer = 0, crowdSad = 0, rainA = 0, windA = 0;
-let noteTimer = null;
-function showNote(list){
-  const n = $("wxNote"); n.textContent = "";
-  list.forEach(([title, sub]) => { const d = document.createElement("div"), b = document.createElement("b"), sm = document.createElement("small"); b.textContent = title; sm.textContent = sub; d.append(b, sm); n.appendChild(d); });
-  n.hidden = false; void n.offsetWidth; n.classList.add("on");
-  clearTimeout(noteTimer); noteTimer = setTimeout(() => { n.classList.remove("on"); noteTimer = setTimeout(() => { n.hidden = true; }, 400); }, 2000);
-}
-
-// ---------- Leaderboard: shared online when the page can reach its store, local otherwise ----------
-const online = { db: null, user: null, uid: null, docs: [], ready: false, canWrite: null, names: {}, writeFailed: false };
-async function startOnline(){
-  const cl = window.claude; if (!cl || !cl.use) { renderRanks(); return; }
-  try { online.user = await cl.use("user"); } catch (e) {}
-  try { online.db = await cl.use("db"); } catch (e) {}
-  if (online.user) {
-    try { online.uid = await online.user.id(); } catch (e) {}
-    try { online.canWrite = await online.user.can("data.write"); } catch (e) {}
-  }
-  if (online.db) {
-    online.db.collection("scores").onSnapshot(snap => {
-      online.docs = snap.docs.filter(d => d.exists).map(d => Object.assign({ id: d.id }, d.data()));
-      online.ready = true; renderRanks(); refreshNames();
-    }, () => { online.ready = false; renderRanks(); });
-  }
-  renderRanks();
-}
-async function refreshNames(){
-  if (!online.user || !online.docs.length) return;
-  try { const ps = await online.user.profiles(online.docs.map(d => d.id)); for (const id in ps) online.names[id] = ps[id].name; } catch (e) {}
-  renderRanks();
-}
-async function submitOnline(team, game){
-  if (!online.db || !online.uid || online.canWrite === false) return false;
-  const ref = online.db.doc("scores/" + online.uid), sid = seasonId();
-  try {
-    const snap = await ref.get(); const d = snap.exists ? snap.data() : {};
-    const seasons = JSON.parse(JSON.stringify(d.seasons || {}));
-    const cur = seasons[sid] || { teams: {}, best: 0 };
-    cur.teams[team] = (cur.teams[team] || 0) + game.score; cur.best = Math.max(cur.best || 0, game.score);
-    cur.bestBy = cur.bestBy || {}; cur.bestBy[team] = Math.max(cur.bestBy[team] || 0, game.score);
-    seasons[sid] = cur;
-    const teamStats = Object.assign({}, d.teamStats || {}); teamStats[team] = addStats(teamStats[team] || {}, game);
-    await ref.set({ team, nick: cleanNick(store.get("cucchiaio.nick", "")), seasons, stats: addStats(d.stats || {}, game), teamStats, updated: Date.now() });
-    return true;
-  } catch (e) { online.writeFailed = true; renderRanks(); return false; }
-}
-const sharedMode = () => online.db && online.ready;
 
 // ---------- Shared leaderboard on the server (Supabase). If it cannot be reached, the phone's own data is used. ----------
 const SB = { url: "https://dhjnawjtqqkrcymycway.supabase.co",
   key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRoam5hd2p0cXFrcmN5bXljd2F5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI0Nzc1MDIsImV4cCI6MjEwODA1MzUwMn0.i28bdNPelalL73rx1KmJnJfi3e9aYBAMVhjpYepvisQ" };
 // the last data received from the server, per league, kept on the phone: shown at start-up until fresh data arrives
-const SERVER = true;
 function saveSnap(){ store.set("pm.snap." + srv.league, { sid: srv.sid, at: Date.now(), week: srv.week, records: srv.records, mvp: srv.mvp, winners: srv.winners }); }
 function svData(){
   if (srv.ok && srv.league === LEAGUE) return srv;
@@ -2116,33 +1995,14 @@ setInterval(() => {
 // live countdowns tick every second
 setInterval(() => { document.querySelectorAll(".cd").forEach(e => { if (e.offsetParent) e.textContent = seasonLeft(); }); }, 1000);
 
-// Fan levels from lifetime points
-const LV_NAMES = [[1, "Pulcino"], [3, "Esordiente"], [5, "Primavera"], [8, "Titolare"], [12, "Capitano"], [16, "Bandiera"]];
-function levelOf(points){
-  const lv = Math.floor(Math.sqrt((points || 0) / 500)) + 1;
-  let name = LV_NAMES[0][1]; for (const [n, t] of LV_NAMES) if (lv >= n) name = t;
-  const cur = 500 * (lv - 1) ** 2, next = 500 * lv ** 2;
-  return { lv, name, cur, next, frac: (points - cur) / (next - cur) };
-}
 const EMPTY_STATS = { games: 0, shots: 0, goals: 0, perfect: 0, top: 0, bestStreak: 0, points: 0, best: 0 };
 function addStats(a, g){
   return { games: (a.games || 0) + 1, shots: (a.shots || 0) + g.shots, goals: (a.goals || 0) + g.goals, perfect: (a.perfect || 0) + g.perfect,
            top: (a.top || 0) + g.top, bestStreak: Math.max(a.bestStreak || 0, g.bestStreak), points: (a.points || 0) + g.score, best: Math.max(a.best || 0, g.score) };
 }
-function myStats(){
-  const doc = sharedMode() && online.docs.find(d => d.id === online.uid);
-  return (doc && doc.stats) || store.get("cucchiaio.stats", EMPTY_STATS);
-}
 function seasonTotals(sid){
   const totals = {}, fans = {}, d = svData();
   if (d) { if (sid === d.sid) for (const [t, w] of Object.entries(d.week)) { totals[t] = w.pts; fans[t] = w.fans; } return { totals, fans }; }
-  if (SERVER) return { totals, fans };   // nothing from the server yet: an empty table, not this phone's games
-  if (sharedMode()) {
-    for (const d of online.docs) {
-      const ss = d.seasons && d.seasons[sid]; if (!ss) continue;
-      for (const [n, p] of Object.entries(ss.teams || {})) { totals[n] = (totals[n] || 0) + (+p || 0); if (p > 0) fans[n] = (fans[n] || 0) + 1; }
-    }
-  } else Object.assign(totals, (store.get("cucchiaio.seasons", {})[sid]) || {});
   return { totals, fans };
 }
 // the same order the server uses for promotions: points, then the team's all-time points, then the name
@@ -2157,86 +2017,34 @@ function teamRows(extra){
 function teamMvps(sid){
   const d = svData();
   if (d) return sid === d.sid ? d.mvp : {};
-  if (SERVER) return {};
-  const out = {}, f = (store.get("cucchiaio.fans", {})[sid]) || {};
-  for (const [team, fans] of Object.entries(f)) { const top = Object.entries(fans).sort((a, b) => b[1] - a[1])[0]; if (top && top[1] > 0) out[team] = { name: top[0], pts: top[1] }; }
-  return out;
+  return {};
 }
 // every past week: winner, points and MVP
 function weekList(){
-  const now = honoursCut();
   const d = svData();
   if (d) return d.winners.filter(w => w.pts > 0).map(w => ({ sid: w.season, team: w.team, pts: +w.pts, mvp: w.mvp_nick ? { name: w.mvp_nick, pts: +w.mvp_pts } : null }));
-  if (SERVER) return [];
-  return Object.keys(store.get("cucchiaio.seasons", {})).filter(k => k < now).sort().reverse().map(sid => {
-    const { totals } = seasonTotals(sid), top = Object.entries(totals).sort((a, b) => b[1] - a[1])[0];
-    return top && top[1] > 0 ? { sid, team: top[0], pts: top[1], mvp: teamMvps(sid)[top[0]] || null } : null;
-  }).filter(Boolean);
+  return [];
 }
 function weekTable(sid){
   if (srv.ok) { if (!srv.hist[sid]) { srvHistory(sid); return null; } return srv.hist[sid]; }
-  if (SERVER) return null;
-  const { totals } = seasonTotals(sid), mv = teamMvps(sid), rc = (store.get("cucchiaio.teamBest", {})[sid]) || {};
-  return Object.entries(totals).filter(([t, p]) => p > 0 && TEAMS.some(x => x[0] === t)).sort((a, b) => b[1] - a[1]).map(([team, pts]) => ({ team, pts, mvp: mv[team] || null, rec: rc[team] || null }));
+  return null;
 }
 function honours(){
   const d = svData();
   if (d) return d.winners.filter(w => w.pts > 0).map(w => ({ sid: w.season, team: w.team, pts: +w.pts }));
-  if (SERVER) return [];
-  const sids = new Set(), now = honoursCut();
-  if (sharedMode()) online.docs.forEach(d => Object.keys(d.seasons || {}).forEach(k => sids.add(k)));
-  else Object.keys(store.get("cucchiaio.seasons", {})).forEach(k => sids.add(k));
-  return [...sids].filter(k => k < now).sort().reverse().slice(0, 4).map(sid => {
-    const { totals } = seasonTotals(sid);
-    const top = Object.entries(totals).sort((a, b) => b[1] - a[1])[0];
-    return top && top[1] > 0 ? { sid, team: top[0], pts: top[1] } : null;
-  }).filter(Boolean);
+  return [];
 }
 // record of the week for every team, with who made it
 function teamBests(sid){
-  const out = {}, d = svData();
-  if (d) return sid === d.sid ? Object.assign(out, d.records) : out;
-  if (sharedMode()) {
-    for (const d of online.docs) {
-      const ss = d.seasons && d.seasons[sid]; if (!ss) continue;
-      const by = ss.bestBy || (d.team && ss.best ? { [d.team]: ss.best } : {});
-      for (const [n, p] of Object.entries(by)) if (!out[n] || p > out[n].pts) out[n] = { pts: +p || 0, name: cleanNick(d.nick) || online.names[d.id] || (d.id === online.uid ? "Tu" : "Tifoso") };
-    }
-  } else Object.assign(out, (store.get("cucchiaio.teamBest", {})[sid]) || {});
-  return out;
+  const d = svData();
+  return d && sid === d.sid ? d.records : {};
 }
 // everyone who played for a team this week, with their total for that team
 function fansOf(team, sid){
-  if (srv.ok) { if (srv.fans[team]) return srv.fans[team]; if (srv.fansAll && srv.fansSid === sid) return []; srvFans(team); return null; }
-  if (sharedMode()) {
-    return online.docs.filter(d => d.seasons && d.seasons[sid] && d.seasons[sid].teams && d.seasons[sid].teams[team] > 0).map(d => ({
-      me: d.id === online.uid, name: cleanNick(d.nick) || online.names[d.id] || (d.id === online.uid ? "Tu" : "Tifoso"),
-      pts: d.seasons[sid].teams[team], lv: levelOf((d.stats || {}).points || 0).lv
-    })).sort((a, b) => b.pts - a.pts);
-  }
-  const mine = cleanNick(store.get("cucchiaio.nick", "")) || "Tu", lv = levelOf(store.get("cucchiaio.stats", EMPTY_STATS).points).lv;
-  const f = ((store.get("cucchiaio.fans", {})[sid]) || {})[team] || {};
-  return Object.entries(f).filter(([, p]) => p > 0).map(([name, pts]) => ({ me: name === mine, name, pts, lv: name === mine ? lv : 0 })).sort((a, b) => b.pts - a.pts);
-}
-function fanRows(){
-  const sid = seasonId();
-  if (sharedMode()) {
-    return online.docs.filter(d => d.seasons && d.seasons[sid] && d.seasons[sid].best > 0).map(d => {
-      const tm = TEAMS.find(t => t[0] === d.team) || ["", "#888"];
-      return { id: d.id, me: d.id === online.uid, name: cleanNick(d.nick) || online.names[d.id] || (d.id === online.uid ? "Tu" : "Tifoso"), team: d.team || "", color: tm[1],
-               pts: d.seasons[sid].best, lv: levelOf((d.stats || {}).points || 0).lv };
-    }).sort((a, b) => b.pts - a.pts);
-  }
-  const best = (store.get("cucchiaio.seasonBest", {}))[sid] || 0, tm = TEAMS[teamIdx];
-  return best ? [{ me: true, name: cleanNick(store.get("cucchiaio.nick", "")) || "Tu", team: tm[0], color: tm[1], pts: best, lv: levelOf(store.get("cucchiaio.stats", EMPTY_STATS).points).lv }] : [];
-}
-function rankStatus(){
-  if (srv.ok) return "Classifica condivisa tra tutti i tifosi.";
-  if (sharedMode()) {
-    if (online.canWrite === false || online.writeFailed) return "Classifica condivisa. Con il tuo accesso a questa pagina puoi vederla, ma i tuoi punti restano su questo dispositivo.";
-    return "Classifica condivisa tra tutti i tifosi, aggiornata in tempo reale.";
-  }
-  return "Classifica salvata su questo dispositivo.";
+  if (!srv.ok) return [];
+  if (srv.fans[team]) return srv.fans[team];
+  if (srv.fansAll && srv.fansSid === sid) return [];
+  srvFans(team); return null;
 }
 let rankTeam = null;   // team shown in the "Tifosi" tab (defaults to yours)
 // "(+800)": what teams and players added since the table was last closed (same week and division)
@@ -2400,34 +2208,23 @@ document.querySelectorAll("[data-rank] .tab").forEach(b => b.addEventListener("c
 function startGame(){
   stopDemo(); wparts = []; sparts = []; pickTheme();
   if (WX.rain || WX.wind || (ready && (ready.rain || ready.wind))) { ready = null; gen = null; }
-  WX.rain = false; WX.wind = 0; prevWx = { rain: false, wind: 0 };
+  WX.rain = false; WX.wind = 0;
   liveReset(); setTimeout(livePoll, 4000);
   G = { localId: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), score: 0, lives: C.lives, streak: 0, bestStreak: 0, shots: 0, goals: 0, top: 0, perfect: 0, start: performance.now(), miss: {} };
   $("startScreen").hidden = true; $("overScreen").hidden = true; $("hud").hidden = false; $("info").hidden = false;
   $("coach").hidden = true;
   G.training = !leagueOpen(); $("trainTag").hidden = !G.training;
   // the profile is made before the first game starts: the server checks that a game is not longer than the time since then
-  if (!G.training && SERVER && !store.get("pm.session", null)) sbAuth().catch(() => {});
-  G.practice = false;
-  $("guide").hidden = true; guideText = "";
+  if (!G.training && !store.get("pm.session", null)) sbAuth().catch(() => {});
   lastCharge = null; nextShot(); phase = "ready"; updateHud();
   later(() => { if (phase === "ready") phase = "hold"; }, 800);
 }
-function timing(res){
-  if (!sim.kicked) return { text: "Hai aspettato troppo", perfect: false };
-  const T = sim.kickT, s0 = preKick(setup, T);
-  const w = s0.result ? null : chargeWindow(s0, setup, sim.elev, Math.min(1, T / setup.chargeTime));
-  if (!w) return { text: "Da lì, con questo arco, non c'era spazio", perfect: false };
-  const ct = setup.chargeTime, hold = sim.charge * ct, a = w.a * ct, b = w.b * ct, c = (a + b) / 2;
-  const ms = x => Math.max(1, Math.round(x * 1000));
-  if (res.type === "goal") {
-    const off = hold - c;
-    if (Math.abs(off) <= C.perfect) return { text: "Carica perfetta", perfect: true };
-    return { text: `${ms(Math.abs(off))} ms ${off < 0 ? "prima" : "dopo"} del centro`, perfect: false };
-  }
-  if (hold < a) return { text: `Carica corta di ${ms(a - hold)} ms`, perfect: false };
-  if (hold > b) return { text: `Carica lunga di ${ms(hold - b)} ms`, perfect: false };
-  return { text: "", perfect: false };
+// a perfect release: within C.perfect seconds of the centre of the charge window
+function perfectShot(res){
+  if (res.type !== "goal" || !sim.kicked) return false;
+  const T = sim.kickT, s0 = preKick(setup, T), ct = setup.chargeTime;
+  const w = s0.result ? null : chargeWindow(s0, setup, sim.elev, Math.min(1, T / ct));
+  return !!w && Math.abs(sim.charge * ct - (w.a + w.b) * ct / 2) <= C.perfect;
 }
 const arcMult = el => 1 + (C.elevMax - el * 180 / Math.PI) / 52;
 // ---------- Pause ----------
@@ -2445,43 +2242,23 @@ function resumeGame(){
   $("pauseScreen").hidden = true; $("settingsScreen").hidden = true;
 }
 function quitGame(){
-  userPaused = false; $("pauseScreen").hidden = true; $("settingsScreen").hidden = true; $("guide").hidden = true;
+  userPaused = false; $("pauseScreen").hidden = true; $("settingsScreen").hidden = true;
   hidePop(); $("hud").hidden = true;
   startDemo(); renderTeams(); renderRanks(); $("startScreen").hidden = false;
 }
 
 // ---------- Rest state between matches: nothing plays behind the menus ----------
-let demo = false, demoPlan = null;
+let demo = false;
 function startDemo(){
   demo = true; G = null; clearTimeout(nextTimer); wparts = []; sparts = []; trail = [];
   pickTheme();
   try { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); } catch (e) {}
 }
-function nextDemoShot(){
-  if (!demo) return;
-  nextShot(); demoPlan = null;
-  const opts = [];
-  for (let T = 0.45; T < 3; T += 0.15) { const s0 = preKick(setup, T); if (s0.result) break; opts.push([T, s0]); }
-  if (!opts.length) return;
-  const [T, s0] = opts[Math.floor(Math.random() * opts.length)];
-  const el = (46 + Math.random() * 12) * Math.PI / 180, cMax = Math.min(1, T / setup.chargeTime);
-  const w = chargeWindow(s0, setup, el, cMax);
-  let c = w ? (w.a + w.b) / 2 : cMax * 0.6;
-  if (Math.random() < 0.25) c += (Math.random() < 0.5 ? -1 : 1) * 0.18;
-  c = clamp(c, 0.02, cMax);
-  demoPlan = { T, start: T - c * setup.chargeTime, el };
-}
-function stopDemo(){ demo = false; demoPlan = null; clearTimeout(nextTimer); fingerDown = false; pending = false; }
+function stopDemo(){ demo = false; clearTimeout(nextTimer); fingerDown = false; pending = false; }
 
 function resolve(res){
-  if (demo) {
-    phase = "after"; sim.afterT = 0;
-    if (res.type === "goal") { crowdCheer = performance.now() + 2000; emitCelebration(); } else crowdSad = performance.now() + 1200;
-    clearTimeout(nextTimer); nextTimer = setTimeout(nextDemoShot, 1200);
-    return;
-  }
   G.shots++;
-  const tm = timing(res);
+  const perfect = perfectShot(res);
   if (res.type === "goal") {
     let zone = 1, label = tr("CHE GOL!");
     xLightsT = performance.now();
@@ -2490,24 +2267,24 @@ function resolve(res){
     const zoneLabel = label;
     let bonus = 0; const tags = [];
     if (sim.gap < C.closeGap) { bonus += 50; tags.push(tr("Faccia a faccia")); }
-    if (tm.perfect) { bonus += 100; G.perfect++; }
+    if (perfect) { bonus += 100; G.perfect++; }
     const am = arcMult(sim.elev);
     if (am >= 1.3) tags.push(tr("Teso") + " ×" + (LANG === "it" ? am.toFixed(1).replace(".", ",") : am.toFixed(1)));
     const mult = Math.min(3, 1 + 0.1 * G.streak), pts = Math.round((100 * zone + bonus) * am * mult);
     G.score += pts; G.goals++; G.streak++; G.bestStreak = Math.max(G.bestStreak, G.streak);
     // the headline: a perfect release beats everything, then every 5th goal in a row, then the kind of goal
-    if (tm.perfect) { label = tr("CAPOLAVORO!"); tags.unshift(zoneLabel.replace("!", "").toLowerCase().replace(/^./, c => c.toUpperCase())); }
+    if (perfect) { label = tr("CAPOLAVORO!"); tags.unshift(zoneLabel.replace("!", "").toLowerCase().replace(/^./, c => c.toUpperCase())); }
     else if (G.streak >= 5 && G.streak % 5 === 0) { label = tr("NON SI FERMA PIÙ!"); tags.unshift(tr("{n} di fila", { n: G.streak })); }
-    G.lastGoal = { zone, perfect: tm.perfect };
-    pop(label, `+${pts.toLocaleString(LANG === "it" ? "it-IT" : "en-GB")}` + (tags.length ? " · " + tags.join(" · ") : ""), zone === 3 || tm.perfect ? "gold" : "goal", tm);
-    flashT = 1; buzz([30, 40, 70]); emitCelebration(); crowdCheer = performance.now() + 2200; sfx.roar(zone === 3 || tm.perfect ? 1 : 0.7);
+    G.lastGoal = { zone, perfect };
+    pop(label, `+${pts.toLocaleString(LANG === "it" ? "it-IT" : "en-GB")}` + (tags.length ? " · " + tags.join(" · ") : ""), zone === 3 || perfect ? "gold" : "goal");
+    flashT = 1; buzz([30, 40, 70]); emitCelebration(); crowdCheer = performance.now() + 2200; sfx.roar(zone === 3 || perfect ? 1 : 0.7);
   } else {
-    if (!G.practice) G.lives--; G.streak = 0; crowdSad = performance.now() + 1400;
+    G.lives--; G.streak = 0; crowdSad = performance.now() + 1400;
     G.miss[res.label] = (G.miss[res.label] || 0) + 1;
     const MISS = { PARATA: ["PARATA!", "Che riflessi"], ANTICIPATO: ["TI HA CHIUSO!", "Troppo tardi"], RECUPERO: ["SALVATAGGIO!", "Torna in tempo"],
                    TRAVERSA: ["TRAVERSA!", "Per un soffio"], ALTA: ["ALTA!", "Sopra la traversa"], CORTO: ["CORTA!", "Non arriva"] };
     const ms = MISS[res.label] || [res.label, res.sub];
-    pop(tr(ms[0]), tr(ms[1]) + (G.lives > 0 ? " · " + (G.lives === 1 ? tr("ultimo pallone") : tr("{n} palloni", { n: G.lives })) : ""), "miss", tm);
+    pop(tr(ms[0]), tr(ms[1]) + (G.lives > 0 ? " · " + (G.lives === 1 ? tr("ultimo pallone") : tr("{n} palloni", { n: G.lives })) : ""), "miss");
     if (res.label === "TRAVERSA") { shakeT = 1; sfx.post(); buzz(60); } else if (res.label === "PARATA" || res.label === "RECUPERO" || res.label === "ANTICIPATO") sfx.catch();
     sfx.groan();
   }
@@ -2515,7 +2292,6 @@ function resolve(res){
   phase = "after"; sim.afterT = 0;
   // continuous flow: no fade, the next situation arrives on its own after a short beat (or at the next tap)
   clearTimeout(nextTimer);
-  if (G.practice && G.shots >= 3) { later(endPractice, 1100); return; }
   if (G.lives <= 0) { later(gameOver, 1300); return; }
   // the next situation appears when it is ready: on a slow phone the beat gets a little longer instead of the game freezing
   const t0 = performance.now();
@@ -2523,26 +2299,6 @@ function resolve(res){
   later(go, 650);
 }
 let nextTimer = null;
-// ---------- First launch: three practice shots with hints, then the real match ----------
-let guideText = "";
-function endPractice(){
-  store.set("cucchiaio.tutorialDone", true);
-  Object.assign(G, { practice: false, score: 0, lives: C.lives, streak: 0, bestStreak: 0, shots: 0, goals: 0, top: 0, perfect: 0, start: performance.now(), miss: {} });
-  $("guideStep").textContent = tr("Pronto!"); $("guideText").textContent = tr("Ora si gioca sul serio: hai 3 palloni"); $("guideSkip").hidden = true; guideText = "end";
-  updateHud(); nextShot();
-  setTimeout(() => { $("guide").hidden = true; $("guideSkip").hidden = false; }, 2000);
-}
-function updateGuide(){
-  if (!G || !G.practice || $("guide").hidden) return;
-  $("guide").style.opacity = phase === "after" ? "0" : "1";
-  let t;
-  if (phase === "hold" && !fingerDown && !sim.kicked) t = `<span class="hand">👆</span> ` + tr("Tieni premuto il dito sullo schermo: la potenza sale");
-  else if (phase === "hold" && fingerDown) t = "↕ " + tr("Trascina su o giù per l'arco, poi alza il dito per tirare");
-  else if (phase === "flight") t = tr("Scavalca il portiere con il pallonetto!");
-  else return;
-  if (t === guideText) return;
-  guideText = t; $("guideStep").textContent = tr("Tiro di prova {n} di 3", { n: Math.min(3, G.shots + 1) }); $("guideText").innerHTML = t;
-}
 // crowd ambience during the match, louder and with chants as the streak grows
 
 function crowdTick(dt){
@@ -2550,26 +2306,16 @@ function crowdTick(dt){
   sfx.tension(fingerDown && phase === "hold" && sim && setup && !sim.kicked ? clamp((sim.t - sim.chargeStart) / setup.chargeTime, 0, 1) : 0);
   sfx.ambience(1 + G.streak);
 }
-$("guideSkip").onclick = () => { if (G && G.practice) { clearTimeout(nextTimer); endPractice(); } };
 // timers that wait while the match is paused
 function later(fn, ms){ clearTimeout(nextTimer); nextTimer = setTimeout(function run(){ if (isPaused()) { nextTimer = setTimeout(run, 250); return; } fn(); }, ms); }
 function gameOver(){
-  phase = "over"; $("guide").hidden = true; sfx.endWhistle();
+  phase = "over"; sfx.endWhistle();
   const t = TEAMS[teamIdx], end = performance.now();
   const best = store.get("cucchiaio.best", 0); if (G.score > best) store.set("cucchiaio.best", G.score);
   // overtakes: compare this week's table before and after adding this match
   const before = teamRows(), after = teamRows({ team: t[0], pts: G.score });
   const posB = before.findIndex(r => r.name === t[0]), posA = after.findIndex(r => r.name === t[0]);
-  const passed = before.slice(posA, posB).filter(r => r.name !== t[0] && r.pts > 0).map(r => r.name);
-  const ot = $("overtake");
-  if (G.score > 0 && posA < posB && (passed.length || posA === 0)) {
-    const pn = passed.map(n => sq(n)), names = pn.length > 2 ? tr("{a} e altre {n}", { a: pn.slice(0, 2).join(", "), n: pn.length - 2 }) : pn.join(tr(" e "));
-    ot.innerHTML = "";
-    ot.append(document.createTextNode(passed.length ? tr("{t} ha superato {n}!", { t: sq(t[0], "", true), n: names }) : tr("{t} sale in testa!", { t: sq(t[0], "", true) })));
-    const sm = document.createElement("small"); sm.textContent = posA === 0 ? tr("Primo posto della settimana") : tr("Ora {n}° in classifica", { n: posA + 1 }); ot.appendChild(sm);
-    ot.hidden = false; sfx.roar(1);
-  } else ot.hidden = true;
-  const sid = seasonId();
+  if (G.score > 0 && posA < posB && (posA === 0 || before.slice(posA, posB).some(r => r.pts > 0))) sfx.roar(1);
   lastMatch = { score: G.score, team: t[0] };
   $("gSaveBar").hidden = true;
   $("trainTag").hidden = true; $("shareBtn").hidden = !!G.training || G.score <= 0; $("sayBtn").hidden = !!G.training;
@@ -2583,18 +2329,8 @@ function gameOver(){
     setTimeout(() => { if (phase === "over" || phase === "after") startDemo(); }, 900);
     return;
   }
-  const seasons = store.get("cucchiaio.seasons", {}); seasons[sid] = seasons[sid] || {}; seasons[sid][t[0]] = (seasons[sid][t[0]] || 0) + G.score; store.set("cucchiaio.seasons", seasons);
-  const sb = store.get("cucchiaio.seasonBest", {}); sb[sid] = Math.max(sb[sid] || 0, G.score); store.set("cucchiaio.seasonBest", sb);
-  const who = cleanNick(store.get("cucchiaio.nick", "")) || "Tu";
-  const tb = store.get("cucchiaio.teamBest", {}); tb[sid] = tb[sid] || {};
-  if (G.score > 0 && (!tb[sid][t[0]] || G.score > tb[sid][t[0]].pts)) tb[sid][t[0]] = { pts: G.score, name: who };
-  store.set("cucchiaio.teamBest", tb);
-  const fb = store.get("cucchiaio.fans", {}); fb[sid] = fb[sid] || {}; fb[sid][t[0]] = fb[sid][t[0]] || {};
-  fb[sid][t[0]][who] = (fb[sid][t[0]][who] || 0) + G.score; store.set("cucchiaio.fans", fb);
-  const prevLv = levelOf(store.get("cucchiaio.stats", EMPTY_STATS).points).lv;
   const newStats = addStats(store.get("cucchiaio.stats", EMPTY_STATS), G); store.set("cucchiaio.stats", newStats);
   const ts = store.get("cucchiaio.teamStats", {}); ts[t[0]] = addStats(ts[t[0]] || EMPTY_STATS, G); store.set("cucchiaio.teamStats", ts);
-  const nl = levelOf(newStats.points);
   $("gSaveText").innerHTML = tr("<b>Salva il profilo</b> · se cambi telefono ritrovi i tuoi punti");
   $("gSaveBar").hidden = !(newStats.games >= 3 && !store.get("pm.google", null) && !store.get("pm.gsaveNo", false) && navigator.onLine !== false);
   countUp($("finalScore"), G.score, "+", 1250, true);
@@ -2611,28 +2347,11 @@ function gameOver(){
   $("overLine").appendChild(lb);
   renderOverTable(after, posA, posB);
   resetSay();
-  // contribution to the team this week (shared table only)
-  const cb = $("contribBar");
-  if (sharedMode()) {
-    const mine = online.docs.find(d => d.id === online.uid);
-    const myWeek = ((mine && mine.seasons && mine.seasons[sid] && mine.seasons[sid].teams && mine.seasons[sid].teams[t[0]]) || 0) + G.score;
-    const teamWeek = (after.find(r => r.name === t[0]) || {}).pts || myWeek;
-    const pct = teamWeek ? Math.round(myWeek / teamWeek * 100) : 0;
-    $("cbLabel").textContent = tr("Tu: {a} dei {b} punti {t} questa settimana", { a: myWeek.toLocaleString(LOC()), b: teamWeek.toLocaleString(LOC()), t: sq(t[0], "di") });
-    $("cbPct").textContent = pct + "%";
-    $("cbFill").style.width = "0%"; cb.hidden = false;
-    requestAnimationFrame(() => requestAnimationFrame(() => { $("cbFill").style.width = Math.max(2, pct) + "%"; }));
-  } else cb.hidden = true;
   // balancing log, kept on this device
   const log = store.get("cucchiaio.analytics", []);
   log.push({ t: Date.now(), dur: Math.round((end - G.start) / 100) / 10, shots: G.shots, goals: G.goals, score: G.score, perfect: G.perfect, miss: G.miss });
   store.set("cucchiaio.analytics", log.slice(-300));
-  $("contrib").innerHTML = tr("+{p} punti {t}", { p: G.score.toLocaleString(LOC()), t: (LANG === "it" ? PREP.per[ART[t[0]] || "il"] : "") + `<b>${t[0]}</b>` }) + (G.score > best && best > 0 ? tr(" · nuovo record personale") : "") + (nl.lv > prevLv ? "<br>" + tr("Sei salito al livello {n}: {l}", { n: nl.lv, l: `<b>${tr(nl.name)}</b>` }) : "");
-  const acc = G.shots ? Math.round(G.goals / G.shots * 100) : 0;
-  const cells = [[fmt(end - G.start),"Durata"],[G.shots,"Tiri"],[acc + "%","Precisione"],[G.goals,"Gol"],[G.top,"Sotto la traversa"],[G.perfect,"Perfetti"]];
-  $("stats").innerHTML = cells.map(([v,k]) => `<div class="stat"><div class="v">${v}</div><div class="k">${k}</div></div>`).join("");
   renderRanks();
-  submitOnline(t[0], G).then(renderRanks);
   srvSubmit(t[0], G, (end - G.start) / 1000);
   hidePop(); $("hud").hidden = true; $("info").hidden = true; $("overScreen").hidden = false;
   setTimeout(() => { if (phase === "over" || phase === "after") startDemo(); }, 900);
@@ -2689,9 +2408,8 @@ function updateHud(){
   lv.dataset.n = G.lives;
 }
 let popTimer = null;
-function pop(big, sub, cls, tm){
+function pop(big, sub, cls){
   const p = $("pop"); $("popBig").textContent = big; $("popSub").textContent = sub;
-  const m = $("popMs"); m.textContent = ""; m.className = "ms";   // no timing details on screen
   p.className = "pop " + cls; void p.offsetWidth; p.classList.add("on");
   clearTimeout(popTimer); popTimer = setTimeout(hidePop, 1200);
 }
@@ -3539,7 +3257,7 @@ function drawFigure(target, kit, num){
   const g = target.getContext("2d"); g.clearRect(0, 0, W, H); g.drawImage(cv, 0, 0, W, H, 0, 0, W, H);
 }
 function careerStats(){
-  const st = Object.assign({}, EMPTY_STATS, myStats());
+  const st = Object.assign({}, EMPTY_STATS, store.get("cucchiaio.stats", {}));
   if (srv.ok && Object.keys(srv.mine).length) {
     const all = Object.values(srv.mine);
     return { games: Math.max(st.games, all.reduce((a, x) => a + x.games, 0)), points: all.reduce((a, x) => a + (+x.points || 0), 0),
@@ -4112,34 +3830,6 @@ function drawStandFlags(){
 }
 // corner flag beside the goal: it hangs limp when calm and streams with the wind (direction and strength)
 let prevWindDir = 1;
-function drawFlag(v){
-  const x = setup.d + 2.3, pole = 1.9, base = S_(v, x, 0), top = S_(v, x, pole);
-  ctx.strokeStyle = "#d9ddd5"; ctx.lineWidth = Math.max(1.5, 0.04 * v.sc);
-  ctx.beginPath(); ctx.moveTo(base.x, base.y); ctx.lineTo(top.x, top.y); ctx.stroke();
-  const w = setup.wind || 0, m = Math.min(1, Math.abs(w) / 6), dir = w ? Math.sign(w) : 1, t = performance.now() / 1000;
-  const len = 0.8 * v.sc, hgt = 0.5 * v.sc, n = 8, ang = (1 - m) * 1.3;   // calm: hangs down; strong wind: flies flat
-  const u = { x: dir * Math.cos(ang), y: Math.sin(ang) }, nn = { x: -u.y * dir, y: u.x * dir };
-  const edge = [];
-  for (let i = 0; i <= n; i++) {
-    const k = i / n, wave = Math.sin(t * (3 + 11 * m) - k * 5) * (0.03 + 0.08 * m) * v.sc * k;
-    edge.push({ x: top.x + u.x * k * len + nn.x * wave, y: top.y + u.y * k * len + nn.y * wave });
-  }
-  ctx.fillStyle = "#ffcf5a"; ctx.beginPath();
-  edge.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
-  for (let i = n; i >= 0; i--) { const p = edge[i]; ctx.lineTo(p.x + nn.x * hgt, p.y + nn.y * hgt); }
-  ctx.closePath(); ctx.fill();
-  ctx.fillStyle = "rgba(0,0,0,.18)"; ctx.beginPath();
-  edge.forEach((p, i) => i ? ctx.lineTo(p.x + nn.x * hgt * 0.5, p.y + nn.y * hgt * 0.5) : ctx.moveTo(p.x + nn.x * hgt * 0.5, p.y + nn.y * hgt * 0.5));
-  for (let i = n; i >= 0; i--) { const p = edge[i]; ctx.lineTo(p.x + nn.x * hgt, p.y + nn.y * hgt); }
-  ctx.closePath(); ctx.fill();
-  if (false) {
-    ctx.font = `800 ${Math.max(13, Math.round(0.42 * v.sc))}px "Barlow Condensed",sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
-    const lbl = (w > 0 ? "" : "◀ ") + Math.round(Math.abs(w)) + " m/s" + (w > 0 ? " ▶" : "");
-    ctx.fillStyle = "rgba(5,8,14,.6)"; const tw = ctx.measureText(lbl).width;
-    ctx.fillRect(top.x - tw / 2 - 6, top.y - 0.62 * v.sc, tw + 12, 0.5 * v.sc);
-    ctx.fillStyle = w > 0 ? "#7fe0a0" : "#ff9a8a"; ctx.fillText(lbl, top.x, top.y - 0.16 * v.sc);
-  }
-}
 // Player drawn as a filled figure in profile. Coordinates in metres from the feet; dir = facing (+1 right).
 // ---- players: "sportivo morbido" style (big head, bent joints, glossy volumes) ----
 function pmRGB(c){ if (c[0] === "#") { const n = parseInt(c.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; } const m = c.match(/\d+/g); return m ? m.slice(0, 3).map(Number) : [128, 128, 128]; }
@@ -4476,15 +4166,9 @@ function frame(now){
   if (demo) { pump(12); crowdTick(dt); requestAnimationFrame(frame); return; }
   if (paused) { acc = 0; fingerDown = false; pending = false; }
   if (setup && !paused && (phase === "hold" || phase === "flight" || phase === "after")) {
-    const scale = slowLeft > 0 ? C.slowScale : 1;
-    slowLeft = Math.max(0, slowLeft - dt);
-    acc += dt * scale;
+    acc += dt;
     while (acc >= C.H) {
       acc -= C.H;
-      if (demo && demoPlan && phase === "hold" && !sim.kicked) {
-        if (!fingerDown && sim.t >= demoPlan.start) { fingerDown = true; sim.chargeStart = sim.t; sim.elev = demoPlan.el; }
-        if (fingerDown && sim.t >= demoPlan.T) { fingerDown = false; pending = true; }
-      }
       if (phase === "hold" && pending) {
         kickState(sim, Math.min(1, (sim.t - sim.chargeStart) / setup.chargeTime)); pending = false; phase = "flight"; lastCharge = sim.charge;
         if (!demo) sfx.kick(); buzz(18); emitClods();
@@ -4523,7 +4207,6 @@ function frame(now){
   }
 
   if (G && phase !== "over" && phase !== "menu") { const ck = fmt(now - G.start); if (ck !== clockTxt) { clockTxt = ck; $("clock").textContent = ck; } }
-  updateGuide();
   crowdTick(dt);
   if (setup && $("startScreen").hidden) {
     if (ctx.reset) ctx.reset();
@@ -4719,7 +4402,7 @@ $("appGo").onclick = () => {
 setInterval(maybeApp, 1500);
 
 renderTeams();
-startOnline();
+renderRanks();
 srvLoad();
 googleBack();
 setInterval(() => { if (document.visibilityState === "visible" && phase !== "hold" && phase !== "flight") srvLoad(); }, 60000);
