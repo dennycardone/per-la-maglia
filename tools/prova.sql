@@ -20,6 +20,22 @@ begin
   begin perform submit_game_v2('serie-a', t, 999999, 4, 3, 0, 0, 3, 60, 'Prova'); e := 'ok'; exception when others then e := sqlerrm; end;
   assert e = 'bad score', 'punti impossibili: bad score, invece ' || e;
   assert (select count(*) from games where player_id = u) = 2, 'devono restare 2 partite';
+  -- una sola partita inventata "da 3 ore": prima passava con 8,7 milioni
+  update games set created_at = now() - interval '4 hours' where player_id = u;
+  begin perform submit_game_v2('serie-a', t, 8697625, 4300, 4300, 0, 0, 4300, 10750, 'Prova'); e := 'ok'; exception when others then e := sqlerrm; end;
+  assert e = 'bad score', 'partita da 8,7 milioni: bad score, invece ' || e;
+  begin perform submit_game_v2('serie-a', t, 60000, 80, 80, 0, 0, 80, 149, 'Prova'); e := 'ok'; exception when others then e := sqlerrm; end;
+  assert e <> 'ok', 'piu'' di 400 punti al secondo non passa';
+  assert submit_game_v2('serie-a', t, 189641, 244, 241, 0, 0, 241, 792.3, 'Prova') > 0, 'il record vero deve passare';
+  assert not bad_text('C''è un tifoso in curva') and not bad_text('Raccogliono punti') and not bad_text('Forza Montenegro'), 'frasi pulite';
+  assert bad_text('sei un c.o.g.l.i.o.n.e') and bad_text('n3gro') and bad_text('che merda'), 'parolacce';
+  -- copia di sicurezza: si cancella per errore e si ripristina
+  perform backup.fai(); b := (select count(*) from games); delete from games;
+  execute format('insert into public.games overriding system value select * from backup.games_%s b where not exists (select 1 from public.games g where g.id = b.id)', to_char(now(), 'YYYYMMDD'));
+  assert (select count(*) from games) = b and b > 0, 'ripristino dalla copia';
+  create table backup.games_20200101 as table games; perform backup.fai();
+  assert to_regclass('backup.games_20200101') is null, 'le copie vecchie si cancellano';
+  assert not has_schema_privilege('anon', 'backup', 'usage') and not has_schema_privilege('authenticated', 'backup', 'usage'), 'copie private';
   raise notice 'tutto ok';
 end $$;
 rollback;

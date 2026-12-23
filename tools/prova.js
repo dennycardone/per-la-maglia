@@ -19,11 +19,15 @@ async function open(o = {}, device = "Pixel 7 landscape", lang = "it") {
     if (k === "rpc/submit_game_v2") { st.sent.push(JSON.parse(r.request().postData())); const c = (st.codes || []).shift(); return c ? J(c, { message: st.why || "errore" }) : J(200, 5); }
     if (k === "rpc/my_referrals") return st.refFail-- > 0 ? J(500, {}) : J(200, 5);
     if (k === "season_winners") { if (st.slow) await new Promise(z => setTimeout(z, st.slow)); return st.down === lg ? r.abort() : J(200, [{ season: "2026-W51", team: lg === "serie-a" ? "Lazio" : "Bari", pts: 10, fans: 1, mvp_nick: "x", mvp_pts: 1 }]); }
+    if (k === "rpc/post_taunt" && st.noTaunt) return r.abort();
+    if (st.google && k === "user") return J(200, { id: UID, email: "x@y.it", is_anonymous: false });
+    if (st.google && k === "players") return J(200, [{ nick: "Vecchio", team: "Bari" }]);
+    if (st.google && k === "rpc/my_ref_code") return J(200, "nuovo");
     return J(200, k.startsWith("rpc/") ? null : []);
   });
   const p = await ctx.newPage(); p.on("pageerror", e => st.errs.push(e.message));
   await p.addInitScript(uid => { const s = (k, v) => localStorage.getItem(k) === null && localStorage.setItem(k, JSON.stringify(v));
-    s("cucchiaio.teamName", "Lazio"); s("cucchiaio.nick", "Prova"); s("pm.howSeen", true); s("pm.news", "promozioni-w46"); s("pm.gpop", true); s("pm.appInv", 2); s("cucchiaio.stats", { games: 12 });
+    s("cucchiaio.teamName", "Lazio"); s("cucchiaio.nick", "Prova"); s("pm.howSeen", true); s("pm.gpop", true); s("pm.appInv", 2); s("cucchiaio.stats", { games: 12 });
     s("pm.session", { at: "t", rt: "r", exp: Date.now() + 3e6, uid }); }, UID);
   await p.goto("https://game.test/"); await p.waitForTimeout(1500);
   return { p, st, g: s => p.evaluate(x => window.__g(x), s), wait: ms => p.waitForTimeout(ms), close: async () => { assert.deepStrictEqual(st.errs, [], "errori nella pagina"); await ctx.close(); } };
@@ -37,6 +41,11 @@ const tests = {
   "ritorno in A dopo una B senza rete": async () => { const t = await open(); t.st.down = "serie-b"; await t.g('setLeague("serie-b")'); await t.wait(700); await t.g('setLeague("serie-a")'); await t.wait(900); assert.equal(await t.g("srv.winners.length"), 1); await t.close(); },
   "senza rete non si gira a vuoto": async () => { const t = await open(); t.st.down = "serie-b"; t.st.hits.length = 0; await t.g('setLeague("serie-b")'); await t.wait(1500); assert(t.st.hits.length < 20, "richieste: " + t.st.hits.length); await t.close(); },
   "avviso amici solo con un conteggio vero": async () => { const t = await open({ refFail: 1 }); await t.g("srvRefs()"); await t.wait(1900); assert.equal(await t.g('$("refCard").hidden'), true); await t.close(); },
+  "lo sfottò dice «Inviato» solo se è arrivato": async () => { const t = await open({ noTaunt: true }); await t.g(GAME); await t.wait(500); await t.g('SAY.gid = "x", SAY.text = "Forza ragazzi", 0'); await t.g("sendSay()");
+    assert.match(await t.g('$("sayHint").textContent'), /Non inviato/); assert.equal(await t.g("SAY.text"), "Forza ragazzi"); t.st.noTaunt = false; await t.g("sendSay()"); assert.match(await t.g('$("sayHint").textContent'), /Inviato alla curva/); await t.close(); },
+  "filtro parolacce: frasi pulite sì, insulti no": async () => { const t = await open(); for (const [f, bad] of [["C'è un tifoso in curva", false], ["Raccogliono punti", false], ["Forza Montenegro", false], ["sei un c.o.g.l.i.o.n.e", true], ["n3gro", true], ["che merda", true]]) assert.equal(await t.g(`badText(${JSON.stringify(f)})`), bad, f); await t.close(); },
+  "rientro con Google su un altro telefono": async () => { const t = await open({ google: true }); await t.g('store.set("pm.refCode", "provvisorio"), store.set("pm.refSeen", 0), 0'); await t.g('googleDone({ ok: true, mode: "login", ticket: null })'); await t.wait(2200);
+    assert.equal(await t.g("myRefCode()"), "nuovo"); assert.equal(await t.g('$("refCard").hidden'), true, "amici vecchi annunciati come nuovi"); assert.equal(await t.g("LEAGUE + TEAMS[teamIdx][0]"), "serie-cBari"); assert.equal(await t.g('store.get("cucchiaio.nick")'), "Vecchio"); await t.close(); },
   "messaggi «Chiama rinforzi»": async () => { const t = await open();
     const need = (pts, i) => t.g(`(()=>{ MEMBERS={season:isoWeekNow(),swaps:{ab:3,bc:3},map:{}}; const v=${JSON.stringify(pts)}; return teamNeed(TEAMS.map((x,k)=>({name:x[0],pts:v[k]||0})), ${i}); })()`);
     assert.equal(await need([1000, 900], 19), null, "tutti a zero: nessun allarme"); const full = Array.from({ length: 20 }, (_, k) => 30000 - k * 1000);
