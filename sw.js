@@ -20,8 +20,14 @@ self.addEventListener("fetch", e => {
     // only good answers replace the offline copy (a server error page must never become the offline game)
     // only the game page is stored as the offline copy; privacy and terms pages are cached under their own name
     const root = new URL(self.registration.scope).pathname, isGame = url.pathname === root || url.pathname === root + "index.html";
-    e.respondWith(fetch(req, { cache: "no-store" }).then(r => { if (r.ok && !r.redirected) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(isGame ? "./index.html" : req, copy)); } return r; })
-      .catch(() => isGame ? caches.match("./index.html") : caches.match(req)));
+    const key = isGame ? "./index.html" : req;
+    const net = fetch(req, { cache: "no-store" });
+    // the whole page must be here: a connection that opens and then stalls would leave the game on its icon
+    const full = net.then(async r => { const c = r.clone(); await r.clone().blob(); if (r.ok && !r.redirected) await caches.open(CACHE).then(k => k.put(key, c)); return r; });
+    e.waitUntil(full.catch(() => {}));
+    // with a copy on the phone the network has 3 seconds, then the copy opens (the new version is stored for the next time)
+    e.respondWith(caches.match(key).then(hit => !hit ? net
+      : Promise.race([full.then(r => r.ok ? r : hit).catch(() => hit), new Promise(ok => setTimeout(ok, 3000, hit))])));
     return;
   }
   // the tutorial video is streamed in pieces by the browser itself: never through this cache

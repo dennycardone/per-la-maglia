@@ -41,8 +41,16 @@ const tests = {
     const need = (pts, i) => t.g(`(()=>{ MEMBERS={season:isoWeekNow(),swaps:{ab:3,bc:3},map:{}}; const v=${JSON.stringify(pts)}; return teamNeed(TEAMS.map((x,k)=>({name:x[0],pts:v[k]||0})), ${i}); })()`);
     assert.equal(await need([1000, 900], 19), null, "tutti a zero: nessun allarme"); const full = Array.from({ length: 20 }, (_, k) => 30000 - k * 1000);
     assert.match(await need(full, 19), /servono 3100 punti/); assert.match(await need(full, 8), /dall'8° posto/); assert.match(await need([500, 500], 1), /a 10 punti/); await t.close(); },
+  "il gioco installato si apre anche con la rete ferma": async () => { let stuck = false;
+    const srv = require("http").createServer((q, r) => { const u = q.url.split("?")[0], f = path.join(root, u === "/" ? "index.html" : u); if (u === "/" && stuck) return;
+      if (!fs.existsSync(f)) return r.writeHead(404).end(); r.writeHead(200, { "content-type": f.endsWith(".html") ? "text/html" : f.endsWith(".js") ? "text/javascript" : "application/octet-stream" }).end(fs.readFileSync(f)); }).listen(0);
+    const url = "http://localhost:" + srv.address().port + "/?app=1", ctx = await b.newContext(), p = await ctx.newPage();
+    try { await p.goto(url); await p.evaluate(() => navigator.serviceWorker.register("/sw.js")); await p.waitForFunction(() => navigator.serviceWorker.controller); stuck = true; await p.goto(url, { waitUntil: "domcontentloaded", timeout: 8000 }); assert(await p.evaluate(() => !!document.getElementById("playBtn").onclick)); }
+    finally { await ctx.close(); srv.closeAllConnections(); srv.close(); } },
   "una partita intera, fino alla classifica": async () => { for (const [d, lang] of [["Pixel 7 landscape", "it"], ["iPhone SE landscape", "en"], ["iPad Mini landscape", "it"]]) {
-      const t = await open({}, d, lang); await t.g("leagueOpen = () => true, renderHome()"); await t.p.click("#playBtn");
+      const t = await open({}, d, lang); await t.g("leagueOpen = () => true, renderHome()"); await t.p.click("#playBtn"); await t.wait(700);
+      for (const id of ["soundBtn", "pauseBtn"]) await t.p.click("#" + id, { timeout: 2000 });   // visible and really under the finger
+      assert.equal(await t.g('$("pauseScreen").hidden'), false, d + ": la pausa non si apre"); await t.p.click("#resumeBtn"); await t.wait(300);
       for (let i = 0; i < 90 && await t.g('$("overScreen").hidden'); i++) { if (await t.g('phase === "hold" && !sim.kicked')) { await t.p.mouse.move(400, 200); await t.p.mouse.down(); await t.wait(200 + (i % 3) * 120); await t.p.mouse.up(); } await t.wait(350); }
       assert.equal(await t.g('$("overScreen").hidden'), false, d + ": la partita non finisce"); await t.wait(900);
       assert.equal(t.st.sent.length, 1, d + ": invii"); const s = t.st.sent[0]; assert(s.p_shots - s.p_goals === 3 && s.p_duration > 3 && s.p_nick === "Prova", JSON.stringify(s));
