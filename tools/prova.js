@@ -15,6 +15,9 @@ async function open(o = {}, device = "Pixel 7 landscape", lang = "it") {
     }
     if (!u.hostname.includes("supabase")) return r.abort();
     const k = u.pathname.replace(/.*\/(rest|auth)\/v1\//, ""), lg = (u.searchParams.get("league") || "").slice(3); st.hits.push(k + " " + lg);
+    if (st.hang === k) { st.hang = null; return; }   // this request never gets an answer
+    if (k === "token" && st.tokenCode) return J(st.tokenCode, {});
+    if (k === "player_team_stats" && st.career) return J(200, st.career.filter(x => !lg || x.league === lg));
     if (/^(signup|token)/.test(k)) return J(200, { access_token: "a", refresh_token: "r", expires_in: 3600, user: { id: UID } });
     if (k === "rpc/submit_game_v2") { st.sent.push(JSON.parse(r.request().postData())); const c = (st.codes || []).shift(); return c ? J(c, { message: st.why || "errore" }) : J(200, 5); }
     if (k === "rpc/my_referrals") return st.refFail-- > 0 ? J(500, {}) : J(200, 5);
@@ -46,6 +49,21 @@ const tests = {
   "filtro parolacce: frasi pulite sì, insulti no": async () => { const t = await open(); for (const [f, bad] of [["C'è un tifoso in curva", false], ["Raccogliono punti", false], ["Forza Montenegro", false], ["sei un c.o.g.l.i.o.n.e", true], ["n3gro", true], ["che merda", true]]) assert.equal(await t.g(`badText(${JSON.stringify(f)})`), bad, f); await t.close(); },
   "rientro con Google su un altro telefono": async () => { const t = await open({ google: true }); await t.g('store.set("pm.refCode", "provvisorio"), store.set("pm.refSeen", 0), 0'); await t.g('googleDone({ ok: true, mode: "login", ticket: null })'); await t.wait(2200);
     assert.equal(await t.g("myRefCode()"), "nuovo"); assert.equal(await t.g('$("refCard").hidden'), true, "amici vecchi annunciati come nuovi"); assert.equal(await t.g("LEAGUE + TEAMS[teamIdx][0]"), "serie-cBari"); assert.equal(await t.g('store.get("cucchiaio.nick")'), "Vecchio"); await t.close(); },
+  "un link non cambia il profilo del telefono": async () => { const t = await open(), who = () => t.p.evaluate(() => JSON.parse(localStorage["pm.session"]).uid), b64 = x => Buffer.from(JSON.stringify(x)).toString("base64url");
+    const go = async (hash, wait) => { await t.p.evaluate(w => localStorage.setItem("pm.gwait", w), JSON.stringify(wait || null)); await t.p.goto("https://game.test/privacy.html"); await t.p.goto("https://game.test/#" + hash); await t.wait(500); }, back = "access_token=x." + b64({ sub: "altro" }) + ".y&refresh_token=z&expires_in=3600";
+    await go("trasloco=" + b64({ "pm.session": JSON.stringify({ at: "a", rt: "r", exp: Date.now() + 3e6, uid: "altro" }), "cucchiaio.stats": '{"games":99999}' })); assert.equal(await who(), UID, "vecchio trasloco");
+    await go(back); assert.equal(await who(), UID, "accesso mai iniziato"); await go(back, { mode: "link", t: Date.now() - 36e5 }); assert.equal(await who(), UID, "accesso lasciato a metà un'ora fa");
+    await go(back, { mode: "link", t: Date.now() - 6e4 }); assert.equal(await who(), "altro", "il ritorno vero da Google deve funzionare"); await t.close(); },
+  "carriera e maglie valgono in ogni serie": async () => { const r = (league, team, points, best) => ({ league, team, points, best, games: 10, goals: 5, best_streak: 3 });
+    const t = await open({ career: [r("serie-a", "Lazio", 100, 40), r("serie-b", "Bari", 900, 90), r("serie-a", "Bari", 50, 30)] }); assert.deepEqual(await t.g("(c => [c.points, c.best, c.goals])(careerStats())"), [1050, 90, 15]);
+    for (const n of ["Lazio", "Palermo", "Bari"]) assert.match(await t.g(`teamIcon("${n}")`), /<svg/, "maglia: " + n); await t.close(); },
+  "una richiesta appesa non ferma le altre": async () => { const t = await open(); await t.g("AbortSignal.timeout = (f => () => f.call(AbortSignal, 400))(AbortSignal.timeout), 0"); t.st.hang = "team_week"; await t.g("srvLoad(), 0"); await t.wait(200);
+    assert.equal(await t.g("srv.loading"), true); await t.wait(900); assert.equal(await t.g("srv.loading"), false); await t.close(); },
+  "un profilo nuovo non risulta salvato con Google": async () => { for (const [code, left] of [[500, "x@y.it"], [400, null]]) { const t = await open(); await t.p.evaluate(() => { localStorage["pm.google"] = '"x@y.it"'; localStorage["pm.session"] = localStorage["pm.session"].replace(/"exp":\d+/, '"exp":1'); });
+    t.st.tokenCode = code; await t.p.reload(); await t.wait(900); assert.equal(await t.g('store.get("pm.google", null)'), left, "errore " + code); await t.close(); } },
+  "ogni scritta ha la sua versione inglese": async () => { const t = await open(), src = fs.readFileSync(path.join(root, "index.html"), "utf8");
+    const all = [...new Set([...src.matchAll(/\btr\((?:[^"]{0,40} \? )?"([^"]+)"(?: : "([^"]+)")?/g)].flatMap(m => [m[1], m[2]]).filter(x => x && /[a-zà-ù]{3}/i.test(x.replace(/{\w+}/g, ""))))]; assert(all.length > 150, "trovate solo " + all.length + " scritte");
+    assert.deepEqual(await t.g(`${JSON.stringify(all)}.filter(x => !I18N.en[x])`), []); await t.close(); },
   "messaggi «Chiama rinforzi»": async () => { const t = await open();
     const need = (pts, i) => t.g(`(()=>{ MEMBERS={season:isoWeekNow(),swaps:{ab:3,bc:3},map:{}}; const v=${JSON.stringify(pts)}; return teamNeed(TEAMS.map((x,k)=>({name:x[0],pts:v[k]||0})), ${i}); })()`);
     assert.equal(await need([1000, 900], 19), null, "tutti a zero: nessun allarme"); const full = Array.from({ length: 20 }, (_, k) => 30000 - k * 1000);

@@ -4,7 +4,7 @@
 begin;
 create or replace function public.is_open(ts timestamptz) returns boolean language sql stable as $$ select true $$;
 do $$
-declare u uuid := gen_random_uuid(); a bigint; b bigint; t text; e text;
+declare u uuid := gen_random_uuid(); v uuid := gen_random_uuid(); a bigint; b bigint; t text; e text;
 begin
   insert into auth.users (id, created_at) values (u, now() - interval '1 day');
   perform set_config('t.uid', u::text, true); t := (league_teams('serie-a'))[1];
@@ -15,11 +15,18 @@ begin
   assert submit_game_v2('serie-a', t, 600, 4, 3, 0, 0, 3, 60, 'Prova') = a, 'rimandata due ore dopo: stesso numero';
   b := submit_game_v2('serie-a', t, 601, 4, 3, 0, 0, 3, 60, 'Prova');
   assert b <> a, 'una partita diversa si salva';
-  begin perform submit_game_v2('serie-a', t, 700, 4, 3, 0, 0, 3, 60, 'Prova'); e := 'ok'; exception when others then e := sqlerrm; end;
-  assert e = 'too fast', 'subito dopo un''altra: too fast, invece ' || e;
+  -- cinque partite rimaste sul telefono senza rete entrano tutte insieme, ma in un'ora non si gioca più di un'ora
+  for i in 1..5 loop perform submit_game_v2('serie-a', t, 700 + i, 4, 3, 0, 0, 3, 45, 'Prova'); end loop;
+  begin perform submit_game_v2('serie-a', t, 800, 4, 3, 0, 0, 3, 3500, 'Prova'); e := 'ok'; exception when others then e := sqlerrm; end;
+  assert e = 'too fast', 'più di un''ora di gioco in un''ora: too fast, invece ' || e;
+  -- un profilo nato da 40 secondi può aver giocato 44 secondi (5 di margine), non 88
+  insert into auth.users (id, created_at) values (v, now() - interval '40 seconds'); perform set_config('t.uid', v::text, true);
+  perform submit_game_v2('serie-a', t, 700, 4, 3, 0, 0, 3, 44, 'Prova');
+  begin perform submit_game_v2('serie-a', t, 701, 4, 3, 0, 0, 3, 44, 'Prova'); e := 'ok'; exception when others then e := sqlerrm; end;
+  assert e = 'too fast', 'profilo appena nato: too fast, invece ' || e; perform set_config('t.uid', u::text, true);
   begin perform submit_game_v2('serie-a', t, 999999, 4, 3, 0, 0, 3, 60, 'Prova'); e := 'ok'; exception when others then e := sqlerrm; end;
   assert e = 'bad score', 'punti impossibili: bad score, invece ' || e;
-  assert (select count(*) from games where player_id = u) = 2, 'devono restare 2 partite';
+  assert (select count(*) from games where player_id = u) = 7, 'devono restare 7 partite';
   -- una sola partita inventata "da 3 ore": prima passava con 8,7 milioni
   update games set created_at = now() - interval '4 hours' where player_id = u;
   begin perform submit_game_v2('serie-a', t, 8697625, 4300, 4300, 0, 0, 4300, 10750, 'Prova'); e := 'ok'; exception when others then e := sqlerrm; end;
