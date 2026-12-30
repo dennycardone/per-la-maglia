@@ -1129,8 +1129,8 @@ I18N.de = {
   "{n} tifoserie di {l} si sfidano ogni settimana · ": "{n} Fanlager der {l} treten jede Woche an · ", "scegli la tua": "wähle deins", "Lingua": "Sprache", "La lingua di tutto il gioco.": "Die Sprache des ganzen Spiels.",
   "Info e privacy": "Info & Datenschutz", "Gioco": "Spiel", "Privacy": "Datenschutz", "Termini d'uso": "Nutzungsregeln", "Leggi": "Lesen", "Tifosi nascosti": "Stumme Fans",
   "Mostra tutti": "Alle zeigen", "Nessuno": "Keine", "Elimina i miei dati": "Meine Daten löschen", "Elimina": "Löschen", "Contatti": "Kontakt", "Scrivi": "Schreiben", "Versione": "Version", "Licenze": "Lizenzen",
-  "Quali dati usa il gioco, perché e per quanto tempo.": "Welche Daten das Spiel nutzt, warum und wie lange (auf Englisch).",
-  "Le regole del gioco, della classifica e degli sfottò.": "Regeln für Spiel, Tabelle und Sprüche (auf Englisch).",
+  "Quali dati usa il gioco, perché e per quanto tempo.": "Welche Daten das Spiel nutzt, warum und wie lange.",
+  "Le regole del gioco, della classifica e degli sfottò.": "Regeln für Spiel, Tabelle und Sprüche.",
   "Hai nascosto gli sfottò di {n} tifosi.": "Du hast die Sprüche von {n} Fans ausgeblendet.",
   "Dagli sfottò puoi nascondere un tifoso (⋯).": "Bei den Sprüchen kannst du einen Fan ausblenden (⋯).",
   "Cancella per sempre tutti i tuoi dati.": "Löscht alle deine Daten für immer.",
@@ -2592,8 +2592,8 @@ const cleanNick = v => String(v || "").replace(/[<>"'`\\]/g, "").replace(/\s+/g,
 $("nickInput").value = store.get("cucchiaio.nick", "");
 // the nickname is typed on the game's own keyboard, never the phone's
 // ---------- No bad words, anywhere (the server checks again) ----------
-const BAD = /(cazz|minchi|vaffanc|stronz|puttan|troi[ae]|merd|(^|[^c])coglion|bastard|froci|ricchion|(^|[^a-z])negr[oi]|zoccol|porcodi|porcamadon|diocan|dioporc|culatton|bocchin|pompin|fott|incul|mignott|baldracc|fuck|shit|bitch|cunt|dick|pussy|asshole|nigg|faggot|whore|slut|motherf|wank|twat|retard)/;
-const BAD_JOINED = /(cazz|minchi|vaffanc|puttan|stronz|fuck|nigg|froci|diocan|porcodi|dioporc|merda|(^|[^c])coglion)/;
+const BAD = /(cazz|minchi|vaffanc|stronz|puttan|troi[ae]|merd|(^|[^c])coglion|bastard|froci|ricchion|(^|[^a-z])negr[oi]|zoccol|porcodi|porcamadon|diocan|dioporc|culatton|bocchin|pompin|fott|incul|mignott|baldracc|fuck|shit|bitch|cunt|(^|[^a-z])dick(s|head)?([^a-z]|$)|pussy|asshole|nigg|faggot|whore|slut|motherf|(^|[^a-z])wank(er|ing|s)?([^a-z]|$)|twat|retard|(^|[^a-z])(arsch|ärsch|hure|nutte|neger|kack|spast|titten|mongo([^a-z]|$))|leckmich|arschl|schei(ß|ss)|fick(e|t|d|$|[^a-z])|wichs(er|en|t)|fotze|schlampe|schwuchtel|kanake|mi(ß|ss)geburt|pimmel|schwanzl|judensau|hitler|sieg ?heil|vergast)/;
+const BAD_JOINED = /(cazz|minchi|vaffanc|puttan|stronz|fuck|nigg|froci|diocan|porcodi|dioporc|merda|(^|[^c])coglion|arschl|scheiss|hurensohn|wichser|fotze|schwuchtel|hitler|siegheil)/;
 function badText(t){
   const map = { "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "8": "b", "@": "a", "$": "s", "€": "e", "!": "i", "|": "i" };
   const n = String(t || "").toLowerCase().replace(/[0134578@$€!|]/g, c => map[c]);
@@ -3154,7 +3154,7 @@ function renderSettings(){
     const btn = document.createElement("button"); btn.type = "button"; btn.className = "switch" + (cls ? " " + cls : ""); btn.textContent = tr(label); btn.onclick = fn;
     row.append(t, btn); lb.appendChild(row);
   };
-  const page = p => () => window.open(p + (LANG === "it" ? "" : "#en"), "_blank", "noopener");
+  const page = p => () => window.open(p + (LANG === "it" ? "" : "#" + LANG), "_blank", "noopener");
   lrow("Privacy", tr("Quali dati usa il gioco, perché e per quanto tempo."), "Leggi", page("privacy.html"));
   lrow("Termini d'uso", tr("Le regole del gioco, della classifica e degli sfottò."), "Leggi", page("termini.html"));
   const nb = store.get("pm.blocked", []).length;
@@ -4226,7 +4226,7 @@ $("howOk").onclick = () => {
 };
 // tutorial video: opened from "Come si gioca", downloaded only then; it has no sound (sounds belong to the match)
 function openVid(){
-  const v = $("vidEl"), f = "video/tutorial-" + (LANG === "it" ? "it" : "en");
+  const v = $("vidEl"), f = "video/tutorial-" + LANG;
   $("vidMsg").textContent = tr("Carico il video…"); $("vidMsg").hidden = false; $("vidVeil").hidden = false;
   $("vidX").setAttribute("aria-label", tr("Chiudi il video"));
   v.muted = true; v.poster = f + ".jpg"; v.src = f + ".mp4";
