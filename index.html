@@ -164,6 +164,8 @@ html,body{height:100%;margin:0;background:var(--night);color:var(--chalk);overfl
 #appGo{display:flex;align-items:center;justify-content:center;gap:10px}
 #appGo svg{width:24px;height:24px;flex:none}
 .howTip{width:min(400px,100%);text-align:center}
+.langSeg{margin:0 0 16px}
+.langSeg .segb{flex:1;padding:12px 6px;font-size:18px}
 .howTip h2{font-size:26px;margin-bottom:8px}
 .howTip p{margin:0 0 16px;font-family:var(--label);font-weight:600;font-size:18px;line-height:1.3;color:var(--chalk)}
 .qm{display:inline-grid;place-items:center;width:30px;height:30px;margin:0 3px;vertical-align:middle;border-radius:50%;border:2px solid var(--amber);color:var(--amber);font-family:var(--display);font-weight:900;font-size:18px;line-height:1}
@@ -540,6 +542,7 @@ h1{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(56px,16vw
 .setpanel .setrow span{font-size:14.5px;line-height:1.3;color:#b3c0b8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .setpanel .switch{font-size:15px;min-width:96px;padding:10px 14px}
 .setpanel .segb{font-size:16px;padding:9px 13px}
+@media (max-width:640px){.setpanel .segb{font-size:14px;padding:9px 6px}.setpanel .setrow:has(.seg) span{display:none}}
 .setpanel .legalnote{font-size:13px}
 @media (orientation:landscape) and (max-height:430px){
   .sethead .settitle{font-size:30px!important}
@@ -688,6 +691,11 @@ button.rrow{appearance:none;border:0;background:none;color:inherit;font:inherit;
   <button class="vidX" id="vidX" type="button" aria-label="Chiudi il video">✕</button>
 </div>
 <div class="howVeil" id="howVeil" hidden>
+  <div class="howCard howTip" id="langCard" role="dialog" aria-modal="true" aria-labelledby="langTitle" hidden>
+    <h2 id="langTitle">Scegli la lingua</h2>
+    <div class="seg langSeg" id="langSeg"></div>
+    <button class="btn" id="langOk" type="button">Continua</button>
+  </div>
   <div class="howCard" id="howCard" role="dialog" aria-modal="true" aria-labelledby="howTitle">
     <h2 id="howTitle">Come si gioca</h2>
     <ul class="howList">
@@ -956,10 +964,13 @@ const $ = id => document.getElementById(id);
 const SET = Object.assign({ vibra: true, quality: "alta", cb: false }, store.get("cucchiaio.settings", {}));
 function saveSet(){ store.set("cucchiaio.settings", SET); }
 // ---------- Language: Italian is the source text; other languages translate it ----------
-let LANG = SET.lang || ((navigator.language || "it").toLowerCase().startsWith("it") ? "it" : "en");
-const LOC = () => LANG === "it" ? "it-IT" : "en-GB";
-const I18N = { en: {} };
+const LANGS = [["it", "Italiano", "it-IT"], ["en", "English", "en-GB"], ["de", "Deutsch", "de-DE"]];
+// chosen on the first visit, starting from Italian; who played before that choice existed keeps the phone's language
+let LANG = SET.lang || (store.get("pm.howSeen", false) && !(navigator.language || "it").toLowerCase().startsWith("it") ? "en" : "it");
+const LOC = () => LANGS.find(l => l[0] === LANG)[2];
+const I18N = {};
 I18N.en = {
+  "Scegli la lingua": "Choose your language", "Continua": "Continue",
   // home
   "Faccia a faccia": "Face to face",
   "Il tuo soprannome": "Your nickname",
@@ -1032,7 +1043,7 @@ I18N.en = {
   "Si riapre lunedì alle 8:00 · tra {d} g {h} h {m} min {s} s": "Reopens Monday at 8am · in {d}d {h}h {m}m {s}s", "Non conta per la classifica · {c}": "Doesn't count for the table · {c}",
   "Partita finita a stadio chiuso: vale come allenamento": "Game ended after closing time: it counts as training",
   "{n} tifosi online": "{n} fans online", "Nome": "Name", "scorri ↓ per gli altri {n}": "scroll ↓ for the other {n}", "Totale": "Total", "Sfottò": "Banter", "Squadra": "Team", "Punti": "Points", "Quando": "When", "1 tifoso online": "1 fan online", "Più tifosi giocano {t}, più punti fa in classifica.": "The more fans play {t}, the more points it gets.",
-  "Più siamo, più è bello: porta i tuoi amici in curva.": "The more the merrier: bring your friends to the stand.", "Copia link": "Copy link", "▾ cambia": "▾ change", "Chiudi": "Close", "Messaggi": "Messages", "GIOCA {t}": "PLAY {t}", "Ho appena portato +{p} punti {t} ⚽ Riesci a fare meglio? 👉 {u} #PerLaMaglia": "I just brought +{p} points {t} ⚽ Can you do better? 👉 {u} #PerLaMaglia", "punti {t}": "points {t}", "{t} TI CHIAMA": "{t} NEEDS YOU", "⚽ Gioca con me a Per la Maglia: scegli la tua squadra del cuore e fai il cucchiaio al portiere 👉 {u}": "⚽ Play Per la Maglia with me: pick your team and chip the keeper 👉 {u}", "⚽ Sto giocando a Per la Maglia {t}: servono i tuoi gol! Scegli la tua squadra e fai il cucchiaio al portiere 👉 {u}": "⚽ I'm playing Per la Maglia {t}: we need your goals! Pick your team and chip the keeper 👉 {u}", "⚽ Sto giocando a Per la Maglia {t}: siamo al {n}° posto in classifica questa settimana e servono i tuoi gol! Scegli la tua squadra e fai il cucchiaio al portiere 👉 {u}": "⚽ I'm playing Per la Maglia {t}: we're #{n} in the table this week and we need your goals! Pick your team and chip the keeper 👉 {u}", "🏆 {n}° in classifica questa settimana": "🏆 #{n} in the table this week", "Altro…": "More…",
+  "Più siamo, più è bello: porta i tuoi amici in curva.": "The more the merrier: bring your friends to the stand.", "Copia link": "Copy link", "▾ cambia": "▾ change", "Chiudi": "Close", "Messaggi": "Messages", "GIOCA {t}": "PLAY FOR {t}", "Ho appena portato +{p} punti {t} ⚽ Riesci a fare meglio? 👉 {u} #PerLaMaglia": "I just brought +{p} points for {t} ⚽ Can you do better? 👉 {u} #PerLaMaglia", "punti {t}": "points for {t}", "{t} TI CHIAMA": "{t} NEEDS YOU", "⚽ Gioca con me a Per la Maglia: scegli la tua squadra del cuore e fai il cucchiaio al portiere 👉 {u}": "⚽ Play Per la Maglia with me: pick your team and chip the keeper 👉 {u}", "⚽ Sto giocando a Per la Maglia {t}: servono i tuoi gol! Scegli la tua squadra e fai il cucchiaio al portiere 👉 {u}": "⚽ I'm playing Per la Maglia for {t}: we need your goals! Pick your team and chip the keeper 👉 {u}", "⚽ Sto giocando a Per la Maglia {t}: siamo al {n}° posto in classifica questa settimana e servono i tuoi gol! Scegli la tua squadra e fai il cucchiaio al portiere 👉 {u}": "⚽ I'm playing Per la Maglia for {t}: we're #{n} in the table this week and we need your goals! Pick your team and chip the keeper 👉 {u}", "🏆 {n}° in classifica questa settimana": "🏆 #{n} in the table this week", "Altro…": "More…",
   "Messaggio copiato: incollalo dove vuoi": "Message copied: paste it anywhere", "Immagine salvata e testo copiato: incollali dove vuoi": "Image saved and text copied: paste them anywhere",
   "Hai portato": "You brought", "{n} tifosi": "{n} fans", "primo distintivo con 1 tifoso": "first badge with 1 fan", "Nessun distintivo, per ora": "No badge yet",
   "Ancora {k} per «{b}» · conta chi arriva dal tuo link e gioca una partita": "{k} more for «{b}» · counts who comes from your link and plays a game",
@@ -1042,7 +1053,7 @@ I18N.en = {
   "Scavalca il portiere col cucchiaio": "Chip the goalkeeper", "Gol di fila = punti moltiplicati. 3 errori e finisce la partita": "Goals in a row = multiplied points. 3 misses and the game is over",
   "I tuoi punti si sommano a quelli dei tifosi della tua squadra: ogni settimana vince la tifoseria migliore": "Your points add up with your team's fans: every week the best fan base wins",
   "Play Store · versione {v}": "Play Store · version {v}", "Aggiorna l'app": "Update the app", "Sul Play Store c'è la nuova versione di Per la Maglia: se non l'hai già fatto, aggiornala": "A new version of Per la Maglia is on the Play Store: update it if you haven't yet", "Apri il Play Store": "Open the Play Store",
-  "★ BUON NATALE ★": "★ MERRY CHRISTMAS ★", "🎄 Quest'anno regala un posto in curva!": "🎄 This year, give someone a place in the stand!", "Atmosfera di Natale": "Christmas atmosphere", "Neve, lucine e cappellini di Natale fino all'Epifania.": "Snow, little lights and the winter ball until Epiphany.",
+  "★ BUON NATALE ★": "★ MERRY CHRISTMAS ★", "🎄 Quest'anno regala un posto in curva!": "🎄 This year, give someone a place in the stand!", "Atmosfera di Natale": "Christmas atmosphere", "Neve, lucine e cappellini di Natale fino all'Epifania.": "Snow, lights and Santa hats until Epiphany.",
   "Non perdere i progressi": "Don't lose your progress", "Salva i dati con Google per evitare di perdere i tuoi progressi": "Save your data with Google so you never lose your progress", "Non ora": "Not now", "📣 Chiama rinforzi": "📣 Call for backup", " è in zona retrocessione: servono {p} punti per salvarsi": " is in the relegation zone: {p} points needed to stay up", " è a {p} punti dalla promozione": " is {p} points from promotion", " è a {p} punti dal {n}° posto": " is {p} points from #{n}", " è a {p} punti dall'{n}° posto": " is {p} points from #{n}", " · ultime ore prima della chiusura!": " · last hours before the close!", "È entrato nella tua curva!": "A new fan joined your stand!", "Sono entrati nella tua curva!": "New fans joined your stand!", "ha iniziato a giocare grazie al tuo invito.": "started playing thanks to your invite.", "hanno iniziato a giocare grazie al tuo invito.": "started playing thanks to your invite.", "e altri {n}": "and {n} more", "{n} nuovi tifosi hanno iniziato a giocare grazie al tuo invito.": "{n} new fans started playing thanks to your invite.", "Un nuovo tifoso ha iniziato a giocare grazie al tuo invito.": "A new fan started playing thanks to your invite.", "distintivo {b} sbloccato": "badge {b} unlocked", "📣 Chiama altri tifosi": "📣 Call more fans", "Grande!": "Great!", "Gioca dall'app": "Play in the app", "Più fluida, a schermo intero e sempre a portata di mano dalla schermata Home. I tuoi punti restano gli stessi.": "Smoother, full screen and always one tap away on your Home screen. Your points stay the same.", "Scarica dal Play Store": "Get it on the Play Store",
   "Ogni lunedì salgono di serie le prime 3 che hanno fatto punti e ne scendono altrettante: la tua squadra la segui ovunque": "Every Monday the top 3 that scored go up a division and as many go down: you follow your team wherever it goes",
   "In campo!": "Let's play!", "Promozioni e retrocessioni": "Promotion and relegation",
@@ -1068,6 +1079,108 @@ I18N.en = {
   "salgono le prime 3 che fanno punti": "the top 3 that score go up", "scende l'ultima": "the last one goes down", "scendono le ultime {n}": "the bottom {n} go down", "per ora non scende nessuno": "nobody goes down for now", "promozione": "promotion", "retrocessione": "relegation",
   "<b>Salva il profilo</b> · se cambi telefono ritrovi i tuoi punti": "<b>Save your profile</b> · keep your points if you change phone", "Profilo salvato con Google ✓": "Profile saved with Google ✓", "Per la Maglia sul telefono": "Per la Maglia on your phone",
   "Una volta installato si apre a schermo intero dalla schermata Home e funziona anche senza connessione.": "Once installed it opens full screen from your Home Screen and works offline too."
+};
+I18N.de = {
+  "Scegli la lingua": "Wähle deine Sprache", "Continua": "Weiter",
+  // home
+  "Faccia a faccia": "Direktes Duell", "Il tuo soprannome": "Dein Spitzname", "Gioca": "Spielen", "Profilo": "Profil", "Impostazioni": "Einstellungen", "Installa l'app": "App installieren", "Installa ora": "Jetzt installieren",
+  "Prima scrivi il tuo soprannome": "Gib zuerst deinen Spitznamen ein",
+  " · classifica della settimana ancora vuota: segna i primi punti!": " · die Wochentabelle ist noch leer: Hol die ersten Punkte!",
+  "Settimana {n}": "Woche {n}", "{t} è campione della settimana {n}": "{t} ist Meister der Woche {n}", "MVP {m}": "MVP {m}",
+  // keyboard
+  "Per giocare scegli prima il tuo soprannome": "Wähle zum Spielen zuerst deinen Spitznamen", "spazio": "Leertaste", "Fatto": "Fertig",
+  // match
+  "Audio sì": "Ton an", "Audio no": "Ton aus", "Serie": "Serie", "In fiamme": "In Flammen", "PALLONI": "BÄLLE", "POTENZA": "KRAFT",
+  "Pausa": "Pause", "Gira il telefono": "Dreh dein Handy", "Per la Maglia si gioca in orizzontale": "Per la Maglia spielt man im Querformat",
+  "Neve · palla pesante": "Schnee · schwerer Ball", "Pioggia · palla pesante": "Regen · schwerer Ball", "Vento a favore {n} m/s": "Rückenwind {n} m/s", "Vento contro {n} m/s": "Gegenwind {n} m/s",
+  "SOTTO LA TRAVERSA!": "UNTER DIE LATTE!", "TRAVERSA E GOL!": "LATTE UND TOR!", "IL CUCCHIAIO!": "DER LUPFER!", "CHE GOL!": "WAS FÜR EIN TOR!", "CAPOLAVORO!": "TRAUMTOR!", "NON SI FERMA PIÙ!": "NICHT ZU STOPPEN!",
+  "{n} di fila": "{n} in Folge", "Teso": "Flach",
+  "PARATA!": "GEHALTEN!", "Che riflessi": "Starke Reflexe", "TI HA CHIUSO!": "ABGEBLOCKT!", "Troppo tardi": "Zu spät",
+  "SALVATAGGIO!": "GERETTET!", "Torna in tempo": "Gerade noch zurück", "TRAVERSA!": "LATTE!", "Per un soffio": "Ganz knapp",
+  "ALTA!": "DRÜBER!", "Sopra la traversa": "Über die Latte", "CORTA!": "ZU KURZ!", "Non arriva": "Kommt nicht an",
+  "ultimo pallone": "letzter Ball", "{n} palloni": "{n} Bälle",
+  // pause and game over
+  "Partita in pausa": "Spiel pausiert", "Riprendi": "Weiter", "Esci dalla partita": "Spiel verlassen", "Uscendo, i punti di questa partita non vengono conteggiati.": "Wenn du gehst, zählen die Punkte dieses Spiels nicht.",
+  "Home": "Start", "+{p} punti {t}": "+{p} Punkte für {t}", " e ": " und ",
+  // leaderboard
+  "Classifica squadre": "Teamtabelle", "Tocca una squadra per vedere i suoi tifosi": "Tippe auf ein Team, um seine Fans zu sehen",
+  "Tifosi {t}": "Fans: {t}", "Chi ha giocato {t} questa settimana, con il suo totale": "Wer diese Woche für {t} gespielt hat, mit Gesamtpunkten",
+  "Nessuno ha ancora giocato {t} questa settimana.": "Diese Woche hat noch niemand für {t} gespielt.",
+  "Giocatore": "Spieler", "record": "Rekord", "Indietro": "Zurück", "🏆 Albo d'oro": "🏆 Ruhmeshalle", "Albo d'oro": "Ruhmeshalle",
+  "Albo d'oro · Serie A": "Ruhmeshalle · Serie A", "Tutte le settimane giocate. Tocca una settimana per la classifica completa.": "Alle gespielten Wochen. Tippe auf eine Woche für die ganze Tabelle.",
+  "Ancora nessuna settimana conclusa: il primo campione arriva sabato alle 8.": "Noch keine Woche beendet: Der erste Meister steht am Samstag um 8 Uhr fest.",
+  "Classifica finale della settimana": "Endstand der Woche", "Carico la settimana…": "Woche wird geladen…", "Carico i tifosi…": "Fans werden geladen…",
+  // profile
+  "Dati di bilanciamento": "Balancing-Daten", "Copia i dati": "Daten kopieren", "Dati copiati": "Daten kopiert", "Copia non riuscita": "Kopieren fehlgeschlagen",
+  "Ancora nessuna partita registrata. Dopo qualche partita qui trovi durata media ed errori più frequenti.": "Noch keine Spiele gespeichert. Nach ein paar Spielen siehst du hier die mittlere Dauer und die häufigsten Fehler.",
+  // settings
+  "Audio": "Ton", "Calcio, rete, pubblico e cori.": "Schüsse, Netz, Publikum und Gesänge.", "Vibrazione": "Vibration",
+  "Piccoli colpi al tiro e al gol.": "Kurzes Vibrieren bei Schuss und Tor.", "Non disponibile su questo telefono.": "Auf diesem Handy nicht verfügbar.",
+  "Grafica leggera": "Einfache Grafik", "Meno effetti, per telefoni meno potenti.": "Weniger Effekte, für schwächere Handys.",
+  "Colori per daltonici": "Farben für Farbenblinde", "Errori in blu invece che in rosso, contorni più marcati.": "Fehler in Blau statt Rot, stärkere Umrisse.",
+  "Sì": "An", "No": "Aus", "Scrivi almeno due lettere": "Schreib mindestens zwei Buchstaben", "Classifica": "Tabelle", "📊 Classifica": "📊 Tabelle", "Il tuo sfottò": "Dein Spruch", "Questa frase non si può scrivere: niente parolacce": "Das geht nicht: keine Schimpfwörter",
+  "Soprannome non ammesso: niente parolacce": "Spitzname nicht erlaubt: keine Schimpfwörter", "Scrivi il tuo sfottò…": "Schreib deinen Spruch…", "Non inviato: tocca per riprovare": "Nicht gesendet: zum Wiederholen tippen", "Inviato alla curva": "An die Kurve gesendet",
+  "Una frase per partita · max 50 caratteri": "Ein Spruch pro Spiel · max. 50 Zeichen", "INVIA": "SENDEN", "RIGIOCA": "NOCHMAL", "Fine partita": "Abpfiff",
+  "Ancora nessuno sfottò questa settimana. Il primo puoi scriverlo tu, alla fine di una partita.": "Diese Woche noch keine Sprüche. Den ersten kannst du schreiben, am Ende eines Spiels.",
+  " · carico la classifica…": " · Tabelle wird geladen…", " · ancora a zero punti questa settimana: segna i primi!": " · diese Woche noch ohne Punkte: Hol die ersten!", "ancora a zero punti": "noch ohne Punkte", "classifica ancora vuota": "Tabelle noch leer", "{n} min fa": "vor {n} Min.", "{n} h fa": "vor {n} Std.", "{n} g fa": "vor {n} T.", "{t}": "für {t}", "ora {n}° ⬆": "jetzt {n}. ⬆", "{n}° in classifica": "Platz {n}",
+  "Italia": "Italien", "Inghilterra": "England", "Spagna": "Spanien", "Germania": "Deutschland", "Francia": "Frankreich", "Scegli il campionato": "Wähle die Liga",
+  "Opzioni": "Optionen", "Installa": "Installieren", "📣 Sfottò": "📣 Sprüche", " è al {n}° posto in classifica questa settimana": " steht diese Woche auf Platz {n}", "GIOCA": "SPIELEN", "Prima scegli la squadra": "Wähle zuerst dein Team", "presto": "bald",
+  "Ciao {n}": "Hallo {n}", "Benvenuto, tifoso": "Willkommen, Fan", "↓ Scegli la tua squadra per iniziare ↓": "↓ Wähle dein Team, um zu starten ↓",
+  "{n} tifoserie di {l} si sfidano ogni settimana · ": "{n} Fanlager der {l} treten jede Woche an · ", "scegli la tua": "wähle deins", "Lingua": "Sprache", "La lingua di tutto il gioco.": "Die Sprache des ganzen Spiels.",
+  "Info e privacy": "Info & Datenschutz", "Gioco": "Spiel", "Privacy": "Datenschutz", "Termini d'uso": "Nutzungsregeln", "Leggi": "Lesen", "Tifosi nascosti": "Stumme Fans",
+  "Mostra tutti": "Alle zeigen", "Nessuno": "Keine", "Elimina i miei dati": "Meine Daten löschen", "Elimina": "Löschen", "Contatti": "Kontakt", "Scrivi": "Schreiben", "Versione": "Version", "Licenze": "Lizenzen",
+  "Quali dati usa il gioco, perché e per quanto tempo.": "Welche Daten das Spiel nutzt, warum und wie lange (auf Englisch).",
+  "Le regole del gioco, della classifica e degli sfottò.": "Regeln für Spiel, Tabelle und Sprüche (auf Englisch).",
+  "Hai nascosto gli sfottò di {n} tifosi.": "Du hast die Sprüche von {n} Fans ausgeblendet.",
+  "Dagli sfottò puoi nascondere un tifoso (⋯).": "Bei den Sprüchen kannst du einen Fan ausblenden (⋯).",
+  "Cancella per sempre tutti i tuoi dati.": "Löscht alle deine Daten für immer.",
+  "Eliminare tutti i tuoi dati?": "Alle deine Daten löschen?", "Sì, elimina tutto": "Ja, alles löschen", "Annulla": "Abbrechen",
+  "Soprannome, partite, punti e sfottò vengono cancellati per sempre, sul server e su questo telefono. Non si può annullare.": "Spitzname, Spiele, Punkte und Sprüche werden für immer gelöscht, auf dem Server und auf diesem Handy. Das lässt sich nicht rückgängig machen.",
+  "Non riesco a raggiungere il server: riprova con la connessione attiva. Non è stato cancellato nulla.": "Server nicht erreichbar: Versuch es mit Internetverbindung noch einmal. Es wurde nichts gelöscht.",
+  "Domande, segnalazioni o richieste sulla privacy.": "Fragen, Meldungen oder Anliegen zum Datenschutz.", "caratteri Barlow e Big Shoulders": "Schriften Barlow und Big Shoulders",
+  "Segnala o nascondi": "Melden oder ausblenden", "Segnala come offensivo": "Als beleidigend melden", "Nascondi i messaggi di questo tifoso": "Nachrichten dieses Fans ausblenden",
+  "Gioco non ufficiale: non è affiliato né approvato da club, leghe o federazioni. I nomi delle squadre servono solo a indicare per chi tifi; le maglie sono disegni generici.": "Inoffizielles Spiel: nicht mit Vereinen, Ligen oder Verbänden verbunden und nicht von ihnen genehmigt. Die Teamnamen zeigen nur, für wen du bist; die Trikots sind frei gezeichnet.",
+  "Chiama la curva": "Ruf die Kurve", "Tifosi portati": "Geworbene Fans", "Maglia": "Trikot", "Nome sulla maglia": "Name auf dem Trikot", "Numero": "Nummer", "Il numero compare sulla maglia in campo e sulla tua figurina.": "Die Nummer erscheint auf deinem Trikot im Spiel und auf deiner Sammelkarte.", "Statistiche": "Statistik", "Serie max": "Beste Serie", "Partite": "Spiele", "Gol": "Tore", "Record": "Rekord", "Tifoso": "Fan", "Allenamento": "Training", "ALLENAMENTO": "TRAINING", "ALLENAMENTO · non conta per la classifica": "TRAINING · zählt nicht für die Tabelle",
+  "⏸ Stadio chiuso": "⏸ Stadion zu", "Si chiude venerdì alle 20:00 · tra {d} g {h} h {m} min {s} s": "Schließt Freitag um 20:00 · in {d} T {h} Std {m} Min {s} s",
+  "Si riapre lunedì alle 8:00 · tra {d} g {h} h {m} min {s} s": "Öffnet Montag um 8:00 · in {d} T {h} Std {m} Min {s} s", "Non conta per la classifica · {c}": "Zählt nicht für die Tabelle · {c}",
+  "Partita finita a stadio chiuso: vale come allenamento": "Spiel nach Stadionschluss beendet: zählt als Training",
+  "{n} tifosi online": "{n} Fans online", "{n} {t}": "{n} für {t}", "Nome": "Name", "scorri ↓ per gli altri {n}": "↓ scrollen für {n} weitere", "Totale": "Gesamt", "Sfottò": "Sprüche", "Squadra": "Team", "Punti": "Punkte", "Quando": "Wann", "1 tifoso online": "1 Fan online", "Più tifosi giocano {t}, più punti fa in classifica.": "Je mehr Fans für {t} spielen, desto mehr Punkte gibt es.",
+  "Più siamo, più è bello: porta i tuoi amici in curva.": "Je mehr, desto besser: Bring deine Freunde in die Kurve.", "Copia link": "Link kopieren", "▾ cambia": "▾ wechseln", "Chiudi": "Schließen", "Messaggi": "Nachrichten", "GIOCA {t}": "SPIEL FÜR {t}", "Ho appena portato +{p} punti {t} ⚽ Riesci a fare meglio? 👉 {u} #PerLaMaglia": "Ich habe gerade +{p} Punkte für {t} geholt ⚽ Schaffst du mehr? 👉 {u} #PerLaMaglia", "punti {t}": "Punkte für {t}", "{t} TI CHIAMA": "{t} RUFT DICH", "⚽ Gioca con me a Per la Maglia: scegli la tua squadra del cuore e fai il cucchiaio al portiere 👉 {u}": "⚽ Spiel mit mir Per la Maglia: Wähle dein Herzensteam und überlupfe den Torwart 👉 {u}", "⚽ Sto giocando a Per la Maglia {t}: servono i tuoi gol! Scegli la tua squadra e fai il cucchiaio al portiere 👉 {u}": "⚽ Ich spiele Per la Maglia für {t}: Wir brauchen deine Tore! Wähle dein Team und überlupfe den Torwart 👉 {u}", "⚽ Sto giocando a Per la Maglia {t}: siamo al {n}° posto in classifica questa settimana e servono i tuoi gol! Scegli la tua squadra e fai il cucchiaio al portiere 👉 {u}": "⚽ Ich spiele Per la Maglia für {t}: Wir sind diese Woche auf Platz {n} und brauchen deine Tore! Wähle dein Team und überlupfe den Torwart 👉 {u}", "🏆 {n}° in classifica questa settimana": "🏆 Diese Woche auf Platz {n}", "Altro…": "Mehr…",
+  "Messaggio copiato: incollalo dove vuoi": "Nachricht kopiert: Füge sie ein, wo du willst", "Immagine salvata e testo copiato: incollali dove vuoi": "Bild gespeichert und Text kopiert: Füge sie ein, wo du willst",
+  "Hai portato": "Geworben:", "{n} tifosi": "{n} Fans", "primo distintivo con 1 tifoso": "erstes Abzeichen mit 1 Fan", "Nessun distintivo, per ora": "Noch kein Abzeichen",
+  "Ancora {k} per «{b}» · conta chi arriva dal tuo link e gioca una partita": "Noch {k} bis „{b}“ · es zählt, wer über deinen Link kommt und ein Spiel macht",
+  "Hai tutti i distintivi: sei una leggenda della curva!": "Du hast alle Abzeichen: eine Legende der Kurve!", "Passaparola": "Mundpropaganda", "Capo coro": "Vorsänger", "Capo ultrà": "Ultra-Anführer",
+  "Anima della curva": "Seele der Kurve", "Leggenda": "Legende", "Condividi": "Teilen", "Riesci a fare meglio?": "Schaffst du mehr?", "Servono i tuoi gol": "Deine Tore zählen",
+  "Come si gioca": "So wird gespielt", "Tieni premuto, trascina per la parabola, rilascia per tirare": "Halten, für die Flugkurve ziehen, zum Schießen loslassen",
+  "Scavalca il portiere col cucchiaio": "Überlupfe den Torwart", "Gol di fila = punti moltiplicati. 3 errori e finisce la partita": "Tore in Folge = mehr Punkte. Nach 3 Fehlern ist Schluss",
+  "I tuoi punti si sommano a quelli dei tifosi della tua squadra: ogni settimana vince la tifoseria migliore": "Deine Punkte zählen mit denen der anderen Fans deines Teams: Jede Woche gewinnt das beste Fanlager",
+  "Play Store · versione {v}": "Play Store · Version {v}", "Aggiorna l'app": "App aktualisieren", "Sul Play Store c'è la nuova versione di Per la Maglia: se non l'hai già fatto, aggiornala": "Im Play Store gibt es eine neue Version von Per la Maglia: Aktualisiere sie, falls noch nicht geschehen", "Apri il Play Store": "Play Store öffnen",
+  "★ BUON NATALE ★": "★ FROHE WEIHNACHTEN ★", "🎄 Quest'anno regala un posto in curva!": "🎄 Verschenk dieses Jahr einen Platz in der Kurve!", "Atmosfera di Natale": "Weihnachtsstimmung", "Neve, lucine e cappellini di Natale fino all'Epifania.": "Schnee, Lichter und Weihnachtsmützen bis Dreikönig.",
+  "Non perdere i progressi": "Behalte deinen Fortschritt", "Salva i dati con Google per evitare di perdere i tuoi progressi": "Sichere deine Daten mit Google, damit dein Fortschritt nicht verloren geht", "Non ora": "Nicht jetzt", "📣 Chiama rinforzi": "📣 Verstärkung rufen", " è in zona retrocessione: servono {p} punti per salvarsi": " steht auf einem Abstiegsplatz: {p} Punkte bis zur Rettung", " è a {p} punti dalla promozione": " fehlen {p} Punkte zum Aufstieg", " è a {p} punti dal {n}° posto": " fehlen {p} Punkte auf Platz {n}", " è a {p} punti dall'{n}° posto": " fehlen {p} Punkte auf Platz {n}", " · ultime ore prima della chiusura!": " · letzte Stunden vor Schluss!", "È entrato nella tua curva!": "Neu in deiner Kurve!", "Sono entrati nella tua curva!": "Neu in deiner Kurve!", "ha iniziato a giocare grazie al tuo invito.": "spielt jetzt dank deiner Einladung.", "hanno iniziato a giocare grazie al tuo invito.": "spielen jetzt dank deiner Einladung.", "e altri {n}": "und {n} weitere", "{n} nuovi tifosi hanno iniziato a giocare grazie al tuo invito.": "{n} neue Fans spielen jetzt dank deiner Einladung.", "Un nuovo tifoso ha iniziato a giocare grazie al tuo invito.": "Ein neuer Fan spielt jetzt dank deiner Einladung.", "distintivo {b} sbloccato": "Abzeichen {b} freigeschaltet", "📣 Chiama altri tifosi": "📣 Mehr Fans rufen", "Grande!": "Super!", "Gioca dall'app": "Spiel in der App", "Più fluida, a schermo intero e sempre a portata di mano dalla schermata Home. I tuoi punti restano gli stessi.": "Flüssiger, im Vollbild und immer griffbereit auf dem Startbildschirm. Deine Punkte bleiben gleich.", "Scarica dal Play Store": "Im Play Store laden",
+  "Ogni lunedì salgono di serie le prime 3 che hanno fatto punti e ne scendono altrettante: la tua squadra la segui ovunque": "Jeden Montag steigen die besten 3 Teams mit Punkten auf und ebenso viele ab: Du folgst deinem Team überallhin",
+  "In campo!": "Los geht's!", "Promozioni e retrocessioni": "Auf- und Abstieg",
+  "Quando:": "Wann:", "la settimana si chiude il venerdì alle 20. Il sabato mattina escono i verdetti e il lunedì le squadre iniziano nella nuova serie.": "Die Woche endet am Freitag um 20 Uhr. Am Samstagmorgen stehen die Entscheidungen fest, und am Montag starten die Teams in der neuen Liga.",
+  "Chi sale:": "Wer steigt auf:", "le prime 3 della serie inferiore. Sale solo chi ha fatto punti: se in Serie C solo una squadra ha punti, sale solo quella.": "die besten 3 der unteren Liga. Nur Teams mit Punkten steigen auf: Hat in der Serie C nur ein Team Punkte, steigt nur dieses auf.",
+  "Chi scende:": "Wer steigt ab:", "tante squadre quante ne salgono, partendo dall'ultima della serie superiore.": "so viele Teams, wie aufsteigen, von unten in der höheren Liga gezählt.",
+  "A parità di punti": "Bei Punktgleichheit", "contano i punti storici della squadra.": "zählen alle bisherigen Punkte des Teams.",
+  "Le barre verdi e rosse a sinistra indicano chi, in questo momento, salirebbe o scenderebbe. Le frecce accanto al nome della squadra indicano le posizioni guadagnate o perse dall'ultima volta che hai aperto la classifica.": "Die grünen und roten Balken links zeigen, wer im Moment auf- oder absteigen würde. Die Pfeile neben dem Teamnamen zeigen die gewonnenen oder verlorenen Plätze, seit du die Tabelle zuletzt geöffnet hast.",
+  "Sfottò in partita": "Sprüche im Spiel", "Mostra gli sfottò degli altri tifosi mentre giochi.": "Zeigt die Sprüche der anderen Fans, während du spielst.", "Carico il video…": "Video wird geladen…", "Video non disponibile: riprova quando sei connesso": "Video nicht verfügbar: Versuch es mit Internetverbindung noch einmal", "Chiudi il video": "Video schließen", "Vuoi rileggerlo?": "Nochmal lesen?", "Tocca": "Tippe auf", "nella home quando vuoi": "auf dem Startbildschirm, wann du willst", "Ho capito": "Verstanden",
+  // install and Google
+  "Installa dal menu": "Über das Menü installieren", "Apri il menu del browser e scegli <b>Installa app</b>.": "Öffne das Browsermenü und wähle <b>App installieren</b>.",
+  "Aggiungi alla Home": "Zum Home-Bildschirm", "Tocca <b>Condividi</b> in basso, poi <b>Aggiungi alla schermata Home</b>.": "Tippe unten auf <b>Teilen</b> und dann auf <b>Zum Home-Bildschirm</b>.",
+  "Salva il profilo": "Profil sichern", "Profilo salvato": "Profil gesichert", "Salvato": "Gesichert", "Salva con Google": "Mit Google sichern",
+  "Con Google · {e}. Su un altro telefono ritrovi tutto.": "Mit Google · {e}. Auf einem anderen Handy ist alles wieder da.",
+  "Ritrovi punti e partite su ogni telefono.": "Deine Punkte und Spiele auf jedem Handy.",
+  "Serve la connessione per salvare il profilo: riprova tra poco.": "Zum Sichern des Profils brauchst du Internet: Versuch es gleich noch einmal.",
+  "Google non ha risposto: riprova dalle Opzioni.": "Google hat nicht geantwortet: Versuch es über die Optionen noch einmal.",
+  "Bentornato {n}! Profilo ritrovato, con le {m} partite di questo telefono.": "Willkommen zurück, {n}! Profil gefunden, mit den {m} Spielen von diesem Handy.",
+  "Bentornato {n}! Profilo ritrovato.": "Willkommen zurück, {n}! Profil gefunden.",
+  "Promozione! {t} sale in {l}": "Aufstieg! {t} spielt jetzt in der {l}", "Retrocessione: {t} scende in {l}": "Abstieg: {t} spielt jetzt in der {l}",
+  "Da lunedì {t} sale in {l}!": "Ab Montag spielt {t} in der {l}: Aufstieg!", "Da lunedì {t} scende in {l}": "Ab Montag spielt {t} in der {l}: Abstieg",
+  "posizioni dall'ultima volta": "Plätze seit dem letzten Mal", "difendi la categoria": "halte die Klasse", "riportala su": "bring es zurück nach oben",
+  "salgono le prime 3 che fanno punti": "die besten 3 mit Punkten steigen auf", "scende l'ultima": "der Letzte steigt ab", "scendono le ultime {n}": "die letzten {n} steigen ab", "per ora non scende nessuno": "im Moment steigt niemand ab", "promozione": "Aufstieg", "retrocessione": "Abstieg",
+  "<b>Salva il profilo</b> · se cambi telefono ritrovi i tuoi punti": "<b>Profil sichern</b> · behalte deine Punkte beim Handywechsel", "Profilo salvato con Google ✓": "Profil mit Google gesichert ✓", "Per la Maglia sul telefono": "Per la Maglia auf dem Handy",
+  "Una volta installato si apre a schermo intero dalla schermata Home e funziona anche senza connessione.": "Nach der Installation startet es im Vollbild vom Startbildschirm und läuft auch ohne Internet."
 };
 function tr(text, vars){
   let o = (LANG !== "it" && I18N[LANG] && I18N[LANG][text]) || text;
@@ -1783,7 +1896,7 @@ function openHistory(from){ histFrom = from; histWeek = null; $(from).hidden = t
 function renderHistory(){
   const list = $("histList"); if (!list || $("histScreen").hidden) return;
   list.textContent = ""; list.className = "rlist full hist" + (histWeek ? " teams wk" : "");
-  const num = n => n.toLocaleString(LANG === "it" ? "it-IT" : "en-GB");
+  const num = n => n.toLocaleString(LOC());
   if (!histWeek) {
     $("histTitle").textContent = tr("Albo d'oro") + " · " + leagueName();
     $("histHint").textContent = tr("Tutte le settimane giocate. Tocca una settimana per la classifica completa.");
@@ -2122,14 +2235,14 @@ function resolve(res){
     if (sim.gap < C.closeGap) { bonus += 50; tags.push(tr("Faccia a faccia")); }
     if (perfect) { bonus += 100; G.perfect++; }
     const am = arcMult(sim.elev);
-    if (am >= 1.3) tags.push(tr("Teso") + " ×" + (LANG === "it" ? am.toFixed(1).replace(".", ",") : am.toFixed(1)));
+    if (am >= 1.3) tags.push(tr("Teso") + " ×" + am.toLocaleString(LOC(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
     const mult = Math.min(3, 1 + 0.1 * G.streak), pts = Math.round((100 * zone + bonus) * am * mult);
     G.score += pts; G.goals++; G.streak++; G.bestStreak = Math.max(G.bestStreak, G.streak);
     // the headline: a perfect release beats everything, then every 5th goal in a row, then the kind of goal
     if (perfect) { label = tr("CAPOLAVORO!"); tags.unshift(zoneLabel.replace("!", "").toLowerCase().replace(/^./, c => c.toUpperCase())); }
     else if (G.streak >= 5 && G.streak % 5 === 0) { label = tr("NON SI FERMA PIÙ!"); tags.unshift(tr("{n} di fila", { n: G.streak })); }
     G.lastGoal = { zone, perfect };
-    pop(label, `+${pts.toLocaleString(LANG === "it" ? "it-IT" : "en-GB")}` + (tags.length ? " · " + tags.join(" · ") : ""), zone === 3 || perfect ? "gold" : "goal");
+    pop(label, `+${pts.toLocaleString(LOC())}` + (tags.length ? " · " + tags.join(" · ") : ""), zone === 3 || perfect ? "gold" : "goal");
     flashT = 1; buzz([30, 40, 70]); emitCelebration(); crowdCheer = performance.now() + 2200; sfx.roar(zone === 3 || perfect ? 1 : 0.7);
   } else {
     G.lives--; G.streak = 0; crowdSad = performance.now() + 1400;
@@ -2490,13 +2603,14 @@ function badText(t){
 const KB = { up: true, val: "", armAt: 0, down: null, mode: "nick", max: 12 };
 function kbdRender(){
   const last = KB.mode === "taunt" ? ["è", "'", "!", "?", "space", ",", ".", "send"] : ["_", "-", ".", "space", "ok"];
-  const rows = [["1","2","3","4","5","6","7","8","9","0"], ["q","w","e","r","t","y","u","i","o","p"], ["a","s","d","f","g","h","j","k","l"], ["shift","z","x","c","v","b","n","m","del"], last];
+  const de = LANG === "de"; if (de && last[0] === "è") last[0] = "ß";
+  const rows = [["1","2","3","4","5","6","7","8","9","0"], de ? [..."qwertzuiopü"] : [..."qwertyuiop"], de ? [..."asdfghjklöä"] : [..."asdfghjkl"], ["shift", ...(de ? "yxcvbnm" : "zxcvbnm"), "del"], last];
   const box = $("kbdKeys"); box.innerHTML = "";
   rows.forEach(row => {
     const r = document.createElement("div"); r.className = "kbd-row";
     row.forEach(k => {
       const b = document.createElement("button"); b.type = "button"; b.className = "key k-" + ({ "!": "excl", "?": "q2", ",": "comma", "è": "egrave", "'": "apos", ".": "dot" }[k] || k);
-      b.textContent = k === "shift" ? (KB.up ? "▲ ABC" : "△ abc") : k === "del" ? "⌫" : k === "space" ? tr("spazio") : k === "ok" ? tr("Fatto") : k === "send" ? tr("INVIA") : (/[a-z]/.test(k) && KB.up ? k.toUpperCase() : k);
+      b.textContent = k === "shift" ? (KB.up ? "▲ ABC" : "△ abc") : k === "del" ? "⌫" : k === "space" ? tr("spazio") : k === "ok" ? tr("Fatto") : k === "send" ? tr("INVIA") : (/[a-zäöü]/.test(k) && KB.up ? k.toUpperCase() : k);
       b.addEventListener("pointerdown", e => { e.preventDefault(); if (performance.now() < KB.armAt) return; KB.down = k; b.classList.add("on"); });
       b.addEventListener("pointerup", e => { e.preventDefault(); b.classList.remove("on"); if (KB.down === k && performance.now() >= KB.armAt) kbdPress(k); KB.down = null; });
       b.addEventListener("pointerleave", () => { b.classList.remove("on"); if (KB.down === k) KB.down = null; });
@@ -2522,9 +2636,9 @@ function kbdPress(k){
   if (k === "shift") KB.up = !KB.up;
   else if (k === "del") KB.val = KB.val.slice(0, -1);
   else if (KB.val.length < KB.max) {
-    const ch = k === "space" ? " " : (/[a-z]/.test(k) && KB.up ? k.toUpperCase() : k);
+    const ch = k === "space" ? " " : (/[a-zäöü]/.test(k) && KB.up ? k.toUpperCase() : k);
     if (!(ch === " " && (!KB.val || KB.val.endsWith(" ")))) KB.val += ch;
-    if (/[a-zA-Z]/.test(ch) && KB.up && KB.val.length === 1) KB.up = false;   // capital first letter, then lower case
+    if (/[a-zäöü]/i.test(ch) && KB.up && KB.val.length === 1) KB.up = false;   // capital first letter, then lower case
   }
   if (KB.mode === "nick") { $("nickInput").value = KB.val; if (!badText(KB.val)) store.set("cucchiaio.nick", cleanNick(KB.val)); if (!$("profileScreen").hidden) renderProfile(); }
   kbdRender();
@@ -2998,7 +3112,7 @@ function renderSettings(){
       // Google's own button: the account sheet opens over the game ("Accedi a perlamaglia.com"); ours stays until it is ready
       const wrap = document.createElement("div"); wrap.className = "gbtn"; wrap.appendChild(btn);
       row.append(txt, wrap);
-      gisReady().then(ok => { if (!ok || !wrap.isConnected) return; const el = document.createElement("div"); google.accounts.id.renderButton(el, { type: "standard", theme: "outline", shape: "pill", size: "large", text: "continue_with", locale: LANG === "en" ? "en" : "it" }); wrap.replaceChildren(el); });
+      gisReady().then(ok => { if (!ok || !wrap.isConnected) return; const el = document.createElement("div"); google.accounts.id.renderButton(el, { type: "standard", theme: "outline", shape: "pill", size: "large", text: "continue_with", locale: LANG }); wrap.replaceChildren(el); });
     }
     box.appendChild(row);
   }
@@ -3030,7 +3144,7 @@ function renderSettings(){
   const mk = (title, desc) => { const row = document.createElement("div"); row.className = "setrow"; const txt = document.createElement("div"); const b = document.createElement("b"); b.textContent = tr(title); const sp = document.createElement("span"); sp.textContent = tr(desc); txt.append(b, sp); row.appendChild(txt); box.appendChild(row); return row; };
   // language
   const lr = mk("Lingua", "La lingua di tutto il gioco."), seg = document.createElement("div"); seg.className = "seg";
-  [["it", "Italiano"], ["en", "English"]].forEach(([k, lab]) => { const b = document.createElement("button"); b.type = "button"; b.className = "segb"; b.textContent = lab; b.setAttribute("aria-pressed", LANG === k ? "true" : "false"); b.onclick = () => setLang(k); seg.appendChild(b); });
+  langButtons(seg);
   lr.appendChild(seg);
   // info & privacy
   const lb = $("legalList"); lb.textContent = "";
@@ -4076,6 +4190,7 @@ function trNode(n){
 }
 new MutationObserver(list => { for (const m of list) { if (m.type === "characterData") trNode(m.target); else m.addedNodes.forEach(trNode); } })
   .observe(document.body, { childList: true, characterData: true, subtree: true });
+function langButtons(box){ box.replaceChildren(...LANGS.map(([k, lab]) => { const b = document.createElement("button"); b.type = "button"; b.className = "segb"; b.lang = k; b.textContent = lab; b.setAttribute("aria-pressed", LANG === k ? "true" : "false"); b.onclick = () => setLang(k); return b; })); }
 function setLang(l){
   LANG = l; SET.lang = l; saveSet(); document.documentElement.lang = l;
   trNode(document.body);
@@ -4083,6 +4198,7 @@ function setLang(l){
   if (!$("profileScreen").hidden) renderProfile();
   if (G && phase !== "over") updateHud();
   if (!$("kbd").hidden) kbdRender();
+  langButtons($("langSeg"));
 }
 document.documentElement.lang = LANG;
 trNode(document.body);
@@ -4091,15 +4207,17 @@ trNode(document.body);
 const HOW_KEY = "pm.howSeen";
 let howFirst = false;
 function openHow(first){
-  howFirst = first; $("howCard").hidden = false; $("howTip").hidden = true; $("updCard").hidden = true; $("gPopCard").hidden = true; $("appCard").hidden = true; $("howVeil").hidden = false;
+  howFirst = first; $("langCard").hidden = true; $("howCard").hidden = false; $("howTip").hidden = true; $("updCard").hidden = true; $("gPopCard").hidden = true; $("appCard").hidden = true; $("howVeil").hidden = false;
   try { $("howOk").focus({ preventScroll: true }); } catch (e) {}
 }
 function closeHow(){ $("howVeil").hidden = true; store.set(HOW_KEY, true); }
 function maybeHow(){
   if (store.get(HOW_KEY, false) || !$("howVeil").hidden) return;
   if ($("startScreen").hidden || !$("rotate").hidden || !$("kbd").hidden || !$("compSheet").hidden) return;
-  openHow(true);
+  // very first visit: the language, then how to play
+  $("howCard").hidden = true; $("langCard").hidden = false; $("howVeil").hidden = false; langButtons($("langSeg"));
 }
+$("langOk").onclick = () => { setLang(LANG); openHow(true); };
 $("helpBtn").onclick = () => { $("helpBtn").classList.remove("ping"); openHow(false); };
 $("howOk").onclick = () => {
   if (!howFirst) return closeHow();
@@ -4127,7 +4245,7 @@ $("vidEl").addEventListener("ended", closeVid);
 $("vidEl").addEventListener("error", () => { if ($("vidVeil").hidden || !$("vidEl").getAttribute("src")) return; $("vidMsg").textContent = tr("Video non disponibile: riprova quando sei connesso"); $("vidMsg").hidden = false; });
 $("howTipOk").onclick = () => { closeHow(); const b = $("helpBtn"); b.classList.remove("ping"); void b.offsetWidth; b.classList.add("ping"); };
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("vidVeil").hidden) { e.stopImmediatePropagation(); closeVid(); } }, true);
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("howVeil").hidden) !$("updCard").hidden ? null : (!$("refCard").hidden ? $("refOk") : !$("appCard").hidden ? $("appX") : !$("gPopCard").hidden ? $("gPopNo") : $("howTip").hidden ? $("howOk") : $("howTipOk")).click(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("howVeil").hidden) !$("updCard").hidden ? null : (!$("langCard").hidden ? $("langOk") : !$("refCard").hidden ? $("refOk") : !$("appCard").hidden ? $("appX") : !$("gPopCard").hidden ? $("gPopNo") : $("howTip").hidden ? $("howOk") : $("howTipOk")).click(); });
 if (!store.get(HOW_KEY, false)) { const howT = setInterval(() => { if (store.get(HOW_KEY, false)) return clearInterval(howT); maybeHow(); }, 700); }
 // Play Store update notice: once per version, only while playing inside the Play Store app (players already here before this version)
 const UPD_KEY = "pm.upd", UPD_ID = "1.3";   // the Play Store release being announced: change only this number

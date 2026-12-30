@@ -4,7 +4,7 @@ const { chromium, devices } = require("playwright"), fs = require("fs"), path = 
 const root = path.join(__dirname, ".."), UID = "11111111-1111-1111-1111-111111111111", END = "requestAnimationFrame(frame);\n})();";
 let b;
 async function open(o = {}, device = "Pixel 7 landscape", lang = "it") {
-  const ctx = await b.newContext({ ...devices[device], locale: lang === "it" ? "it-IT" : "en-GB", timezoneId: "Europe/Rome", serviceWorkers: "block" }), st = { hits: [], sent: [], errs: [], ...o };
+  const ctx = await b.newContext({ ...devices[device], locale: { it: "it-IT", en: "en-GB", de: "de-DE" }[lang], timezoneId: "Europe/Rome", serviceWorkers: "block" }), st = { hits: [], sent: [], errs: [], ...o };
   await ctx.route("**/*", async r => {
     const u = new URL(r.request().url()), J = (s, x) => r.fulfill({ status: s, contentType: "application/json", body: JSON.stringify(x) });
     if (u.hostname === "game.test") {
@@ -29,7 +29,8 @@ async function open(o = {}, device = "Pixel 7 landscape", lang = "it") {
     return J(200, k.startsWith("rpc/") ? null : []);
   });
   const p = await ctx.newPage(); p.on("pageerror", e => st.errs.push(e.message));
-  await p.addInitScript(uid => { const s = (k, v) => localStorage.getItem(k) === null && localStorage.setItem(k, JSON.stringify(v));
+  if (o.lang) await p.addInitScript(l => localStorage.getItem("cucchiaio.settings") || localStorage.setItem("cucchiaio.settings", JSON.stringify({ lang: l })), o.lang);
+  if (!o.fresh) await p.addInitScript(uid => { const s = (k, v) => localStorage.getItem(k) === null && localStorage.setItem(k, JSON.stringify(v));
     s("cucchiaio.teamName", "Lazio"); s("cucchiaio.nick", "Prova"); s("pm.howSeen", true); s("pm.gpop", true); s("pm.appInv", 2); s("cucchiaio.stats", { games: 12 });
     s("pm.session", { at: "t", rt: "r", exp: Date.now() + 3e6, uid }); }, UID);
   await p.goto("https://game.test/"); await p.waitForTimeout(1500);
@@ -61,9 +62,13 @@ const tests = {
     assert.equal(await t.g("srv.loading"), true); await t.wait(900); assert.equal(await t.g("srv.loading"), false); await t.close(); },
   "un profilo nuovo non risulta salvato con Google": async () => { for (const [code, left] of [[500, "x@y.it"], [400, null]]) { const t = await open(); await t.p.evaluate(() => { localStorage["pm.google"] = '"x@y.it"'; localStorage["pm.session"] = localStorage["pm.session"].replace(/"exp":\d+/, '"exp":1'); });
     t.st.tokenCode = code; await t.p.reload(); await t.wait(900); assert.equal(await t.g('store.get("pm.google", null)'), left, "errore " + code); await t.close(); } },
-  "ogni scritta ha la sua versione inglese": async () => { const t = await open(), src = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  "ogni scritta è tradotta in inglese e tedesco": async () => { const t = await open(), src = fs.readFileSync(path.join(root, "index.html"), "utf8");
     const all = [...new Set([...src.matchAll(/\btr\((?:[^"]{0,40} \? )?"([^"]+)"(?: : "([^"]+)")?/g)].flatMap(m => [m[1], m[2]]).filter(x => x && /[a-zà-ù]{3}/i.test(x.replace(/{\w+}/g, ""))))]; assert(all.length > 150, "trovate solo " + all.length + " scritte");
-    assert.deepEqual(await t.g(`${JSON.stringify(all)}.filter(x => !I18N.en[x])`), []); await t.close(); },
+    for (const l of ["en", "de"]) assert.deepEqual(await t.g(`${JSON.stringify(all)}.filter(x => !I18N.${l}[x] && !(x === "{n} {t}"))`), [], l);
+    assert.deepEqual(await t.g("Object.keys(I18N.en).filter(k => !I18N.de[k])"), []); assert.deepEqual(await t.g("Object.keys(I18N.de).filter(k => String(k.match(/{\\w+}/g)?.sort()) !== String(I18N.de[k].match(/{\\w+}/g)?.sort()))"), [], "segnaposto"); await t.close(); },
+  "alla prima visita si sceglie la lingua, partendo dall'italiano": async () => { const t = await open({ fresh: true }, "iPhone SE landscape", "de"); await t.wait(700); assert.equal(await t.g("LANG"), "it"); assert.equal(await t.g('$("langCard").hidden || $("howVeil").hidden'), false);
+    await t.p.click('#langSeg [lang="de"]'); assert.equal(await t.p.textContent("#langOk"), "Weiter"); await t.p.click("#langOk"); assert.equal(await t.g('$("langCard").hidden && !$("howCard").hidden'), true); await t.p.reload(); await t.wait(1500); assert.equal(await t.g("LANG"), "de"); await t.close();
+    const v = await open({}, "Pixel 7 landscape", "en"); assert.equal(await v.g("LANG"), "en", "chi giocava già in inglese resta in inglese"); assert.equal(await v.g('$("howVeil").hidden'), true); await v.close(); },
   "messaggi «Chiama rinforzi»": async () => { const t = await open();
     const need = (pts, i) => t.g(`(()=>{ MEMBERS={season:isoWeekNow(),swaps:{ab:3,bc:3},map:{}}; const v=${JSON.stringify(pts)}; return teamNeed(TEAMS.map((x,k)=>({name:x[0],pts:v[k]||0})), ${i}); })()`);
     assert.equal(await need([1000, 900], 19), null, "tutti a zero: nessun allarme"); const full = Array.from({ length: 20 }, (_, k) => 30000 - k * 1000);
@@ -74,8 +79,8 @@ const tests = {
     const url = "http://localhost:" + srv.address().port + "/?app=1", ctx = await b.newContext(), p = await ctx.newPage();
     try { await p.goto(url); await p.evaluate(() => navigator.serviceWorker.register("/sw.js")); await p.waitForFunction(() => navigator.serviceWorker.controller); stuck = true; await p.goto(url, { waitUntil: "domcontentloaded", timeout: 8000 }); assert(await p.evaluate(() => !!document.getElementById("playBtn").onclick)); }
     finally { await ctx.close(); srv.closeAllConnections(); srv.close(); } },
-  "una partita intera, fino alla classifica": async () => { for (const [d, lang] of [["Pixel 7 landscape", "it"], ["iPhone SE landscape", "en"], ["iPad Mini landscape", "it"]]) {
-      const t = await open({}, d, lang); await t.g("leagueOpen = () => true, renderHome()"); await t.p.click("#playBtn"); await t.wait(700);
+  "una partita intera, fino alla classifica": async () => { for (const [d, lang] of [["Pixel 7 landscape", "it"], ["iPhone SE landscape", "en"], ["iPad Mini landscape", "de"]]) {
+      const t = await open({ lang }, d, lang); await t.g("leagueOpen = () => true, renderHome()"); await t.p.click("#playBtn"); await t.wait(700);
       for (const id of ["soundBtn", "pauseBtn"]) await t.p.click("#" + id, { timeout: 2000 });   // visible and really under the finger
       assert.equal(await t.g('$("pauseScreen").hidden'), false, d + ": la pausa non si apre"); await t.p.click("#resumeBtn"); await t.wait(300);
       for (let i = 0; i < 90 && await t.g('$("overScreen").hidden'); i++) { if (await t.g('phase === "hold" && !sim.kicked')) { await t.p.mouse.move(400, 200); await t.p.mouse.down(); await t.wait(200 + (i % 3) * 120); await t.p.mouse.up(); } await t.wait(350); }
