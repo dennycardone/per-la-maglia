@@ -35,8 +35,8 @@ begin
   assert e <> 'ok', 'piu'' di 400 punti al secondo non passa';
   assert submit_game_v2('serie-a', t, 189641, 244, 241, 0, 0, 241, 792.3, 'Prova') > 0, 'il record vero deve passare';
   assert not bad_text('C''è un tifoso in curva') and not bad_text('Raccogliono punti') and not bad_text('Forza Montenegro'), 'frasi pulite';
-  assert not (select bool_or(bad_text(x)) from unnest(array['Dicke Chance','Der Ball schwankt','Marsch nach vorn','Hurra Leute','Kurz vor Schluss','Forza nazionale','Wir sind besser','Che fico questo gol']) x), 'frasi tedesche pulite';
-  assert (select bool_and(bad_text(x)) from unnest(array['du Arschloch','Scheiße','SCHEISSE','H u r e n s o h n','fick dich','Wichser','verfickt','sch31ss','you dick']) x), 'parolacce tedesche';
+  assert not (select bool_or(bad_text(x)) from unnest(array['Dicke Chance','Der Ball schwankt','Marsch nach vorn','Hurra Leute','Kurz vor Schluss','Forza nazionale','Wir sind besser','Che fico questo gol','Scunthorpe']) x), 'frasi tedesche pulite';
+  assert (select bool_and(bad_text(x)) from unnest(array['du Arschloch','Scheiße','SCHEISSE','H u r e n s o h n','fick dich','Wichser','verfickt','sch31ss','you dick','what a prick','you tosser']) x), 'parolacce tedesche';
   assert bad_text('sei un c.o.g.l.i.o.n.e') and bad_text('n3gro') and bad_text('che merda'), 'parolacce';
   -- copia di sicurezza: si cancella per errore e si ripristina
   perform backup.fai(); b := (select count(*) from games); delete from games;
