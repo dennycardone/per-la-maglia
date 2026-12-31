@@ -686,7 +686,7 @@ button.rrow{appearance:none;border:0;background:none;color:inherit;font:inherit;
 <div id="rotate" hidden><div><div class="phone"></div><p>Gira il telefono</p><small>Per la Maglia si gioca in orizzontale</small></div></div>
 
 <div class="vidVeil" id="vidVeil" hidden>
-  <video id="vidEl" playsinline muted preload="none" controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture></video>
+  <video id="vidEl" playsinline preload="none" controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture></video>
   <div class="vidMsg" id="vidMsg" hidden></div>
   <button class="vidX" id="vidX" type="button" aria-label="Chiudi il video">✕</button>
 </div>
@@ -4224,12 +4224,12 @@ $("howOk").onclick = () => {
   store.set(HOW_KEY, true); $("howCard").hidden = true; $("howTip").hidden = false;
   try { $("howTipOk").focus({ preventScroll: true }); } catch (e) {}
 };
-// tutorial video: opened from "Come si gioca", downloaded only then; it has no sound (sounds belong to the match)
+// tutorial video: opened from "Come si gioca", downloaded only then; it has the match sounds, silent if the player turned the audio off
 function openVid(){
   const v = $("vidEl"), f = "video/tutorial-" + LANG;
   $("vidMsg").textContent = tr("Carico il video…"); $("vidMsg").hidden = false; $("vidVeil").hidden = false;
   $("vidX").setAttribute("aria-label", tr("Chiudi il video"));
-  v.muted = true; v.poster = f + ".jpg"; v.src = f + ".mp4";
+  v.muted = !sfx.on; v.poster = f + ".jpg"; v.src = f + ".mp4";
   try { const p = v.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
   try { $("vidX").focus({ preventScroll: true }); } catch (e) {}
 }
