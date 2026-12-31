@@ -4,8 +4,8 @@ import json, os, re, subprocess, sys
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src = open(os.path.join(root, "index.html"), encoding="utf-8").read()
 kit = re.search(r"const KIT = \{.*?\n\};", src, re.S).group(0)
-kit2 = re.search(r"Object\.assign\(KIT, \{.*?\n\}\);", src, re.S).group(0)
-jer = re.search(r"function jerseySVG\(k, size = 22\)\{.*?\n\}", src, re.S).group(0)
+kit2 = "\n".join(re.findall(r"Object\.assign\(KIT, \{.*?\n\}\);", src, re.S))
+jer = re.search(r"function jerseySVG\(k, size = 22.*?\)\{.*?\n\}", src, re.S).group(0)
 teams = json.load(open(os.path.join(root, "tools", "teams.json"), encoding="utf-8"))
 page = os.path.join(root, "tools", "og.html")
 open(page, "w", encoding="utf-8").write("""<!doctype html><html><head><meta charset="utf-8"><style>
@@ -23,10 +23,10 @@ async function draw(t){
   await new Promise(r => { img.onload = r; img.onerror = r; }); g.drawImage(img, 720, 90, 460, 460);
   const fit = (s, size, max, font) => { let z = size; g.font = font(z); while (g.measureText(s).width > max && z > 30) { z -= 2; g.font = font(z); } return z; };
   g.textAlign = "left"; g.fillStyle = "#ffc24b"; g.font = "700 44px BC"; g.fillText("PER LA MAGLIA", 70, 100);
-  const head = (t.the + " ti chiama").toUpperCase(), z = fit(head, 104, 700, s => "900 " + s + "px BS");
+  const head = (t.the + (t.de ? " ruft dich" : " ti chiama")).toUpperCase(), z = fit(head, 104, 700, s => "900 " + s + "px BS");
   g.lineJoin = "round"; g.strokeStyle = "#0b1530"; g.lineWidth = z * .12; g.strokeText(head, 70, 225); g.fillStyle = "#ffffff"; g.fillText(head, 70, 225);
-  g.font = "700 42px BC"; g.fillStyle = "#ffffff"; g.fillText("Servono i tuoi gol: scegli " + t.the.charAt(0).toLowerCase() + t.the.slice(1) + ",", 72, 305); g.fillText("fai il cucchiaio al portiere e scala la classifica.", 72, 358);
-  g.fillStyle = "#ffc24b"; g.beginPath(); g.roundRect(70, 425, 400, 96, 48); g.fill(); g.fillStyle = "#1a1205"; g.font = "900 56px BS"; g.textAlign = "center"; g.fillText("GIOCA ORA", 270, 490);
+  g.font = "700 42px BC"; g.fillStyle = "#ffffff"; g.fillText(t.de ? "Deine Tore zählen: Spiel für " + t.the + "," : "Servono i tuoi gol: scegli " + t.the.charAt(0).toLowerCase() + t.the.slice(1) + ",", 72, 305); g.fillText(t.de ? "überlupfe den Torwart und hol Punkte." : "fai il cucchiaio al portiere e scala la classifica.", 72, 358);
+  g.fillStyle = "#ffc24b"; g.beginPath(); g.roundRect(70, 425, 400, 96, 48); g.fill(); g.fillStyle = "#1a1205"; g.font = "900 56px BS"; g.textAlign = "center"; g.fillText(t.de ? "JETZT SPIELEN" : "GIOCA ORA", 270, 490);
 }
 window.draw = draw; window.TEAMS = TEAMS;
 </script></body></html>""")

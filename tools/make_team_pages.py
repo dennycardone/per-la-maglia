@@ -5,7 +5,9 @@ SITE = (sys.argv[1] if len(sys.argv) > 1 else "https://perlamaglia.com/").rstrip
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src = open(os.path.join(root, "index.html"), encoding="utf-8").read()
 teams = []
-for name in ("TEAMS_A", "TEAMS_B", "TEAMS_C"):
+DE = "const BUNDESLIGA = true" in src   # the German teams get their pages (in German) only when the Bundesliga is open
+for name in ("TEAMS_A", "TEAMS_B", "TEAMS_C") + (("TEAMS_DE",) if DE else ()):
+    if name == "TEAMS_DE": first_de = len(teams)
     block = re.search(r"const " + name + r" = \[(.*?)\];", src, re.S).group(1)
     teams += re.findall(r'\["([^"]+)","(#[0-9a-f]{6})","(#[0-9a-f]{6})"\]', block)
 art = dict(re.findall(r'"?([A-Z][A-Za-zü ]+)"?: "(l\'|la|lo)"', re.search(r"const ART = \{(.*?)\};", src, re.S).group(1)))
@@ -16,13 +18,16 @@ def the(n, cap=True):
 def per(n):
     a = art.get(n, "il"); return {"il": "il ", "la": "la ", "lo": "lo ", "l'": "l'"}[a] + n
 out = []
-for n, c1, c2 in teams:
+for i, (n, c1, c2) in enumerate(teams):
+    de = DE and i >= first_de
     s = slug(n); d = os.path.join(root, s); os.makedirs(d, exist_ok=True)
     title = f"{the(n)} ti chiama · Per la Maglia"
     desc = f"Servono i tuoi gol: scegli {per(n)}, fai il cucchiaio al portiere e scala la classifica dei tifosi."
+    play = f"Gioca {per(n)} su Per la Maglia"
+    if de: title, desc, play = f"{n} ruft dich · Per la Maglia", f"Deine Tore zählen: Spiel für {n}, überlupfe den Torwart und klettere in der Fantabelle.", f"Spiel für {n} bei Per la Maglia"
     e = html.escape
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(f'''<!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{"de" if de else "it"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Per la Maglia">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
@@ -31,8 +36,8 @@ for n, c1, c2 in teams:
 <meta name="theme-color" content="{c1}"><link rel="icon" href="../icon-192.png">
 <script>location.replace("../?team=" + encodeURIComponent({json.dumps(n)}) + (location.search ? "&" + location.search.slice(1) : ""));</script>
 </head><body style="margin:0;background:#070b12;color:#eef2ea;font:18px system-ui,sans-serif;display:grid;place-items:center;min-height:100vh">
-<a style="color:#ffc24b" href="../?team={e(n)}">Gioca {e(per(n))} su Per la Maglia</a></body></html>
+<a style="color:#ffc24b" href="../?team={e(n)}">{e(play)}</a></body></html>
 ''')
-    out.append({"name": n, "slug": s, "c1": c1, "c2": c2, "the": the(n)})
+    out.append({"name": n, "slug": s, "c1": c1, "c2": c2, "the": n if de else the(n), **({"de": True} if de else {})})
 json.dump(out, open(os.path.join(root, "tools", "teams.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 print(len(out), "pagine di squadra per", SITE)

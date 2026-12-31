@@ -11,7 +11,7 @@ async function open(o = {}, device = "Pixel 7 landscape", lang = "it") {
       const f = path.join(root, u.pathname === "/" ? "index.html" : decodeURIComponent(u.pathname)); if (!fs.existsSync(f)) return r.fulfill({ status: 404, body: "" });
       if (u.pathname !== "/") return r.fulfill({ path: f });
       const h = fs.readFileSync(f, "utf8"); assert(h.includes(END), "aggancio della prova non trovato in index.html");
-      return r.fulfill({ contentType: "text/html", body: h.replace(END, END.replace("})();", "window.__g = s => eval(s);\n})();")) });
+      return r.fulfill({ contentType: "text/html", body: (o.bl ? h.replace("const BUNDESLIGA = false", "const BUNDESLIGA = true") : h).replace(END, END.replace("})();", "window.__g = s => eval(s);\n})();")) });
     }
     if (!u.hostname.includes("supabase")) return r.abort();
     const k = u.pathname.replace(/.*\/(rest|auth)\/v1\//, ""), lg = (u.searchParams.get("league") || "").slice(3); st.hits.push(k + " " + lg);
@@ -69,6 +69,16 @@ const tests = {
   "alla prima visita si sceglie la lingua, partendo dall'italiano": async () => { const t = await open({ fresh: true }, "iPhone SE landscape", "de"); await t.wait(700); assert.equal(await t.g("LANG"), "it"); assert.equal(await t.g('$("langCard").hidden || $("howVeil").hidden'), false);
     await t.p.click('#langSeg [lang="de"]'); assert.equal(await t.p.textContent("#langOk"), "Weiter"); await t.p.click("#langOk"); assert.equal(await t.g('$("langCard").hidden && !$("howCard").hidden'), true); await t.p.reload(); await t.wait(1500); assert.equal(await t.g("LANG"), "de"); await t.close();
     const v = await open({}, "Pixel 7 landscape", "en"); assert.equal(await v.g("LANG"), "en", "chi giocava già in inglese resta in inglese"); assert.equal(await v.g('$("howVeil").hidden'), true); await v.close(); },
+  "Bundesliga pronta ma chiusa": async () => { const t = await open(); assert.equal(await t.g("BUNDESLIGA"), false); assert.equal(await t.g("ALL_TEAMS.length + Object.keys(LEAGUE_TEAMS).length"), 63);
+    assert.equal(await t.g('[...$("compList").querySelectorAll("button")].find(b => b.textContent.startsWith("Bundesliga")).disabled'), true); await t.p.goto("https://game.test/?team=Bayern"); await t.wait(900); assert.equal(await t.g("LEAGUE + TEAMS[teamIdx][0]"), "serie-aLazio"); await t.close(); },
+  "Bundesliga aperta: squadre, partita, classifica senza promozioni": async () => {
+    const t = await open({ bl: true }, "iPhone SE landscape", "de"), sql = fs.readFileSync(path.join(root, "supabase/021_bundesliga.sql"), "utf8").match(/'bundesliga' then array\[(.*)\]/)[1].split(",").map(x => x.slice(1, -1));
+    assert.deepEqual(await t.g("TEAMS_DE.map(x => x[0])"), sql, "elenco diverso dal server"); assert.deepEqual(await t.g("TEAMS_DE.filter(x => !KIT[x[0]])"), []); assert.equal(await t.g("new Set(ALL_TEAMS.map(x => x[0])).size"), 78);
+    await t.g('setLeague("bundesliga")'); assert.equal(await t.g("TEAMS.length"), 18); await t.g('$("team-" + TEAMS.findIndex(x => x[0] === "Köln")).click()'); await t.g(GAME.replace("Lazio", "Köln")); await t.wait(500);
+    assert.deepEqual([t.st.sent[0].p_league, t.st.sent[0].p_team], ["bundesliga", "Köln"]);
+    await t.p.reload(); await t.wait(1500); assert.equal(await t.g("LEAGUE + TEAMS[teamIdx][0]"), "bundesligaKöln");
+    await t.g('MEMBERS = { season: isoWeekNow(), map: {}, moved: [], next: null, swaps: { ab: 3, bc: 3 } }, renderRanks(), 0'); assert.equal(await t.g('document.querySelectorAll(".zleg, .zq, .zup, .zdown").length'), 0, "promozioni in Bundesliga");
+    await t.g('setLeague("serie-a")'); assert.equal(await t.g("TEAMS[teamIdx][0]"), "Lazio"); assert(await t.g('document.querySelectorAll(".zq").length') > 0); await t.close(); },
   "messaggi «Chiama rinforzi»": async () => { const t = await open();
     const need = (pts, i) => t.g(`(()=>{ MEMBERS={season:isoWeekNow(),swaps:{ab:3,bc:3},map:{}}; const v=${JSON.stringify(pts)}; return teamNeed(TEAMS.map((x,k)=>({name:x[0],pts:v[k]||0})), ${i}); })()`);
     assert.equal(await need([1000, 900], 19), null, "tutti a zero: nessun allarme"); const full = Array.from({ length: 20 }, (_, k) => 30000 - k * 1000);

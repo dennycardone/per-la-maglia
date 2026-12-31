@@ -35,6 +35,16 @@ begin
   assert e <> 'ok', 'piu'' di 400 punti al secondo non passa';
   assert submit_game_v2('serie-a', t, 189641, 244, 241, 0, 0, 241, 792.3, 'Prova') > 0, 'il record vero deve passare';
   assert not bad_text('C''è un tifoso in curva') and not bad_text('Raccogliono punti') and not bad_text('Forza Montenegro'), 'frasi pulite';
+  -- Bundesliga (solo se 021 è stato eseguito): la partita va nel suo campionato, nessuno sale o scende, la settimana dopo c'è ancora
+  if array_length(league_teams('bundesliga'), 1) = 18 then
+    update games set created_at = created_at - interval '3 hours' where player_id = u;
+    a := submit_game_v2('bundesliga', 'Union Berlin', 602, 4, 3, 0, 0, 3, 60, 'Prova');
+    assert (select league from games where id = a) = 'bundesliga', 'partita in Bundesliga';
+    assert not exists (select 1 from lt_moves(week_id(now())) where team = any (league_teams('bundesliga'))), 'in Bundesliga nessuno si muove';
+    perform lt_ensure(now() + interval '7 days');
+    assert (select count(*) from league_members where season = week_id(now() + interval '7 days') and league = 'bundesliga') = 18, 'settimana dopo';
+    assert (select count(*) from league_members where season = week_id(now() + interval '7 days')) = 78, 'le altre serie restano';
+  end if;
   assert not (select bool_or(bad_text(x)) from unnest(array['Dicke Chance','Der Ball schwankt','Marsch nach vorn','Hurra Leute','Kurz vor Schluss','Forza nazionale','Wir sind besser','Che fico questo gol','Scunthorpe']) x), 'frasi tedesche pulite';
   assert (select bool_and(bad_text(x)) from unnest(array['du Arschloch','Scheiße','SCHEISSE','H u r e n s o h n','fick dich','Wichser','verfickt','sch31ss','you dick','what a prick','you tosser']) x), 'parolacce tedesche';
   assert bad_text('sei un c.o.g.l.i.o.n.e') and bad_text('n3gro') and bad_text('che merda'), 'parolacce';

@@ -925,7 +925,16 @@ const TEAMS_B = [
 ];
 // Serie C 2026/27: the 20 biggest fan bases of the three groups
 const TEAMS_C = [["Bari","#f2f2f2","#c8102e"],["Casertana","#c8102e","#1c2f6b"],["Catania","#c8102e","#4aa3df"],["Cosenza","#c8102e","#1c2f6b"],["Crotone","#c8102e","#1c2f6b"],["Foggia","#c8102e","#111111"],["Lecco","#1c3f94","#6ec1e4"],["Livorno","#8b1a2e","#f2f2f2"],["Monopoli","#0a7a3b","#f2f2f2"],["Novara","#2a6fcf","#f2f2f2"],["Perugia","#c8102e","#f2f2f2"],["Pescara","#f2f2f2","#4aa3df"],["Potenza","#c8102e","#1c2f6b"],["Pro Vercelli","#f2f2f2","#111111"],["Ravenna","#f6c500","#c8102e"],["Reggiana","#7a1f2b","#f2f2f2"],["Salernitana","#6b1a2a","#f2f2f2"],["Spezia","#f2f2f2","#111111"],["Treviso","#f2f2f2","#6ec1e4"],["Union Brescia","#1f4fa3","#f2f2f2"]];
-const LEAGUE_TEAMS = { "serie-a": TEAMS_A, "serie-b": TEAMS_B, "serie-c": TEAMS_C };
+// Bundesliga 2026/27, in alphabetical order. Ready but CLOSED. To open it: 1) run supabase/021_bundesliga.sql, 2) set this to true, 3) python3 tools/make_team_pages.py and make_og_images.py
+const BUNDESLIGA = false;
+const TEAMS_DE = [
+  ["Augsburg","#f2f2f2","#c8102e"],["Bayern","#dc052d","#f2f2f2"],["Bremen","#1d9053","#f2f2f2"],["Dortmund","#fde100","#111111"],
+  ["Elversberg","#f2f2f2","#111111"],["Frankfurt","#111111","#d4202c"],["Freiburg","#c8102e","#111111"],["Gladbach","#f2f2f2","#0a9a4b"],
+  ["Hamburg","#f2f2f2","#0a5ca8"],["Hoffenheim","#1961b5","#f2f2f2"],["Köln","#f2f2f2","#e30613"],["Leipzig","#f2f2f2","#dd0741"],
+  ["Leverkusen","#e32221","#111111"],["Mainz","#c3141e","#f2f2f2"],["Paderborn","#0a5ca8","#111111"],["Schalke","#004d9d","#f2f2f2"],
+  ["Stuttgart","#f2f2f2","#e32219"],["Union Berlin","#d4011d","#ffd400"]
+];
+const LEAGUE_TEAMS = { "serie-a": TEAMS_A, "serie-b": TEAMS_B, "serie-c": TEAMS_C, ...(BUNDESLIGA && { bundesliga: TEAMS_DE }) };
 let LEAGUE = (() => { try { return JSON.parse(localStorage.getItem("pm.league")) || "serie-a"; } catch (e) { return "serie-a"; } })(); if (!LEAGUE_TEAMS[LEAGUE]) LEAGUE = "serie-a";
 const teamKey = (id = LEAGUE) => id === "serie-a" ? "cucchiaio.teamName" : "pm.team." + id;
 let TEAMS = LEAGUE_TEAMS[LEAGUE];
@@ -935,9 +944,9 @@ const store = {
 };
 // ---------- Promotions and relegations: every Monday the bottom 3 go down and the top 3 go up ----------
 // The server says in which division every team plays this week (leagues_now). The lists above are the starting line-up.
-const ALL_TEAMS = [...TEAMS_A, ...TEAMS_B, ...TEAMS_C], TEAM_BY = Object.fromEntries(ALL_TEAMS.map(t => [t[0], t]));
+const ALL_TEAMS = Object.values(LEAGUE_TEAMS).flat(), TEAM_BY = Object.fromEntries(ALL_TEAMS.map(t => [t[0], t]));
 const BASE_LEAGUE = {}; for (const [l, arr] of Object.entries(LEAGUE_TEAMS)) arr.forEach(t => BASE_LEAGUE[t[0]] = l);
-const LEAGUE_ORDER = ["serie-c", "serie-b", "serie-a"];
+const LEAGUE_ORDER = ["bundesliga", "serie-c", "serie-b", "serie-a"];   // the Bundesliga stands alone: nobody goes up or down
 let MEMBERS = store.get("pm.members", null);   // { season, map: { team: league }, moved: [[team, from, to]], next: [[team, from, to]] | null }
 const leagueOf = name => (MEMBERS && MEMBERS.map && MEMBERS.map[name]) || BASE_LEAGUE[name];
 const slotKey = l => l === "serie-a" ? "cucchiaio.teamName" : "pm.team." + l;
@@ -1228,7 +1237,8 @@ let W = 0, H = 0, DPR = 1;
 // Italian articles: "per la Lazio", "dell'Inter", "al Milan"
 const ART = { Atalanta: "l'", Fiorentina: "la", Inter: "l'", Juventus: "la", Lazio: "la", Roma: "la", Udinese: "l'",
   Arezzo: "l'", Ascoli: "l'", Avellino: "l'", Carrarese: "la", Cremonese: "la", Empoli: "l'", "Hellas Verona": "l'", "Juve Stabia": "la", Sampdoria: "la", "Virtus Entella": "la",
-  Casertana: "la", Salernitana: "la", Reggiana: "la", "Pro Vercelli": "la", "Union Brescia": "l'", Spezia: "lo" };
+  Casertana: "la", Salernitana: "la", Reggiana: "la", "Pro Vercelli": "la", "Union Brescia": "l'", Spezia: "lo",
+  Augsburg: "l'", Elversberg: "l'", Hamburg: "l'", Hoffenheim: "l'", Schalke: "lo", Stuttgart: "lo", "Union Berlin": "l'" };
 const PREP = { "": { il: "il ", lo: "lo ", la: "la ", "l'": "l'" }, per: { il: "per il ", lo: "per lo ", la: "per la ", "l'": "per l'" }, di: { il: "del ", lo: "dello ", la: "della ", "l'": "dell'" },
                a: { il: "al ", lo: "allo ", la: "alla ", "l'": "all'" }, da: { il: "dal ", lo: "dallo ", la: "dalla ", "l'": "dall'" }, su: { il: "sul ", lo: "sullo ", la: "sulla ", "l'": "sull'" } };
 function sq(name, prep = "", cap = false){ if (LANG !== "it") return name; const t = PREP[prep][ART[name] || "il"] + name; return cap ? t[0].toUpperCase() + t.slice(1) : t; }
@@ -1483,6 +1493,17 @@ Object.assign(KIT, {
   Sampdoria: ["hoop","#1f4fa3","#f2f2f2","#f2f2f2","#1f4fa3"], "Südtirol": ["plain","#c8102e","#f2f2f2","#f2f2f2","#c8102e"],
   Vicenza: ["stripes","#f2f2f2","#c8102e","#f2f2f2","#f2f2f2"], "Virtus Entella": ["plain","#6ec1e4","#f2f2f2","#f2f2f2","#6ec1e4"],
   "Bari": ["plain","#f2f2f2","#c8102e","#f2f2f2","#f2f2f2"], "Casertana": ["plain","#c8102e","#1c2f6b","#1c2f6b","#c8102e"], "Catania": ["stripes","#c8102e","#4aa3df","#1c2f6b","#1c2f6b"], "Cosenza": ["halves","#c8102e","#1c2f6b","#1c2f6b","#c8102e"], "Crotone": ["stripes","#c8102e","#1c2f6b","#f2f2f2","#c8102e"], "Foggia": ["stripes","#c8102e","#111111","#111111","#111111"], "Lecco": ["stripes","#1c3f94","#6ec1e4","#1c3f94","#1c3f94"], "Livorno": ["plain","#8b1a2e","#f2f2f2","#f2f2f2","#8b1a2e"], "Monopoli": ["plain","#0a7a3b","#f2f2f2","#f2f2f2","#0a7a3b"], "Novara": ["plain","#2a6fcf","#f2f2f2","#f2f2f2","#2a6fcf"], "Perugia": ["plain","#c8102e","#f2f2f2","#f2f2f2","#c8102e"], "Pescara": ["stripes","#f2f2f2","#4aa3df","#f2f2f2","#f2f2f2"], "Potenza": ["hoop","#c8102e","#1c2f6b","#1c2f6b","#c8102e"], "Pro Vercelli": ["plain","#f2f2f2","#111111","#111111","#f2f2f2"], "Ravenna": ["stripes","#f6c500","#c8102e","#c8102e","#c8102e"], "Salernitana": ["plain","#6b1a2a","#f2f2f2","#111111","#6b1a2a"], "Reggiana": ["plain","#7a1f2b","#f2f2f2","#f2f2f2","#7a1f2b"], "Spezia": ["plain","#f2f2f2","#111111","#111111","#111111"], "Treviso": ["hoop","#f2f2f2","#6ec1e4","#f2f2f2","#f2f2f2"], "Union Brescia": ["plain","#1f4fa3","#f2f2f2","#f2f2f2","#1f4fa3"]
+});
+Object.assign(KIT, {
+  "Augsburg": ["plain","#f2f2f2","#c8102e","#0a7a3b","#f2f2f2"], "Bayern": ["plain","#dc052d","#f2f2f2","#dc052d","#dc052d"],
+  "Bremen": ["plain","#1d9053","#f2f2f2","#f2f2f2","#1d9053"], "Dortmund": ["plain","#fde100","#111111","#111111","#fde100"],
+  "Elversberg": ["stripes","#f2f2f2","#111111","#f2f2f2","#111111"], "Frankfurt": ["stripes","#111111","#d4202c","#111111","#111111"],
+  "Freiburg": ["plain","#c8102e","#111111","#111111","#c8102e"], "Gladbach": ["plain","#f2f2f2","#0a9a4b","#f2f2f2","#f2f2f2"],
+  "Hamburg": ["plain","#f2f2f2","#0a5ca8","#d4202c","#0a5ca8"], "Hoffenheim": ["plain","#1961b5","#f2f2f2","#1961b5","#1961b5"],
+  "Köln": ["plain","#f2f2f2","#e30613","#f2f2f2","#e30613"], "Leipzig": ["plain","#f2f2f2","#dd0741","#dd0741","#f2f2f2"],
+  "Leverkusen": ["stripes","#e32221","#111111","#111111","#e32221"], "Mainz": ["plain","#c3141e","#f2f2f2","#f2f2f2","#f2f2f2"],
+  "Paderborn": ["stripes","#0a5ca8","#111111","#111111","#0a5ca8"], "Schalke": ["plain","#004d9d","#f2f2f2","#f2f2f2","#004d9d"],
+  "Stuttgart": ["hoop","#f2f2f2","#e32219","#f2f2f2","#f2f2f2"], "Union Berlin": ["plain","#d4011d","#ffd400","#d4011d","#d4011d"]
 });
 const CONTACT = "info.perlamaglia@gmail.com";   // the contact e-mail shown in Options and in the privacy pages
 const KEEPER_KIT = ["plain","#ff8a1f","#14161a","#14161a","#ff8a1f"];
@@ -2129,8 +2150,8 @@ function renderRanks(){
     }
     const st = box.querySelector(".rstatus"); st.textContent = seasonLabel(sid) + " · "; const cd = document.createElement("span"); cd.className = "cd"; cd.textContent = seasonLeft(); st.appendChild(cd);
     if (list.classList.contains("paged")) { const m = document.createElement("span"); m.className = "rmore"; m.textContent = " · " + tr("scorri ↓ per gli altri {n}", { n: Math.min(100, list.querySelectorAll(".rrow").length) - 20 }); st.appendChild(m); }
-    if (tab === "teams") { const q = document.createElement("button"); q.type = "button"; q.className = "zq"; q.textContent = "?"; q.setAttribute("aria-label", tr("Promozioni e retrocessioni")); q.onclick = openRules; st.appendChild(q); }
-    if (tab === "teams" && sid === seasonId() && MEMBERS && MEMBERS.swaps && MEMBERS.season === isoWeekNow()) { const zl = document.createElement("span"); zl.className = "zleg";
+    if (tab === "teams" && LEAGUE !== "bundesliga") { const q = document.createElement("button"); q.type = "button"; q.className = "zq"; q.textContent = "?"; q.setAttribute("aria-label", tr("Promozioni e retrocessioni")); q.onclick = openRules; st.appendChild(q); }
+    if (tab === "teams" && LEAGUE !== "bundesliga" && sid === seasonId() && MEMBERS && MEMBERS.swaps && MEMBERS.season === isoWeekNow()) { const zl = document.createElement("span"); zl.className = "zleg";
       const dn = swapsDown();
       zl.innerHTML = (LEAGUE !== "serie-a" ? `<i class="zu"></i>${tr("salgono le prime 3 che fanno punti")} ` : "")
         + (LEAGUE !== "serie-c" ? `<i class="zd"></i>${dn ? tr(dn === 1 ? "scende l'ultima" : "scendono le ultime {n}", { n: dn }) : tr("per ora non scende nessuno")}` : ""); st.appendChild(zl); }
@@ -2342,10 +2363,15 @@ function teamIcon(name, size = 18, scudo = false){
   const t = TEAM_BY[name]; if (!t) return '<span class="mj"></span>';
   return '<span class="mj">' + jerseySVG(KIT[t[0]] || ["plain", t[1], t[2]], size, scudo) + "</span>";
 }
+// the colours inside the champion's shield: the flag of the country
+function scudoBars(){
+  const [a, b, c] = LEAGUE === "bundesliga" ? ["#111", "#dd1f26", "#ffce00"] : ["#169b45", "#fff", "#d72a36"];
+  return `<rect x="10.6" y="5" width=".95" height="4.5" fill="${a}"/><rect x="11.55" y="5" width=".9" height="4.5" fill="${b}"/><rect x="12.45" y="5" width=".95" height="4.5" fill="${c}"/>`;
+}
 // the tricolour shield on its own, next to the champion's name
 function scudoBadge(){
   const id = "sb" + (jid++), sh = "M10.65 5.25H13.35V7.15Q13.35 8.55 12 9.25Q10.65 8.55 10.65 7.15Z";
-  return `<svg class="scb" width="12" height="16" viewBox="10.45 5.05 3.1 4.4" aria-label="campione"><defs><clipPath id="${id}"><path d="${sh}"/></clipPath></defs><g clip-path="url(#${id})"><rect x="10.6" y="5" width=".95" height="4.5" fill="#169b45"/><rect x="11.55" y="5" width=".9" height="4.5" fill="#fff"/><rect x="12.45" y="5" width=".95" height="4.5" fill="#d72a36"/></g><path d="${sh}" fill="none" stroke="#d8b24a" stroke-width=".22"/></svg>`;
+  return `<svg class="scb" width="12" height="16" viewBox="10.45 5.05 3.1 4.4" aria-label="campione"><defs><clipPath id="${id}"><path d="${sh}"/></clipPath></defs><g clip-path="url(#${id})">${scudoBars()}</g><path d="${sh}" fill="none" stroke="#d8b24a" stroke-width=".22"/></svg>`;
 }
 function leagueName(id = LEAGUE){ for (const n of NATIONS) for (const d of n.divs) if (d[0] === id) return d[1]; return ""; }
 function countUp(el, to, prefix = "", delay = 0, sound = false){
@@ -2387,7 +2413,7 @@ let jid = 0;
 function scudoSVG(id){
   // small shield centred on the chest, just under the collar, like on a real champion's shirt
   const sh = "M10.65 5.25H13.35V7.15Q13.35 8.55 12 9.25Q10.65 8.55 10.65 7.15Z";
-  return `<defs><clipPath id="${id}s"><path d="${sh}"/></clipPath></defs><path d="${sh}" fill="rgba(0,0,0,.35)" transform="translate(.18 .22)"/><g clip-path="url(#${id}s)"><rect x="10.6" y="5" width=".95" height="4.5" fill="#169b45"/><rect x="11.55" y="5" width=".9" height="4.5" fill="#fff"/><rect x="12.45" y="5" width=".95" height="4.5" fill="#d72a36"/></g><path d="${sh}" fill="none" stroke="#d8b24a" stroke-width=".32"/>`;
+  return `<defs><clipPath id="${id}s"><path d="${sh}"/></clipPath></defs><path d="${sh}" fill="rgba(0,0,0,.35)" transform="translate(.18 .22)"/><g clip-path="url(#${id}s)">${scudoBars()}</g><path d="${sh}" fill="none" stroke="#d8b24a" stroke-width=".32"/>`;
 }
 function jerseySVG(k, size = 22, scudo = false){
   const id = "jc" + (jid++), path = "M7 3L10 2Q12 4.2 14 2L17 3L21.5 7L18.5 10.2L17 9V21.5H7V9L5.5 10.2L2.5 7Z";
@@ -2522,7 +2548,7 @@ const NATIONS = [
   { nat: "Italia", flag: "f-it", divs: [["serie-a", "Serie A", true], ["serie-b", "Serie B", true], ["serie-c", "Serie C", true]] },
   { nat: "Inghilterra", flag: "f-en", divs: [["premier", "Premier League", false], ["championship", "Championship", false]] },
   { nat: "Spagna", flag: "f-es", divs: [["laliga", "LaLiga", false], ["segunda", "Segunda", false]] },
-  { nat: "Germania", flag: "f-de", divs: [["bundesliga", "Bundesliga", false], ["bundesliga2", "2. Bundesliga", false]] },
+  { nat: "Germania", flag: "f-de", divs: [["bundesliga", "Bundesliga", BUNDESLIGA], ["bundesliga2", "2. Bundesliga", false]] },
   { nat: "Francia", flag: "f-fr", divs: [["ligue1", "Ligue 1", false], ["ligue2", "Ligue 2", false]] }
 ];
 function renderLeagues(){
