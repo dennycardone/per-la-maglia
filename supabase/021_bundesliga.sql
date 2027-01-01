@@ -1,5 +1,5 @@
 -- Per la Maglia · 021 · Bundesliga e 2. Bundesliga
--- NON ANCORA ESEGUITO: i campionati tedeschi sono pronti ma chiusi. Eseguirlo solo quando si aprono, PRIMA di mettere BUNDESLIGA = true in index.html.
+-- Eseguito il 1 gennaio 2027, prima di aprire i campionati tedeschi nel gioco (BUNDESLIGA = true in index.html).
 -- Tra Bundesliga e 2. Bundesliga si sale e si scende con le stesse regole delle serie italiane. Le settimane dopo le copiano da sé (lt_ensure).
 begin;
 create or replace function public.league_teams(l text) returns text[]

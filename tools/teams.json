@@ -418,5 +418,293 @@
 "c1": "#1f4fa3",
 "c2": "#f2f2f2",
 "the": "L'Union Brescia"
+},
+{
+"name": "Augsburg",
+"slug": "augsburg",
+"c1": "#f2f2f2",
+"c2": "#c8102e",
+"the": "Augsburg",
+"de": true
+},
+{
+"name": "Bayern",
+"slug": "bayern",
+"c1": "#dc052d",
+"c2": "#f2f2f2",
+"the": "Bayern",
+"de": true
+},
+{
+"name": "Bremen",
+"slug": "bremen",
+"c1": "#1d9053",
+"c2": "#f2f2f2",
+"the": "Bremen",
+"de": true
+},
+{
+"name": "Dortmund",
+"slug": "dortmund",
+"c1": "#fde100",
+"c2": "#111111",
+"the": "Dortmund",
+"de": true
+},
+{
+"name": "Elversberg",
+"slug": "elversberg",
+"c1": "#f2f2f2",
+"c2": "#111111",
+"the": "Elversberg",
+"de": true
+},
+{
+"name": "Frankfurt",
+"slug": "frankfurt",
+"c1": "#111111",
+"c2": "#d4202c",
+"the": "Frankfurt",
+"de": true
+},
+{
+"name": "Freiburg",
+"slug": "freiburg",
+"c1": "#c8102e",
+"c2": "#111111",
+"the": "Freiburg",
+"de": true
+},
+{
+"name": "Gladbach",
+"slug": "gladbach",
+"c1": "#f2f2f2",
+"c2": "#0a9a4b",
+"the": "Gladbach",
+"de": true
+},
+{
+"name": "Hamburg",
+"slug": "hamburg",
+"c1": "#f2f2f2",
+"c2": "#0a5ca8",
+"the": "Hamburg",
+"de": true
+},
+{
+"name": "Hoffenheim",
+"slug": "hoffenheim",
+"c1": "#1961b5",
+"c2": "#f2f2f2",
+"the": "Hoffenheim",
+"de": true
+},
+{
+"name": "Köln",
+"slug": "koln",
+"c1": "#f2f2f2",
+"c2": "#e30613",
+"the": "Köln",
+"de": true
+},
+{
+"name": "Leipzig",
+"slug": "leipzig",
+"c1": "#f2f2f2",
+"c2": "#dd0741",
+"the": "Leipzig",
+"de": true
+},
+{
+"name": "Leverkusen",
+"slug": "leverkusen",
+"c1": "#e32221",
+"c2": "#111111",
+"the": "Leverkusen",
+"de": true
+},
+{
+"name": "Mainz",
+"slug": "mainz",
+"c1": "#c3141e",
+"c2": "#f2f2f2",
+"the": "Mainz",
+"de": true
+},
+{
+"name": "Paderborn",
+"slug": "paderborn",
+"c1": "#0a5ca8",
+"c2": "#111111",
+"the": "Paderborn",
+"de": true
+},
+{
+"name": "Schalke",
+"slug": "schalke",
+"c1": "#004d9d",
+"c2": "#f2f2f2",
+"the": "Schalke",
+"de": true
+},
+{
+"name": "Stuttgart",
+"slug": "stuttgart",
+"c1": "#f2f2f2",
+"c2": "#e32219",
+"the": "Stuttgart",
+"de": true
+},
+{
+"name": "Union Berlin",
+"slug": "union-berlin",
+"c1": "#d4011d",
+"c2": "#ffd400",
+"the": "Union Berlin",
+"de": true
+},
+{
+"name": "Bielefeld",
+"slug": "bielefeld",
+"c1": "#1a5aa8",
+"c2": "#111111",
+"the": "Bielefeld",
+"de": true
+},
+{
+"name": "Bochum",
+"slug": "bochum",
+"c1": "#005baa",
+"c2": "#f2f2f2",
+"the": "Bochum",
+"de": true
+},
+{
+"name": "Braunschweig",
+"slug": "braunschweig",
+"c1": "#ffdd00",
+"c2": "#1d4f9e",
+"the": "Braunschweig",
+"de": true
+},
+{
+"name": "Cottbus",
+"slug": "cottbus",
+"c1": "#d81e05",
+"c2": "#f2f2f2",
+"the": "Cottbus",
+"de": true
+},
+{
+"name": "Darmstadt",
+"slug": "darmstadt",
+"c1": "#004e9e",
+"c2": "#f2f2f2",
+"the": "Darmstadt",
+"de": true
+},
+{
+"name": "Dresden",
+"slug": "dresden",
+"c1": "#fdd900",
+"c2": "#8c1d2f",
+"the": "Dresden",
+"de": true
+},
+{
+"name": "Fürth",
+"slug": "furth",
+"c1": "#f2f2f2",
+"c2": "#1b8a3e",
+"the": "Fürth",
+"de": true
+},
+{
+"name": "Hannover",
+"slug": "hannover",
+"c1": "#c4161c",
+"c2": "#0a7a3b",
+"the": "Hannover",
+"de": true
+},
+{
+"name": "Heidenheim",
+"slug": "heidenheim",
+"c1": "#e2001a",
+"c2": "#1b3d8f",
+"the": "Heidenheim",
+"de": true
+},
+{
+"name": "Hertha",
+"slug": "hertha",
+"c1": "#005ca9",
+"c2": "#f2f2f2",
+"the": "Hertha",
+"de": true
+},
+{
+"name": "Kaiserslautern",
+"slug": "kaiserslautern",
+"c1": "#a5001c",
+"c2": "#f2f2f2",
+"the": "Kaiserslautern",
+"de": true
+},
+{
+"name": "Karlsruhe",
+"slug": "karlsruhe",
+"c1": "#0f5cb5",
+"c2": "#f2f2f2",
+"the": "Karlsruhe",
+"de": true
+},
+{
+"name": "Kiel",
+"slug": "kiel",
+"c1": "#1c63b7",
+"c2": "#d4202c",
+"the": "Kiel",
+"de": true
+},
+{
+"name": "Magdeburg",
+"slug": "magdeburg",
+"c1": "#1e7bc4",
+"c2": "#f2f2f2",
+"the": "Magdeburg",
+"de": true
+},
+{
+"name": "Nürnberg",
+"slug": "nurnberg",
+"c1": "#8c1c2e",
+"c2": "#f2f2f2",
+"the": "Nürnberg",
+"de": true
+},
+{
+"name": "Osnabrück",
+"slug": "osnabruck",
+"c1": "#5a2d82",
+"c2": "#f2f2f2",
+"the": "Osnabrück",
+"de": true
+},
+{
+"name": "St. Pauli",
+"slug": "st-pauli",
+"c1": "#5b3a29",
+"c2": "#f2f2f2",
+"the": "St. Pauli",
+"de": true
+},
+{
+"name": "Wolfsburg",
+"slug": "wolfsburg",
+"c1": "#65b32e",
+"c2": "#f2f2f2",
+"the": "Wolfsburg",
+"de": true
 }
 ]

@@ -11,7 +11,7 @@ async function open(o = {}, device = "Pixel 7 landscape", lang = "it") {
       const f = path.join(root, u.pathname === "/" ? "index.html" : decodeURIComponent(u.pathname)); if (!fs.existsSync(f)) return r.fulfill({ status: 404, body: "" });
       if (u.pathname !== "/") return r.fulfill({ path: f });
       const h = fs.readFileSync(f, "utf8"); assert(h.includes(END), "aggancio della prova non trovato in index.html");
-      return r.fulfill({ contentType: "text/html", body: (o.bl ? h.replace("const BUNDESLIGA = false", "const BUNDESLIGA = true") : h).replace(END, END.replace("})();", "window.__g = s => eval(s);\n})();")) });
+      return r.fulfill({ contentType: "text/html", body: h.replace(END, END.replace("})();", "window.__g = s => eval(s);\n})();")) });
     }
     if (!u.hostname.includes("supabase")) return r.abort();
     const k = u.pathname.replace(/.*\/(rest|auth)\/v1\//, ""), lg = (u.searchParams.get("league") || "").slice(3); st.hits.push(k + " " + lg);
@@ -67,12 +67,11 @@ const tests = {
     for (const l of ["en", "de"]) assert.deepEqual(await t.g(`${JSON.stringify(all)}.filter(x => !I18N.${l}[x] && !(x === "{n} {t}"))`), [], l);
     assert.deepEqual(await t.g("Object.keys(I18N.en).filter(k => !I18N.de[k])"), []); assert.deepEqual(await t.g("Object.keys(I18N.de).filter(k => String(k.match(/{\\w+}/g)?.sort()) !== String(I18N.de[k].match(/{\\w+}/g)?.sort()))"), [], "segnaposto"); await t.close(); },
   "alla prima visita si sceglie la lingua, partendo dall'italiano": async () => { const t = await open({ fresh: true }, "iPhone SE landscape", "de"); await t.wait(700); assert.equal(await t.g("LANG"), "it"); assert.equal(await t.g('$("langCard").hidden || $("howVeil").hidden'), false);
-    await t.p.click('#langSeg [lang="de"]'); assert.equal(await t.p.textContent("#langOk"), "Weiter"); await t.p.click("#langOk"); assert.equal(await t.g('$("langCard").hidden && !$("howCard").hidden'), true); await t.p.reload(); await t.wait(1500); assert.equal(await t.g("LANG"), "de"); await t.close();
+    await t.p.click('#langSeg [lang="de"]'); assert.equal(await t.p.textContent("#langOk"), "Weiter"); await t.p.click("#langOk"); assert.equal(await t.g('$("langCard").hidden && !$("howCard").hidden'), true); await t.p.reload(); await t.wait(1500); assert.equal(await t.g("LANG + LEAGUE + teamChosen"), "debundesligafalse", "chi sceglie il tedesco parte dalla Bundesliga"); await t.close();
     const v = await open({}, "Pixel 7 landscape", "en"); assert.equal(await v.g("LANG"), "en", "chi giocava già in inglese resta in inglese"); assert.equal(await v.g('$("howVeil").hidden'), true); await v.close(); },
-  "Bundesliga pronta ma chiusa": async () => { const t = await open(); assert.equal(await t.g("BUNDESLIGA"), false); assert.equal(await t.g("ALL_TEAMS.length + Object.keys(LEAGUE_TEAMS).length"), 63);
-    assert.equal(await t.g('[...$("compList").querySelectorAll("button")].find(b => b.textContent.startsWith("Bundesliga")).disabled'), true); await t.p.goto("https://game.test/?team=Bayern"); await t.wait(900); assert.equal(await t.g("LEAGUE + TEAMS[teamIdx][0]"), "serie-aLazio"); await t.close(); },
+  "un link con una squadra tedesca apre il suo campionato": async () => { const t = await open({ fresh: true }, "Pixel 7 landscape", "de"); await t.p.goto("https://game.test/?team=" + encodeURIComponent("St. Pauli")); await t.wait(900); assert.equal(await t.g("LEAGUE + TEAMS[teamIdx][0]"), "bundesliga2St. Pauli"); await t.close(); },
   "Bundesliga aperta: squadre, partita, promozioni": async () => {
-    const t = await open({ bl: true }, "iPhone SE landscape", "de"), src = fs.readFileSync(path.join(root, "supabase/021_bundesliga.sql"), "utf8"), sql = l => src.match(new RegExp(`'${l}' then array\\[(.*)\\]`))[1].split(",").map(x => x.slice(1, -1));
+    const t = await open({}, "iPhone SE landscape", "de"), src = fs.readFileSync(path.join(root, "supabase/021_bundesliga.sql"), "utf8"), sql = l => src.match(new RegExp(`'${l}' then array\\[(.*)\\]`))[1].split(",").map(x => x.slice(1, -1));
     assert.deepEqual(await t.g("TEAMS_DE.map(x => x[0])"), sql("bundesliga"), "elenco diverso dal server"); assert.deepEqual(await t.g("TEAMS_DE2.map(x => x[0])"), sql("bundesliga2")); assert.deepEqual(await t.g("[...TEAMS_DE, ...TEAMS_DE2].filter(x => !KIT[x[0]])"), []); assert.equal(await t.g("new Set(ALL_TEAMS.map(x => x[0])).size"), 96);
     await t.g('setLeague("bundesliga")'); assert.equal(await t.g("TEAMS.length"), 18); await t.g('$("team-" + TEAMS.findIndex(x => x[0] === "Köln")).click()'); await t.g(GAME.replace("Lazio", "Köln")); await t.wait(500);
     assert.deepEqual([t.st.sent[0].p_league, t.st.sent[0].p_team], ["bundesliga", "Köln"]);
