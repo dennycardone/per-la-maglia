@@ -6,7 +6,7 @@ root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src = open(os.path.join(root, "index.html"), encoding="utf-8").read()
 teams = []
 DE = "const BUNDESLIGA = true" in src   # the German teams get their pages (in German) only when the Bundesliga is open
-for name in ("TEAMS_A", "TEAMS_B", "TEAMS_C") + (("TEAMS_DE",) if DE else ()):
+for name in ("TEAMS_A", "TEAMS_B", "TEAMS_C") + (("TEAMS_DE", "TEAMS_DE2") if DE else ()):
     if name == "TEAMS_DE": first_de = len(teams)
     block = re.search(r"const " + name + r" = \[(.*?)\];", src, re.S).group(1)
     teams += re.findall(r'\["([^"]+)","(#[0-9a-f]{6})","(#[0-9a-f]{6})"\]', block)

@@ -200,6 +200,7 @@ h1{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(56px,16vw
 .rrow i{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
 .rrow .who{display:flex;align-items:center;min-width:0;overflow:hidden;white-space:nowrap}
 .rrow .who .nm{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.rrow .who .nm.long{font-family:var(--label);font-weight:600;letter-spacing:-.01em}
 .rrow .who>:not(.nm){flex:none}
 .rrow .who>small{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .rrow .who small{margin-left:6px;color:var(--mute);font-size:13px;font-weight:500}
@@ -925,7 +926,7 @@ const TEAMS_B = [
 ];
 // Serie C 2026/27: the 20 biggest fan bases of the three groups
 const TEAMS_C = [["Bari","#f2f2f2","#c8102e"],["Casertana","#c8102e","#1c2f6b"],["Catania","#c8102e","#4aa3df"],["Cosenza","#c8102e","#1c2f6b"],["Crotone","#c8102e","#1c2f6b"],["Foggia","#c8102e","#111111"],["Lecco","#1c3f94","#6ec1e4"],["Livorno","#8b1a2e","#f2f2f2"],["Monopoli","#0a7a3b","#f2f2f2"],["Novara","#2a6fcf","#f2f2f2"],["Perugia","#c8102e","#f2f2f2"],["Pescara","#f2f2f2","#4aa3df"],["Potenza","#c8102e","#1c2f6b"],["Pro Vercelli","#f2f2f2","#111111"],["Ravenna","#f6c500","#c8102e"],["Reggiana","#7a1f2b","#f2f2f2"],["Salernitana","#6b1a2a","#f2f2f2"],["Spezia","#f2f2f2","#111111"],["Treviso","#f2f2f2","#6ec1e4"],["Union Brescia","#1f4fa3","#f2f2f2"]];
-// Bundesliga 2026/27, in alphabetical order. Ready but CLOSED. To open it: 1) run supabase/021_bundesliga.sql, 2) set this to true, 3) python3 tools/make_team_pages.py and make_og_images.py
+// Bundesliga and 2. Bundesliga 2026/27, in alphabetical order. Ready but CLOSED. To open it: 1) run supabase/021_bundesliga.sql, 2) set this to true, 3) python3 tools/make_team_pages.py and make_og_images.py
 const BUNDESLIGA = false;
 const TEAMS_DE = [
   ["Augsburg","#f2f2f2","#c8102e"],["Bayern","#dc052d","#f2f2f2"],["Bremen","#1d9053","#f2f2f2"],["Dortmund","#fde100","#111111"],
@@ -934,7 +935,14 @@ const TEAMS_DE = [
   ["Leverkusen","#e32221","#111111"],["Mainz","#c3141e","#f2f2f2"],["Paderborn","#0a5ca8","#111111"],["Schalke","#004d9d","#f2f2f2"],
   ["Stuttgart","#f2f2f2","#e32219"],["Union Berlin","#d4011d","#ffd400"]
 ];
-const LEAGUE_TEAMS = { "serie-a": TEAMS_A, "serie-b": TEAMS_B, "serie-c": TEAMS_C, ...(BUNDESLIGA && { bundesliga: TEAMS_DE }) };
+const TEAMS_DE2 = [
+  ["Bielefeld","#1a5aa8","#111111"],["Bochum","#005baa","#f2f2f2"],["Braunschweig","#ffdd00","#1d4f9e"],["Cottbus","#d81e05","#f2f2f2"],
+  ["Darmstadt","#004e9e","#f2f2f2"],["Dresden","#fdd900","#8c1d2f"],["Fürth","#f2f2f2","#1b8a3e"],["Hannover","#c4161c","#0a7a3b"],
+  ["Heidenheim","#e2001a","#1b3d8f"],["Hertha","#005ca9","#f2f2f2"],["Kaiserslautern","#a5001c","#f2f2f2"],["Karlsruhe","#0f5cb5","#f2f2f2"],
+  ["Kiel","#1c63b7","#d4202c"],["Magdeburg","#1e7bc4","#f2f2f2"],["Nürnberg","#8c1c2e","#f2f2f2"],["Osnabrück","#5a2d82","#f2f2f2"],
+  ["St. Pauli","#5b3a29","#f2f2f2"],["Wolfsburg","#65b32e","#f2f2f2"]
+];
+const LEAGUE_TEAMS = { "serie-a": TEAMS_A, "serie-b": TEAMS_B, "serie-c": TEAMS_C, ...(BUNDESLIGA && { bundesliga: TEAMS_DE, bundesliga2: TEAMS_DE2 }) };
 let LEAGUE = (() => { try { return JSON.parse(localStorage.getItem("pm.league")) || "serie-a"; } catch (e) { return "serie-a"; } })(); if (!LEAGUE_TEAMS[LEAGUE]) LEAGUE = "serie-a";
 const teamKey = (id = LEAGUE) => id === "serie-a" ? "cucchiaio.teamName" : "pm.team." + id;
 let TEAMS = LEAGUE_TEAMS[LEAGUE];
@@ -946,7 +954,7 @@ const store = {
 // The server says in which division every team plays this week (leagues_now). The lists above are the starting line-up.
 const ALL_TEAMS = Object.values(LEAGUE_TEAMS).flat(), TEAM_BY = Object.fromEntries(ALL_TEAMS.map(t => [t[0], t]));
 const BASE_LEAGUE = {}; for (const [l, arr] of Object.entries(LEAGUE_TEAMS)) arr.forEach(t => BASE_LEAGUE[t[0]] = l);
-const LEAGUE_ORDER = ["bundesliga", "serie-c", "serie-b", "serie-a"];   // the Bundesliga stands alone: nobody goes up or down
+const LEAGUE_ORDER = ["bundesliga2", "bundesliga", "serie-c", "serie-b", "serie-a"];   // from the lowest up, one country after the other
 let MEMBERS = store.get("pm.members", null);   // { season, map: { team: league }, moved: [[team, from, to]], next: [[team, from, to]] | null }
 const leagueOf = name => (MEMBERS && MEMBERS.map && MEMBERS.map[name]) || BASE_LEAGUE[name];
 const slotKey = l => l === "serie-a" ? "cucchiaio.teamName" : "pm.team." + l;
@@ -1067,7 +1075,7 @@ I18N.en = {
   "Ogni lunedì salgono di serie le prime 3 che hanno fatto punti e ne scendono altrettante: la tua squadra la segui ovunque": "Every Monday the top 3 that scored go up a division and as many go down: you follow your team wherever it goes",
   "In campo!": "Let's play!", "Promozioni e retrocessioni": "Promotion and relegation",
   "Quando:": "When:", "la settimana si chiude il venerdì alle 20. Il sabato mattina escono i verdetti e il lunedì le squadre iniziano nella nuova serie.": "the week closes on Friday at 8 pm. The verdicts come out on Saturday morning and on Monday the teams start in their new division.",
-  "Chi sale:": "Who goes up:", "le prime 3 della serie inferiore. Sale solo chi ha fatto punti: se in Serie C solo una squadra ha punti, sale solo quella.": "the top 3 of the lower division. Only teams with points go up: if in Serie C only one team has points, only that one goes up.",
+  "Chi sale:": "Who goes up:", "le prime 3 della serie inferiore. Sale solo chi ha fatto punti: se nella serie inferiore solo una squadra ha punti, sale solo quella.": "the top 3 of the lower division. Only teams with points go up: if only one team of the lower division has points, only that one goes up.",
   "Chi scende:": "Who goes down:", "tante squadre quante ne salgono, partendo dall'ultima della serie superiore.": "as many teams as go up, starting from the bottom of the higher division.",
   "A parità di punti": "On equal points", "contano i punti storici della squadra.": "the team's all-time points decide.",
   "Le barre verdi e rosse a sinistra indicano chi, in questo momento, salirebbe o scenderebbe. Le frecce accanto al nome della squadra indicano le posizioni guadagnate o perse dall'ultima volta che hai aperto la classifica.": "The green and red bars on the left show who would go up or down right now. The arrows next to the team name show the places gained or lost since you last opened the table.",
@@ -1169,7 +1177,7 @@ I18N.de = {
   "Ogni lunedì salgono di serie le prime 3 che hanno fatto punti e ne scendono altrettante: la tua squadra la segui ovunque": "Jeden Montag steigen die besten 3 Teams mit Punkten auf und ebenso viele ab: Du folgst deinem Team überallhin",
   "In campo!": "Los geht's!", "Promozioni e retrocessioni": "Auf- und Abstieg",
   "Quando:": "Wann:", "la settimana si chiude il venerdì alle 20. Il sabato mattina escono i verdetti e il lunedì le squadre iniziano nella nuova serie.": "Die Woche endet am Freitag um 20 Uhr. Am Samstagmorgen stehen die Entscheidungen fest, und am Montag starten die Teams in der neuen Liga.",
-  "Chi sale:": "Wer steigt auf:", "le prime 3 della serie inferiore. Sale solo chi ha fatto punti: se in Serie C solo una squadra ha punti, sale solo quella.": "die besten 3 der unteren Liga. Nur Teams mit Punkten steigen auf: Hat in der Serie C nur ein Team Punkte, steigt nur dieses auf.",
+  "Chi sale:": "Wer steigt auf:", "le prime 3 della serie inferiore. Sale solo chi ha fatto punti: se nella serie inferiore solo una squadra ha punti, sale solo quella.": "die besten 3 der unteren Liga. Nur Teams mit Punkten steigen auf: Hat in der unteren Liga nur ein Team Punkte, steigt nur dieses auf.",
   "Chi scende:": "Wer steigt ab:", "tante squadre quante ne salgono, partendo dall'ultima della serie superiore.": "so viele Teams, wie aufsteigen, von unten in der höheren Liga gezählt.",
   "A parità di punti": "Bei Punktgleichheit", "contano i punti storici della squadra.": "zählen alle bisherigen Punkte des Teams.",
   "Le barre verdi e rosse a sinistra indicano chi, in questo momento, salirebbe o scenderebbe. Le frecce accanto al nome della squadra indicano le posizioni guadagnate o perse dall'ultima volta che hai aperto la classifica.": "Die grünen und roten Balken links zeigen, wer im Moment auf- oder absteigen würde. Die Pfeile neben dem Teamnamen zeigen die gewonnenen oder verlorenen Plätze, seit du die Tabelle zuletzt geöffnet hast.",
@@ -1238,7 +1246,8 @@ let W = 0, H = 0, DPR = 1;
 const ART = { Atalanta: "l'", Fiorentina: "la", Inter: "l'", Juventus: "la", Lazio: "la", Roma: "la", Udinese: "l'",
   Arezzo: "l'", Ascoli: "l'", Avellino: "l'", Carrarese: "la", Cremonese: "la", Empoli: "l'", "Hellas Verona": "l'", "Juve Stabia": "la", Sampdoria: "la", "Virtus Entella": "la",
   Casertana: "la", Salernitana: "la", Reggiana: "la", "Pro Vercelli": "la", "Union Brescia": "l'", Spezia: "lo",
-  Augsburg: "l'", Elversberg: "l'", Hamburg: "l'", Hoffenheim: "l'", Schalke: "lo", Stuttgart: "lo", "Union Berlin": "l'" };
+  Augsburg: "l'", Elversberg: "l'", Hamburg: "l'", Hoffenheim: "l'", Schalke: "lo", Stuttgart: "lo", "Union Berlin": "l'",
+  Hannover: "l'", Heidenheim: "l'", Hertha: "l'", "Osnabrück": "l'" };
 const PREP = { "": { il: "il ", lo: "lo ", la: "la ", "l'": "l'" }, per: { il: "per il ", lo: "per lo ", la: "per la ", "l'": "per l'" }, di: { il: "del ", lo: "dello ", la: "della ", "l'": "dell'" },
                a: { il: "al ", lo: "allo ", la: "alla ", "l'": "all'" }, da: { il: "dal ", lo: "dallo ", la: "dalla ", "l'": "dall'" }, su: { il: "sul ", lo: "sullo ", la: "sulla ", "l'": "sull'" } };
 function sq(name, prep = "", cap = false){ if (LANG !== "it") return name; const t = PREP[prep][ART[name] || "il"] + name; return cap ? t[0].toUpperCase() + t.slice(1) : t; }
@@ -1504,6 +1513,17 @@ Object.assign(KIT, {
   "Leverkusen": ["stripes","#e32221","#111111","#111111","#e32221"], "Mainz": ["plain","#c3141e","#f2f2f2","#f2f2f2","#f2f2f2"],
   "Paderborn": ["stripes","#0a5ca8","#111111","#111111","#0a5ca8"], "Schalke": ["plain","#004d9d","#f2f2f2","#f2f2f2","#004d9d"],
   "Stuttgart": ["hoop","#f2f2f2","#e32219","#f2f2f2","#f2f2f2"], "Union Berlin": ["plain","#d4011d","#ffd400","#d4011d","#d4011d"]
+});
+Object.assign(KIT, {
+  "Bielefeld": ["plain","#1a5aa8","#111111","#111111","#1a5aa8"], "Bochum": ["plain","#005baa","#f2f2f2","#f2f2f2","#005baa"],
+  "Braunschweig": ["plain","#ffdd00","#1d4f9e","#1d4f9e","#ffdd00"], "Cottbus": ["plain","#d81e05","#f2f2f2","#f2f2f2","#d81e05"],
+  "Darmstadt": ["plain","#004e9e","#f2f2f2","#004e9e","#004e9e"], "Dresden": ["plain","#fdd900","#8c1d2f","#111111","#fdd900"],
+  "Fürth": ["stripes","#f2f2f2","#1b8a3e","#f2f2f2","#f2f2f2"], "Hannover": ["plain","#c4161c","#0a7a3b","#111111","#c4161c"],
+  "Heidenheim": ["plain","#e2001a","#1b3d8f","#1b3d8f","#e2001a"], "Hertha": ["stripes","#005ca9","#f2f2f2","#005ca9","#005ca9"],
+  "Kaiserslautern": ["plain","#a5001c","#f2f2f2","#a5001c","#a5001c"], "Karlsruhe": ["plain","#0f5cb5","#f2f2f2","#0f5cb5","#f2f2f2"],
+  "Kiel": ["plain","#1c63b7","#d4202c","#f2f2f2","#d4202c"], "Magdeburg": ["plain","#1e7bc4","#f2f2f2","#f2f2f2","#1e7bc4"],
+  "Nürnberg": ["plain","#8c1c2e","#f2f2f2","#111111","#8c1c2e"], "Osnabrück": ["plain","#5a2d82","#f2f2f2","#f2f2f2","#5a2d82"],
+  "St. Pauli": ["plain","#5b3a29","#f2f2f2","#5b3a29","#5b3a29"], "Wolfsburg": ["plain","#65b32e","#f2f2f2","#f2f2f2","#65b32e"]
 });
 const CONTACT = "info.perlamaglia@gmail.com";   // the contact e-mail shown in Options and in the privacy pages
 const KEEPER_KIT = ["plain","#ff8a1f","#14161a","#14161a","#ff8a1f"];
@@ -2118,13 +2138,14 @@ function renderRanks(){
       const zone = (k, name) => {
         if (nxt) { const to = nxt[name]; return to ? (LEAGUE_ORDER.indexOf(to) > LEAGUE_ORDER.indexOf(LEAGUE) ? "zup" : "zdown") : ""; }
         if (sid !== seasonId()) return "";
-        const up = LEAGUE !== "serie-a" && k < swapsUp() && rows[k].pts > 0, down = LEAGUE !== "serie-c" && k >= rows.length - swapsDown();
+        const up = k < swapsUp() && rows[k].pts > 0, down = k >= rows.length - swapsDown();
         return up ? "zup" : down ? "zdown" : "";
       };
       rows.forEach((r, k) => { row(k + 1, { team: r.name }, r.name, r.pts, r.name === mine, 0, bests[r.name],
         () => { rankTeam = r.name; box.dataset.tab = "fans"; rankFlashAt = Date.now(); renderRanks(); }, full && rankBase && sid === rankBase.sid ? rankDelta(r.pts, rankBase.teams[r.name]) : 0, full && rankBase && sid === rankBase.sid && rankBase.pos ? rankBase.pos[r.name] : 0);
         const z = zone(k, r.name); if (z) { list.lastChild.classList.add(z);
-          if (nxt) { const zt = document.createElement("span"); zt.className = "zt"; zt.textContent = leagueName(nxt[r.name]).replace("Serie ", ""); zt.title = tr(z === "zup" ? "promozione" : "retrocessione"); list.lastChild.querySelector(".who").prepend(zt); } }
+          if (nxt) { const zt = document.createElement("span"); zt.className = "zt"; zt.textContent = leagueName(nxt[r.name]).replace("Serie ", "").replace("2. Bundesliga", "2").replace("Bundesliga", "1"); zt.title = tr(z === "zup" ? "promozione" : "retrocessione"); list.lastChild.querySelector(".who").prepend(zt); } }
+        if (full && r.name.length > 9) list.lastChild.querySelector(".nm").classList.add("long");   // narrow letters, or the long names get cut
         if (full) { const half = Math.ceil(rows.length / 2); list.lastChild.style.gridArea = `${(k % half) + 2} / ${k < half ? 1 : 2}`; } });
     } else {
       const team = rankTeam || mine;
@@ -2150,11 +2171,11 @@ function renderRanks(){
     }
     const st = box.querySelector(".rstatus"); st.textContent = seasonLabel(sid) + " · "; const cd = document.createElement("span"); cd.className = "cd"; cd.textContent = seasonLeft(); st.appendChild(cd);
     if (list.classList.contains("paged")) { const m = document.createElement("span"); m.className = "rmore"; m.textContent = " · " + tr("scorri ↓ per gli altri {n}", { n: Math.min(100, list.querySelectorAll(".rrow").length) - 20 }); st.appendChild(m); }
-    if (tab === "teams" && LEAGUE !== "bundesliga") { const q = document.createElement("button"); q.type = "button"; q.className = "zq"; q.textContent = "?"; q.setAttribute("aria-label", tr("Promozioni e retrocessioni")); q.onclick = openRules; st.appendChild(q); }
-    if (tab === "teams" && LEAGUE !== "bundesliga" && sid === seasonId() && MEMBERS && MEMBERS.swaps && MEMBERS.season === isoWeekNow()) { const zl = document.createElement("span"); zl.className = "zleg";
+    if (tab === "teams") { const q = document.createElement("button"); q.type = "button"; q.className = "zq"; q.textContent = "?"; q.setAttribute("aria-label", tr("Promozioni e retrocessioni")); q.onclick = openRules; st.appendChild(q); }
+    if (tab === "teams" && sid === seasonId() && MEMBERS && MEMBERS.swaps && MEMBERS.season === isoWeekNow()) { const zl = document.createElement("span"); zl.className = "zleg";
       const dn = swapsDown();
-      zl.innerHTML = (LEAGUE !== "serie-a" ? `<i class="zu"></i>${tr("salgono le prime 3 che fanno punti")} ` : "")
-        + (LEAGUE !== "serie-c" ? `<i class="zd"></i>${dn ? tr(dn === 1 ? "scende l'ultima" : "scendono le ultime {n}", { n: dn }) : tr("per ora non scende nessuno")}` : ""); st.appendChild(zl); }
+      zl.innerHTML = (SWAP_UP[LEAGUE] ? `<i class="zu"></i>${tr("salgono le prime 3 che fanno punti")} ` : "")
+        + (SWAP_DOWN[LEAGUE] ? `<i class="zd"></i>${dn ? tr(dn === 1 ? "scende l'ultima" : "scendono le ultime {n}", { n: dn }) : tr("per ora non scende nessuno")}` : ""); st.appendChild(zl); }
   });
   renderHome();
   document.querySelectorAll(".seasonName").forEach(e => e.textContent = seasonLabel(seasonId()));
@@ -2365,7 +2386,7 @@ function teamIcon(name, size = 18, scudo = false){
 }
 // the colours inside the champion's shield: the flag of the country
 function scudoBars(){
-  const [a, b, c] = LEAGUE === "bundesliga" ? ["#111", "#dd1f26", "#ffce00"] : ["#169b45", "#fff", "#d72a36"];
+  const [a, b, c] = LEAGUE.startsWith("bundesliga") ? ["#111", "#dd1f26", "#ffce00"] : ["#169b45", "#fff", "#d72a36"];
   return `<rect x="10.6" y="5" width=".95" height="4.5" fill="${a}"/><rect x="11.55" y="5" width=".9" height="4.5" fill="${b}"/><rect x="12.45" y="5" width=".95" height="4.5" fill="${c}"/>`;
 }
 // the tricolour shield on its own, next to the champion's name
@@ -2445,8 +2466,9 @@ function renderChamp(){
 }
 // how many teams swap this week: as many as the teams of the lower division that scored (at most 3)
 const swapsOf = key => { const w = MEMBERS && MEMBERS.season === isoWeekNow() && MEMBERS.swaps; return w && typeof w[key] === "number" ? w[key] : 0; };   // no data (or before the start): no zones
-const swapsUp = () => LEAGUE === "serie-b" ? swapsOf("ab") : LEAGUE === "serie-c" ? swapsOf("bc") : 0;
-const swapsDown = () => LEAGUE === "serie-a" ? swapsOf("ab") : LEAGUE === "serie-b" ? swapsOf("bc") : 0;
+const SWAP_UP = { "serie-b": "ab", "serie-c": "bc", bundesliga2: "de" }, SWAP_DOWN = { "serie-a": "ab", "serie-b": "bc", bundesliga: "de" };   // which swap of MEMBERS.swaps takes a division up or down
+const swapsUp = () => swapsOf(SWAP_UP[LEAGUE]);
+const swapsDown = () => swapsOf(SWAP_DOWN[LEAGUE]);
 // this week (moved) or from Monday (next, shown from Saturday 08:00): the player's team changes division
 function renderMove(){
   const el = $("moveLine"); if (!el) return;
@@ -2548,7 +2570,7 @@ const NATIONS = [
   { nat: "Italia", flag: "f-it", divs: [["serie-a", "Serie A", true], ["serie-b", "Serie B", true], ["serie-c", "Serie C", true]] },
   { nat: "Inghilterra", flag: "f-en", divs: [["premier", "Premier League", false], ["championship", "Championship", false]] },
   { nat: "Spagna", flag: "f-es", divs: [["laliga", "LaLiga", false], ["segunda", "Segunda", false]] },
-  { nat: "Germania", flag: "f-de", divs: [["bundesliga", "Bundesliga", BUNDESLIGA], ["bundesliga2", "2. Bundesliga", false]] },
+  { nat: "Germania", flag: "f-de", divs: [["bundesliga", "Bundesliga", BUNDESLIGA], ["bundesliga2", "2. Bundesliga", BUNDESLIGA]] },
   { nat: "Francia", flag: "f-fr", divs: [["ligue1", "Ligue 1", false], ["ligue2", "Ligue 2", false]] }
 ];
 function renderLeagues(){
@@ -2788,7 +2810,7 @@ function fillTaunts(box){
 // how promotions and relegations work (the "?" next to the ranking footer)
 const RULES = [
   ["Quando:", "la settimana si chiude il venerdì alle 20. Il sabato mattina escono i verdetti e il lunedì le squadre iniziano nella nuova serie."],
-  ["Chi sale:", "le prime 3 della serie inferiore. Sale solo chi ha fatto punti: se in Serie C solo una squadra ha punti, sale solo quella."],
+  ["Chi sale:", "le prime 3 della serie inferiore. Sale solo chi ha fatto punti: se nella serie inferiore solo una squadra ha punti, sale solo quella."],
   ["Chi scende:", "tante squadre quante ne salgono, partendo dall'ultima della serie superiore."],
   ["A parità di punti", "contano i punti storici della squadra."],
   ["", "Le barre verdi e rosse a sinistra indicano chi, in questo momento, salirebbe o scenderebbe. Le frecce accanto al nome della squadra indicano le posizioni guadagnate o perse dall'ultima volta che hai aperto la classifica."]
