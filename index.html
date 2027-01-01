@@ -983,7 +983,9 @@ function saveSet(){ store.set("cucchiaio.settings", SET); }
 // ---------- Language: Italian is the source text; other languages translate it ----------
 const LANGS = [["it", "Italiano", "it-IT"], ["en", "English", "en-GB"], ["de", "Deutsch", "de-DE"]];
 // chosen on the first visit, starting from Italian; who played before that choice existed keeps the phone's language
-let LANG = SET.lang || (store.get("pm.howSeen", false) && !(navigator.language || "it").toLowerCase().startsWith("it") ? "en" : "it");
+// a link with ?lang=de opens in that language on the first visit, without asking
+const LINK_LANG = (l => !store.get("pm.howSeen", false) && LANGS.some(x => x[0] === l) ? l : "")(new URLSearchParams(location.search).get("lang"));
+let LANG = SET.lang || LINK_LANG || (store.get("pm.howSeen", false) && !(navigator.language || "it").toLowerCase().startsWith("it") ? "en" : "it");
 const LOC = () => LANGS.find(l => l[0] === LANG)[2];
 const I18N = {};
 I18N.en = {
@@ -4263,6 +4265,7 @@ function maybeHow(){
   if (store.get(HOW_KEY, false) || !$("howVeil").hidden) return;
   if ($("startScreen").hidden || !$("rotate").hidden || !$("kbd").hidden || !$("compSheet").hidden) return;
   // very first visit: the language, then how to play
+  if (LINK_LANG) { $("langOk").onclick(); return; }
   $("howCard").hidden = true; $("langCard").hidden = false; $("howVeil").hidden = false; langButtons($("langSeg"));
 }
 $("langOk").onclick = () => { setLang(LANG); if (LANG === "de" && !teamChosen) setLeague("bundesliga"); openHow(true); };   // a German fan starts from the German teams
